@@ -1,58 +1,36 @@
 
-<?xml version="1.0" encoding="UTF-8"?>
-
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-    <!-- HOMEPAGE -->
-
     <url>
         <loc>https://iva-uk.online/</loc>
     </url>
-
-    <!-- IVA INFORMATION AND LEAD GENERATION -->
-
     <url>
         <loc>https://iva-uk.online/iva-eligibility.html</loc>
     </url>
-
     <url>
         <loc>https://iva-uk.online/iva-calculator.html</loc>
     </url>
-
     <url>
         <loc>https://iva-uk.online/apply-for-an-iva.html</loc>
     </url>
-
     <url>
         <loc>https://iva-uk.online/what-is-an-iva.html</loc>
     </url>
-
     <url>
         <loc>https://iva-uk.online/iva-pros-and-cons.html</loc>
     </url>
-
-    <!-- COMPANY INFORMATION -->
-
     <url>
         <loc>https://iva-uk.online/about.html</loc>
     </url>
-
     <url>
         <loc>https://iva-uk.online/contact.html</loc>
     </url>
-
-    <!-- LEGAL PAGES -->
-
     <url>
         <loc>https://iva-uk.online/privacy-policy.html</loc>
     </url>
-
     <url>
         <loc>https://iva-uk.online/terms.html</loc>
     </url>
-
     <url>
         <loc>https://iva-uk.online/cookie-policy.html</loc>
     </url>
-
 </urlset>
