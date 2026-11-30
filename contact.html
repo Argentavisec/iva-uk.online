@@ -1,0 +1,2093 @@
+
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#087f80">
+
+    <title>Contact IVA UK | General Enquiries & Callbacks</title>
+
+    <meta name="description" content="Contact IVA UK with general enquiries, callback requests, questions about our introduction service or privacy requests.">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://iva-uk.online/contact.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Contact IVA UK">
+    <meta property="og:description" content="Get in touch with IVA UK regarding your enquiry or our introduction service.">
+    <meta property="og:url" content="https://iva-uk.online/contact.html">
+    <meta property="og:site_name" content="IVA UK">
+    <meta property="og:locale" content="en_GB">
+
+    <link rel="stylesheet" href="/style.css">
+
+    <style>
+
+        [hidden] {
+            display: none !important;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .breadcrumb {
+            padding: 20px 0;
+            font-size: 14px;
+        }
+
+        .contact-hero {
+            background: linear-gradient(
+                135deg,
+                #effaf8,
+                #d9f4ef
+            );
+            padding: 65px 0;
+        }
+
+        .contact-hero h1 {
+            font-size: clamp(36px, 5vw, 60px);
+            line-height: 1.15;
+            margin: 15px 0;
+        }
+
+        .contact-hero p {
+            max-width: 800px;
+            line-height: 1.8;
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 35px;
+            align-items: start;
+            padding-top: 45px;
+            padding-bottom: 65px;
+        }
+
+        .contact-card {
+            background: #ffffff;
+            border: 1px solid #d4e9e6;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 10px 35px rgba(8,127,128,0.08);
+        }
+
+        .contact-card h2 {
+            margin-top: 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #a5b9b6;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 16px;
+            background: #ffffff;
+            color: #111827;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .name-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .contact-sidebar {
+            display: grid;
+            gap: 20px;
+        }
+
+        .info-card {
+            background: #effaf8;
+            border: 1px solid #d4e9e6;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .info-card h3 {
+            margin-top: 0;
+            color: #075e60;
+        }
+
+        .info-card p {
+            line-height: 1.75;
+        }
+
+        .info-card a:not(.btn) {
+            color: #075e60;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        .privacy-notice {
+            background: #f8fafc;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 18px;
+            margin: 20px 0;
+            font-size: 14px;
+            line-height: 1.75;
+        }
+
+        .privacy-notice a {
+            color: #075e60;
+            text-decoration: underline;
+        }
+
+        .consent-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 18px;
+            background: #effaf8;
+            border-radius: 8px;
+            margin: 18px 0;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .consent-box input {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            margin-top: 4px;
+            accent-color: #087f80;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 17px;
+            background: #087f80;
+            border: none;
+            border-radius: 8px;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .submit-button:hover {
+            background: #075e60;
+        }
+
+        .submit-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .success-message {
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .success-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #effaf8;
+            color: #087f80;
+            font-size: 40px;
+            margin: 0 auto 20px;
+        }
+
+        .error-message {
+            background: #fef2f2;
+            border: 1px solid #ef4444;
+            color: #991b1b;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .warning-box {
+            background: #fff8ed;
+            border: 1px solid #e7cca4;
+            border-left: 5px solid #a66b13;
+            color: #493511;
+            border-radius: 8px;
+            padding: 18px;
+            margin: 20px 0;
+            font-size: 15px;
+            line-height: 1.75;
+        }
+
+        .honeypot {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .business-details p {
+            overflow-wrap: anywhere;
+        }
+
+        .pale-section {
+            background: #effaf8;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 3px solid #087f80;
+            outline-offset: 3px;
+        }
+
+        #contact-form,
+        #faq,
+        #complaints {
+            scroll-margin-top: 110px;
+        }
+
+        footer a {
+            color: #ffffff;
+        }
+
+        @media (max-width: 900px) {
+
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .contact-card {
+                padding: 20px;
+            }
+
+            .contact-hero {
+                padding: 40px 0;
+            }
+
+            .name-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+        }
+
+    </style>
+
+    <!-- STRUCTURED DATA -->
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "ContactPage",
+                "@id": "https://iva-uk.online/contact.html#webpage",
+                "url": "https://iva-uk.online/contact.html",
+                "name": "Contact IVA UK",
+                "description": "Contact IVA UK regarding general enquiries, callbacks and privacy requests.",
+                "inLanguage": "en-GB",
+                "isPartOf": {
+                    "@type": "WebSite",
+                    "name": "IVA UK",
+                    "url": "https://iva-uk.online/"
+                }
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": "https://iva-uk.online/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Contact Us",
+                        "item": "https://iva-uk.online/contact.html"
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+
+</head>
+
+<body>
+
+    <a class="skip" href="#main-content">
+        Skip to main content
+    </a>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="navwrap">
+
+            <a class="logo" href="/">
+                IVA <span>UK</span>
+            </a>
+
+            <button class="menu"
+                    id="menuButton"
+                    type="button"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false"
+                    aria-controls="mainNav">
+
+                &#9776; Menu
+
+            </button>
+
+            <nav id="mainNav" aria-label="Main navigation">
+
+                <details>
+                    <summary>Start Here</summary>
+                    <div>
+                        <a href="/debt-help.html">Debt Help</a>
+                        <a href="/what-is-an-iva.html">What Is an IVA?</a>
+                        <a href="/iva-eligibility.html">IVA Eligibility</a>
+                        <a href="/how-long-does-an-iva-last.html">How Long IVAs Last</a>
+                        <a href="/iva-credit-score.html">IVA and Credit Score</a>
+                        <a href="/is-an-iva-right-for-me.html">Is an IVA Right for Me?</a>
+                        <a href="/iva-pros-and-cons.html">IVA Pros and Cons</a>
+                        <a href="/iva-companies.html">IVA Companies</a>
+                        <a href="/apply-for-an-iva.html">Apply for an IVA</a>
+                        <a href="/iva-calculator.html">IVA Calculator</a>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Debt Solutions</summary>
+                    <div>
+                        <a href="/what-is-an-iva.html">Individual Voluntary Arrangement</a>
+                        <a href="/debt-management-plan.html">Debt Management Plan</a>
+                        <a href="/debt-relief-order.html">Debt Relief Order</a>
+                        <a href="/bankruptcy.html">Bankruptcy</a>
+                        <a href="/breathing-space.html">Breathing Space</a>
+                        <a href="/iva-vs-dmp.html">IVA vs DMP</a>
+                        <a href="/iva-vs-bankruptcy.html">IVA vs Bankruptcy</a>
+                        <a href="/iva-vs-dro.html">IVA vs DRO</a>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Debt Types</summary>
+                    <div>
+                        <a href="/credit-card-debt.html">Credit Card Debt</a>
+                        <a href="/personal-loan-debt.html">Personal Loan Debt</a>
+                        <a href="/catalogue-debt.html">Catalogue Debt</a>
+                        <a href="/payday-loan-debt.html">Payday Loan Debt</a>
+                        <a href="/overdraft-debt.html">Overdraft Debt</a>
+                        <a href="/klarna-debt.html">Klarna Debt</a>
+                        <a href="/council-tax-debt.html">Council Tax Debt</a>
+                        <a href="/utility-debt.html">Utility Debt</a>
+                        <a href="/hmrc-debt.html">HMRC Debt</a>
+                        <a href="/gambling-debt.html">Gambling Debt</a>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Resources</summary>
+                    <div>
+                        <a href="/iva-calculator.html">IVA Calculator</a>
+                        <a href="/budget-calculator.html">Budget Calculator</a>
+                        <a href="/debt-collectors.html">Debt Collection Companies</a>
+                        <a href="/bailiff-help.html">Bailiff Help</a>
+                        <a href="/#faq">Frequently Asked Questions</a>
+                        <a href="/blog/">Latest Articles</a>
+                        <a href="/about.html">About Us</a>
+                        <a href="/contact.html" aria-current="page">Contact Us</a>
+                    </div>
+                </details>
+
+            </nav>
+
+            <a class="btn topcta"
+               href="/iva-eligibility.html">
+
+                Start Free Enquiry
+
+            </a>
+
+        </div>
+
+    </header>
+
+    <main id="main-content">
+
+        <!-- BREADCRUMB -->
+
+        <div class="wrap breadcrumb">
+
+            <a href="/">Home</a>
+            &rsaquo;
+            Contact Us
+
+        </div>
+
+        <!-- HERO -->
+
+        <section class="contact-hero">
+
+            <div class="wrap">
+
+                <p class="eyebrow">
+                    GET IN TOUCH
+                </p>
+
+                <h1>
+                    Contact IVA UK
+                </h1>
+
+                <p class="intro">
+
+                    Have a question about our website,
+                    an existing enquiry or our introduction
+                    service? Get in touch using the form below.
+
+                </p>
+
+                <p>
+
+                    There is no charge from IVA UK
+                    for submitting an enquiry and
+                    no obligation to proceed with
+                    an introduction.
+
+                </p>
+
+                <div class="warning-box">
+
+                    <strong>About our service:</strong>
+
+                    IVA UK is a commercial debt enquiry
+                    and introduction service.
+
+                    We are not authorised or regulated
+                    by the Financial Conduct Authority
+                    and do not provide regulated debt advice.
+
+                    We may receive remuneration for
+                    referrals where commercial arrangements
+                    have been established.
+
+                </div>
+
+                <div class="actions">
+
+                    <a class="btn" href="#contact-form">
+                        Send Us A Message
+                    </a>
+
+                    <a class="btn outline"
+                       href="/iva-eligibility.html">
+
+                        Start Debt Enquiry
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT FORM -->
+
+        <div class="wrap contact-layout" id="contact-form">
+
+            <section class="contact-card">
+
+                <div id="formContent">
+
+                    <p class="eyebrow">
+                        CONTACT FORM
+                    </p>
+
+                    <h2>
+                        How can we help?
+                    </h2>
+
+                    <p>
+
+                        Complete the form below to contact
+                        IVA UK about your enquiry.
+
+                    </p>
+
+                    <div class="warning-box"
+                         id="launchNotice">
+
+                        Our contact form is currently
+                        being prepared for launch.
+
+                        Please do not submit real personal
+                        or financial information during testing.
+
+                    </div>
+
+                    <form id="contactForm"
+                          method="POST"
+                          action="https://formspree.io/f/mdegrazw">
+
+                        <!-- SUBMISSION DETAILS -->
+
+                        <input type="hidden"
+                               name="_subject"
+                               value="New IVA UK Contact Enquiry">
+
+                        <input type="hidden"
+                               name="lead_source"
+                               value="IVA UK Contact Page">
+
+                        <input type="hidden"
+                               name="notice_version"
+                               value="contact-v1">
+
+                        <input type="hidden"
+                               name="submission_date"
+                               id="submissionDate">
+
+                        <!-- SPAM PROTECTION -->
+
+                        <div class="honeypot" aria-hidden="true">
+
+                            <label for="websiteCheck">
+                                Leave this field empty
+                            </label>
+
+                            <input type="text"
+                                   name="_gotcha"
+                                   id="websiteCheck"
+                                   autocomplete="off"
+                                   tabindex="-1">
+
+                        </div>
+
+                        <!-- NAME -->
+
+                        <div class="name-grid">
+
+                            <div class="form-group">
+
+                                <label for="firstName">
+                                    First name *
+                                </label>
+
+                                <input type="text"
+                                       id="firstName"
+                                       name="first_name"
+                                       autocomplete="given-name"
+                                       maxlength="80"
+                                       placeholder="First name"
+                                       required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="lastName">
+                                    Last name *
+                                </label>
+
+                                <input type="text"
+                                       id="lastName"
+                                       name="last_name"
+                                       autocomplete="family-name"
+                                       maxlength="80"
+                                       placeholder="Last name"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ENQUIRY TYPE -->
+
+                        <div class="form-group">
+
+                            <label for="enquiryType">
+                                Reason for contacting us *
+                            </label>
+
+                            <select id="enquiryType"
+                                    name="enquiry_type"
+                                    required>
+
+                                <option value="">
+                                    Please select
+                                </option>
+
+                                <option value="General enquiry">
+                                    General enquiry
+                                </option>
+
+                                <option value="Existing debt enquiry">
+                                    Existing debt enquiry
+                                </option>
+
+                                <option value="Request a callback">
+                                    Request a callback
+                                </option>
+
+                                <option value="Introduction service">
+                                    Introduction service
+                                </option>
+
+                                <option value="Privacy request">
+                                    Privacy or data protection request
+                                </option>
+
+                                <option value="Withdraw permission">
+                                    Withdraw contact permission
+                                </option>
+
+                                <option value="Complaint">
+                                    Make a complaint
+                                </option>
+
+                                <option value="Business enquiry">
+                                    Business or partnership enquiry
+                                </option>
+
+                                <option value="Other">
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- CONTACT METHOD -->
+
+                        <div class="form-group">
+
+                            <label for="contactMethod">
+                                Preferred contact method *
+                            </label>
+
+                            <select id="contactMethod"
+                                    name="preferred_contact_method"
+                                    required>
+
+                                <option value="Email">
+                                    Email
+                                </option>
+
+                                <option value="Telephone">
+                                    Telephone callback
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- EMAIL -->
+
+                        <div class="form-group">
+
+                            <label for="email" id="emailLabel">
+                                Email address *
+                            </label>
+
+                            <input type="email"
+                                   id="email"
+                                   name="email"
+                                   autocomplete="email"
+                                   maxlength="150"
+                                   placeholder="you@example.com"
+                                   required>
+
+                        </div>
+
+                        <!-- TELEPHONE -->
+
+                        <div class="form-group"
+                             id="telephoneGroup"
+                             hidden>
+
+                            <label for="telephone">
+                                Telephone number *
+                            </label>
+
+                            <input type="tel"
+                                   id="telephone"
+                                   name="telephone"
+                                   autocomplete="tel"
+                                   maxlength="25"
+                                   placeholder="07..."
+                                   disabled>
+
+                        </div>
+
+                        <!-- CALLBACK TIME -->
+
+                        <div class="form-group"
+                             id="callbackTimeGroup"
+                             hidden>
+
+                            <label for="callbackTime">
+                                Preferred callback time
+                            </label>
+
+                            <select id="callbackTime"
+                                    name="preferred_callback_time"
+                                    disabled>
+
+                                <option value="Anytime">
+                                    Anytime
+                                </option>
+
+                                <option value="Morning">
+                                    Morning
+                                </option>
+
+                                <option value="Afternoon">
+                                    Afternoon
+                                </option>
+
+                                <option value="Evening">
+                                    Evening
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- MESSAGE -->
+
+                        <div class="form-group">
+
+                            <label for="message">
+                                Your message *
+                            </label>
+
+                            <textarea id="message"
+                                      name="message"
+                                      maxlength="2000"
+                                      placeholder="Please briefly explain your enquiry."
+                                      required></textarea>
+
+                            <p class="small">
+
+                                Please do not include bank
+                                details, passwords, medical
+                                information, National Insurance
+                                numbers or detailed financial
+                                records.
+
+                            </p>
+
+                        </div>
+
+                        <!-- PRIVACY NOTICE -->
+
+                        <div class="privacy-notice">
+
+                            <strong>
+                                How we use your information
+                            </strong>
+
+                            <p>
+
+                                Your information is submitted
+                                using Formspree and delivered
+                                to IVA UK so we can respond
+                                to your enquiry.
+
+                            </p>
+
+                            <p>
+
+                                This form does not provide
+                                permission for unrelated
+                                marketing or referrals
+                                to third-party debt advice
+                                providers.
+
+                            </p>
+
+                            <p>
+
+                                Read our
+
+                                <a href="/privacy-policy.html">
+
+                                    Privacy Policy
+
+                                </a>
+
+                                for information about your
+                                personal data and rights.
+
+                            </p>
+
+                        </div>
+
+                        <!-- CALLBACK PERMISSION -->
+
+                        <div class="consent-box"
+                             id="callbackConsentGroup"
+                             hidden>
+
+                            <input type="checkbox"
+                                   id="callbackConsent"
+                                   name="callback_permission"
+                                   value="Requested a telephone callback concerning this specific enquiry"
+                                   disabled>
+
+                            <label for="callbackConsent">
+
+                                I request a telephone
+                                callback from IVA UK
+                                regarding this specific
+                                enquiry.
+
+                            </label>
+
+                        </div>
+
+                        <!-- SUBMIT BUTTON -->
+
+                        <button type="submit"
+                                class="submit-button"
+                                id="submitButton"
+                                disabled>
+
+                            Send My Message
+
+                        </button>
+
+                        <div id="errorMessage"
+                             class="error-message"
+                             role="alert"
+                             hidden>
+                        </div>
+
+                        <p class="small">
+
+                            Submitting an enquiry does not
+                            create an IVA, establish eligibility
+                            or constitute an agreement to
+                            enter a debt solution.
+
+                        </p>
+
+                    </form>
+
+                </div>
+
+                <!-- SUCCESS MESSAGE -->
+
+                <div class="success-message"
+                     id="successMessage"
+                     role="status"
+                     hidden>
+
+                    <div class="success-icon">
+                        &#10003;
+                    </div>
+
+                    <h2 id="successHeading" tabindex="-1">
+                        Thank you for contacting us
+                    </h2>
+
+                    <p>
+
+                        Your message has been submitted
+                        successfully.
+
+                    </p>
+
+                    <p>
+
+                        IVA UK will aim to respond
+                        using your requested contact method.
+
+                    </p>
+
+                    <a class="btn" href="/">
+                        Return to Homepage
+                    </a>
+
+                </div>
+
+                <noscript>
+
+                    <p>
+
+                        JavaScript is required to submit
+                        this contact form.
+
+                    </p>
+
+                </noscript>
+
+            </section>
+
+            <!-- SIDEBAR -->
+
+            <aside class="contact-sidebar">
+
+                <div class="info-card">
+
+                    <h3>
+                        New Debt Enquiries
+                    </h3>
+
+                    <p>
+
+                        If you would like to provide
+                        basic information about your
+                        financial circumstances, use
+                        our initial debt enquiry questionnaire.
+
+                    </p>
+
+                    <a class="btn"
+                       href="/iva-eligibility.html">
+
+                        Start Free Enquiry
+
+                    </a>
+
+                </div>
+
+                <div class="info-card">
+
+                    <h3>
+                        Existing Enquiries
+                    </h3>
+
+                    <p>
+
+                        If you have already submitted
+                        an enquiry, select "Existing debt
+                        enquiry" in the contact form.
+
+                        Please provide enough information
+                        for us to identify your enquiry
+                        without including unnecessary
+                        personal information.
+
+                    </p>
+
+                </div>
+
+                <div class="info-card">
+
+                    <h3>
+                        Privacy and Data Protection
+                    </h3>
+
+                    <p>
+
+                        You can contact us to request
+                        access to your personal information,
+                        correct inaccurate information,
+                        withdraw consent or exercise
+                        other applicable data protection rights.
+
+                    </p>
+
+                    <a href="/privacy-policy.html">
+                        Read our Privacy Policy
+                    </a>
+
+                </div>
+
+                <div class="info-card">
+
+                    <h3>
+                        Free Independent Debt Advice
+                    </h3>
+
+                    <p>
+
+                        IVA UK does not provide regulated
+                        debt advice.
+
+                        Free independent debt advice
+                        is available through MoneyHelper.
+
+                    </p>
+
+                    <a href="https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt/debt-advice-locator"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Find free debt advice
+
+                    </a>
+
+                </div>
+
+                <div class="info-card business-details">
+
+                    <h3>
+                        Business Information
+                    </h3>
+
+                    <p>
+
+                        <strong>Trading name:</strong>
+                        IVA UK
+
+                    </p>
+
+                    <p>
+
+                        <strong>Website:</strong>
+                        iva-uk.online
+
+                    </p>
+
+                    <p>
+
+                        <strong>Legal operator:</strong>
+                        [INSERT LEGAL BUSINESS NAME]
+
+                    </p>
+
+                    <p>
+
+                        <strong>Business address:</strong>
+                        [INSERT BUSINESS ADDRESS]
+
+                    </p>
+
+                    <p>
+
+                        <strong>Contact email:</strong>
+                        [INSERT BUSINESS EMAIL]
+
+                    </p>
+
+                    <!--
+                        Add genuine company registration
+                        and ICO registration details
+                        where applicable before launch.
+                    -->
+
+                </div>
+
+            </aside>
+
+        </div>
+
+        <!-- SERVICE INFORMATION -->
+
+        <section class="pale-section">
+
+            <div class="wrap section">
+
+                <p class="eyebrow">
+                    OUR SERVICE
+                </p>
+
+                <h2>
+                    What can you contact us about?
+                </h2>
+
+                <div class="cards">
+
+                    <article>
+
+                        <h3>
+                            General Questions
+                        </h3>
+
+                        <p>
+
+                            Questions about our website,
+                            published information and
+                            how our introduction service
+                            is intended to operate.
+
+                        </p>
+
+                    </article>
+
+                    <article>
+
+                        <h3>
+                            Callback Requests
+                        </h3>
+
+                        <p>
+
+                            Request a telephone call
+                            concerning your enquiry
+                            or basic factual information.
+
+                        </p>
+
+                    </article>
+
+                    <article>
+
+                        <h3>
+                            Existing Enquiries
+                        </h3>
+
+                        <p>
+
+                            Contact us about information
+                            you have previously submitted
+                            through our website.
+
+                        </p>
+
+                    </article>
+
+                    <article>
+
+                        <h3>
+                            Privacy Requests
+                        </h3>
+
+                        <p>
+
+                            Ask about your personal
+                            information or exercise
+                            your applicable privacy rights.
+
+                        </p>
+
+                    </article>
+
+                    <article>
+
+                        <h3>
+                            Business Partnerships
+                        </h3>
+
+                        <p>
+
+                            Contact us regarding potential
+                            commercial relationships
+                            and introduction arrangements.
+
+                        </p>
+
+                    </article>
+
+                    <article>
+
+                        <h3>
+                            Feedback and Complaints
+                        </h3>
+
+                        <p>
+
+                            Tell us about a concern
+                            regarding our website,
+                            communications or service.
+
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- COMPLAINTS -->
+
+        <section class="wrap section" id="complaints">
+
+            <h2>
+                Making a complaint
+            </h2>
+
+            <p>
+
+                If you are unhappy with any aspect
+                of our introduction service,
+                please contact us using the form
+                above and select "Make a complaint".
+
+            </p>
+
+            <p>
+
+                Explain the nature of your concern
+                and your preferred method of contact.
+
+                We will review complaints concerning
+                our own activities.
+
+            </p>
+
+            <p>
+
+                Complaints concerning regulated debt
+                advice or an insolvency arrangement
+                provided by another organisation should
+                generally be directed to that provider
+                using its applicable complaints procedure.
+
+            </p>
+
+            <p>
+
+                If your complaint concerns personal
+                information, you also have the right
+                to complain to the Information
+                Commissioner's Office.
+
+            </p>
+
+            <p>
+
+                <a href="https://ico.org.uk/make-a-complaint/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Information Commissioner's Office
+
+                </a>
+
+            </p>
+
+            <a class="btn" href="#contact-form">
+                Contact Us
+            </a>
+
+        </section>
+
+        <!-- URGENT HELP -->
+
+        <section class="pale-section">
+
+            <div class="wrap section">
+
+                <h2>
+                    Do you need urgent debt help?
+                </h2>
+
+                <p>
+
+                    Our contact form is not an emergency
+                    service and does not provide
+                    immediate regulated debt advice.
+
+                </p>
+
+                <p>
+
+                    If you are facing eviction, bailiff
+                    action, court deadlines or difficulty
+                    paying for essential living costs,
+                    contact an independent debt adviser
+                    promptly rather than waiting for
+                    a response from IVA UK.
+
+                </p>
+
+                <a class="btn"
+                   href="https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt/debt-advice-locator"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Find Free Debt Advice
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- FAQ -->
+
+        <section class="wrap section" id="faq">
+
+            <p class="eyebrow">
+                FREQUENTLY ASKED QUESTIONS
+            </p>
+
+            <h2>
+                Contact IVA UK FAQs
+            </h2>
+
+            <details>
+
+                <summary>
+                    Is it free to contact IVA UK?
+                </summary>
+
+                <p>
+
+                    IVA UK does not charge for submitting
+                    an enquiry through this website.
+
+                    Third-party debt solutions may
+                    involve fees.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Can I request a telephone callback?
+                </summary>
+
+                <p>
+
+                    Yes. Select telephone callback
+                    as your preferred contact method
+                    and provide your telephone number.
+
+                    Your request relates only to
+                    your specific enquiry.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Will IVA UK give me financial advice?
+                </summary>
+
+                <p>
+
+                    No. IVA UK is a commercial
+                    introduction service and does
+                    not provide regulated debt advice.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Will my details be passed to another company?
+                </summary>
+
+                <p>
+
+                    Your form submission is processed
+                    using Formspree.
+
+                    An optional referral to a debt
+                    advice provider requires separate
+                    permission and identification
+                    of the proposed recipient.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    How quickly will I receive a response?
+                </summary>
+
+                <p>
+
+                    We aim to respond as soon as
+                    reasonably possible.
+
+                    Response times may vary and
+                    an immediate response is not guaranteed.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Can I cancel my callback request?
+                </summary>
+
+                <p>
+
+                    Yes. Select "Withdraw contact
+                    permission" when contacting us
+                    and provide enough information
+                    for us to identify your original enquiry.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Can I request deletion of my information?
+                </summary>
+
+                <p>
+
+                    You can request deletion of
+                    your personal information where
+                    the applicable data protection
+                    requirements are met.
+
+                    Further information is available
+                    in our privacy policy.
+
+                </p>
+
+            </details>
+
+        </section>
+
+        <!-- FINAL CTA -->
+
+        <section class="hero">
+
+            <div class="wrap">
+
+                <h2>
+                    Looking for information about debt solutions?
+                </h2>
+
+                <p class="intro">
+
+                    Learn about IVA eligibility,
+                    potential benefits, risks,
+                    fees and alternative debt solutions.
+
+                </p>
+
+                <a class="btn"
+                   href="/iva-eligibility.html">
+
+                    Explore IVA Eligibility
+
+                </a>
+
+                <p class="small">
+
+                    IVAs are not suitable for everyone.
+                    Fees apply, and your credit rating
+                    and assets may be affected.
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="wrap">
+
+            <h2>IVA UK</h2>
+
+            <p>
+
+                Commercial debt information,
+                enquiry generation and introductions.
+
+            </p>
+
+            <div class="cards">
+
+                <div>
+
+                    <h3>IVA Information</h3>
+
+                    <p><a href="/">Home</a></p>
+
+                    <p>
+                        <a href="/iva-eligibility.html">
+                            IVA Eligibility
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="/iva-calculator.html">
+                            IVA Calculator
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="/what-is-an-iva.html">
+                            What Is an IVA?
+                        </a>
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <h3>Company Information</h3>
+
+                    <p>
+                        <a href="/about.html">
+                            About Us
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="/contact.html"
+                           aria-current="page">
+
+                            Contact Us
+
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="/#debt-solutions">
+                            Debt Solutions
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="https://www.moneyhelper.org.uk/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Independent Debt Advice
+
+                        </a>
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <h3>Legal Information</h3>
+
+                    <p>
+                        <a href="/privacy-policy.html">
+                            Privacy Policy
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="/terms.html">
+                            Terms and Conditions
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="/cookie-policy.html">
+                            Cookie Policy
+                        </a>
+                    </p>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <p>
+
+                IVA UK is not authorised or regulated
+                by the Financial Conduct Authority.
+
+                We do not provide regulated debt advice,
+                determine IVA suitability or administer
+                insolvency arrangements.
+
+            </p>
+
+            <p>
+
+                We may receive remuneration for
+                introductions where commercial
+                arrangements have been established.
+
+                Optional referrals require separate
+                customer permission.
+
+            </p>
+
+            <p>
+
+                IVAs are not suitable for everyone.
+                Fees apply and your credit rating
+                and assets may be affected.
+
+            </p>
+
+            <hr>
+
+            <p>
+
+                &copy; <span id="year">2026</span>
+                IVA-UK.online. All rights reserved.
+
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script src="/script.js" defer></script>
+
+    <!-- CONTACT FORM JAVASCRIPT -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            "use strict";
+
+            /* ==========================================
+               FORMSPREE CONFIGURATION
+               ========================================== */
+
+            const FORMSPREE_ENDPOINT =
+                "https://formspree.io/f/mdegrazw";
+
+            /*
+                Enable public submissions only after
+                completing your business information,
+                privacy policy and compliance checks.
+            */
+
+            const LIVE_SUBMISSIONS_ENABLED = false;
+
+            /*
+                Set to true temporarily when testing
+                with fictional information only.
+            */
+
+            const TEST_MODE = false;
+
+            const submissionsEnabled =
+                LIVE_SUBMISSIONS_ENABLED || TEST_MODE;
+
+
+            /* ==========================================
+               PAGE ELEMENTS
+               ========================================== */
+
+            const form =
+                document.getElementById("contactForm");
+
+            const submitButton =
+                document.getElementById("submitButton");
+
+            const contactMethod =
+                document.getElementById("contactMethod");
+
+            const enquiryType =
+                document.getElementById("enquiryType");
+
+            const email =
+                document.getElementById("email");
+
+            const emailLabel =
+                document.getElementById("emailLabel");
+
+            const telephone =
+                document.getElementById("telephone");
+
+            const telephoneGroup =
+                document.getElementById("telephoneGroup");
+
+            const callbackTime =
+                document.getElementById("callbackTime");
+
+            const callbackTimeGroup =
+                document.getElementById("callbackTimeGroup");
+
+            const callbackConsent =
+                document.getElementById("callbackConsent");
+
+            const callbackConsentGroup =
+                document.getElementById("callbackConsentGroup");
+
+            const errorMessage =
+                document.getElementById("errorMessage");
+
+            const formContent =
+                document.getElementById("formContent");
+
+            const successMessage =
+                document.getElementById("successMessage");
+
+            const launchNotice =
+                document.getElementById("launchNotice");
+
+            let submitting = false;
+
+            submitButton.disabled =
+                !submissionsEnabled;
+
+            launchNotice.hidden =
+                LIVE_SUBMISSIONS_ENABLED && !TEST_MODE;
+
+
+            /* ==========================================
+               CONTACT METHOD
+               ========================================== */
+
+            function updateContactMethod() {
+
+                const wantsTelephone =
+                    contactMethod.value === "Telephone";
+
+                telephoneGroup.hidden =
+                    !wantsTelephone;
+
+                callbackTimeGroup.hidden =
+                    !wantsTelephone;
+
+                callbackConsentGroup.hidden =
+                    !wantsTelephone;
+
+                telephone.disabled =
+                    !wantsTelephone;
+
+                callbackTime.disabled =
+                    !wantsTelephone;
+
+                callbackConsent.disabled =
+                    !wantsTelephone;
+
+                telephone.required =
+                    wantsTelephone;
+
+                callbackConsent.required =
+                    wantsTelephone;
+
+                email.required =
+                    !wantsTelephone;
+
+                emailLabel.textContent =
+                    wantsTelephone
+                        ? "Email address (optional)"
+                        : "Email address *";
+
+                if (!wantsTelephone) {
+
+                    callbackConsent.checked = false;
+
+                    telephone.value = "";
+
+                }
+
+            }
+
+            contactMethod.addEventListener(
+                "change",
+                updateContactMethod
+            );
+
+            enquiryType.addEventListener("change", function () {
+
+                if (
+                    enquiryType.value === "Request a callback"
+                ) {
+
+                    contactMethod.value = "Telephone";
+
+                    updateContactMethod();
+
+                }
+
+                if (
+                    enquiryType.value === "Withdraw permission"
+                ) {
+
+                    contactMethod.value = "Email";
+
+                    updateContactMethod();
+
+                }
+
+            });
+
+
+            /* ==========================================
+               ERROR HANDLING
+               ========================================== */
+
+            function showError(message) {
+
+                errorMessage.textContent = message;
+
+                errorMessage.hidden = false;
+
+            }
+
+
+            /* ==========================================
+               SUBMIT FORM
+               ========================================== */
+
+            form.addEventListener("submit", async function (event) {
+
+                event.preventDefault();
+
+                if (!submissionsEnabled || submitting) {
+
+                    return;
+
+                }
+
+                errorMessage.hidden = true;
+
+                if (!form.reportValidity()) {
+
+                    return;
+
+                }
+
+                const firstName =
+                    document.getElementById("firstName");
+
+                const lastName =
+                    document.getElementById("lastName");
+
+                const message =
+                    document.getElementById("message");
+
+                if (
+                    !firstName.value.trim() ||
+                    !lastName.value.trim() ||
+                    !message.value.trim()
+                ) {
+
+                    showError(
+                        "Please complete all required fields."
+                    );
+
+                    return;
+
+                }
+
+                if (contactMethod.value === "Telephone") {
+
+                    const phoneValue =
+                        telephone.value.trim();
+
+                    const phoneDigits =
+                        phoneValue.replace(/\D/g, "");
+
+                    if (
+                        !/^\+?[\d\s()-]+$/.test(phoneValue) ||
+                        phoneDigits.length < 10 ||
+                        phoneDigits.length > 15
+                    ) {
+
+                        showError(
+                            "Please enter a valid telephone number."
+                        );
+
+                        telephone.focus();
+
+                        return;
+
+                    }
+
+                    if (!callbackConsent.checked) {
+
+                        showError(
+                            "Please confirm your callback request."
+                        );
+
+                        return;
+
+                    }
+
+                }
+
+                if (
+                    document.getElementById("websiteCheck").value
+                ) {
+
+                    return;
+
+                }
+
+                document.getElementById("submissionDate").value =
+                    new Date().toISOString();
+
+                const formData = new FormData(form);
+
+                formData.set(
+                    "first_name",
+                    firstName.value.trim()
+                );
+
+                formData.set(
+                    "last_name",
+                    lastName.value.trim()
+                );
+
+                formData.set(
+                    "message",
+                    message.value.trim()
+                );
+
+                formData.set(
+                    "source_page",
+                    "https://iva-uk.online/contact.html"
+                );
+
+                formData.set(
+                    "referral_permission",
+                    "Not requested or granted"
+                );
+
+                formData.set(
+                    "submission_mode",
+                    TEST_MODE ? "TEST" : "LIVE"
+                );
+
+                formData.set(
+                    "_subject",
+                    (TEST_MODE ? "TEST - " : "") +
+                    "IVA UK Contact - " +
+                    enquiryType.value
+                );
+
+                submitting = true;
+
+                submitButton.disabled = true;
+
+                submitButton.textContent =
+                    "Sending your message...";
+
+                try {
+
+                    const response = await fetch(
+                        FORMSPREE_ENDPOINT,
+                        {
+                            method: "POST",
+                            body: formData,
+                            headers: {
+                                "Accept": "application/json"
+                            }
+                        }
+                    );
+
+                    if (response.ok) {
+
+                        form.reset();
+
+                        updateContactMethod();
+
+                        formContent.hidden = true;
+
+                        successMessage.hidden = false;
+
+                        document.getElementById("successHeading")
+                            .focus({ preventScroll: true });
+
+                        successMessage.scrollIntoView({
+                            behavior: window.matchMedia(
+                                "(prefers-reduced-motion: reduce)"
+                            ).matches ? "auto" : "smooth",
+                            block: "center"
+                        });
+
+                    } else {
+
+                        showError(
+                            "Your message could not be sent. " +
+                            "Please try again later."
+                        );
+
+                    }
+
+                } catch (error) {
+
+                    showError(
+                        "We could not confirm your submission. " +
+                        "Please check your internet connection. " +
+                        "Retrying may create a duplicate message."
+                    );
+
+                } finally {
+
+                    submitting = false;
+
+                    if (!formContent.hidden) {
+
+                        submitButton.disabled =
+                            !submissionsEnabled;
+
+                        submitButton.textContent =
+                            "Send My Message";
+
+                    }
+
+                }
+
+            });
+
+
+            /* ==========================================
+               INITIALISE PAGE
+               ========================================== */
+
+            updateContactMethod();
+
+            const year =
+                document.getElementById("year");
+
+            if (year) {
+
+                year.textContent =
+                    new Date().getFullYear();
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
