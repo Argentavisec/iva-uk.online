@@ -1,0 +1,4143 @@
+
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087f80">
+
+<title>Free Monthly Budget Calculator UK | Income & Expenditure | IVA UK</title>
+
+<meta name="description" content="Use our free UK budget calculator to calculate monthly income, household expenses, debt repayments and disposable income. No registration required.">
+
+<meta name="robots" content="index, follow, max-snippet:-1">
+
+<link rel="canonical" href="https://iva-uk.online/budget-calculator.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free UK Monthly Budget Calculator">
+<meta property="og:description" content="Calculate your monthly income, essential expenditure, debt repayments and remaining disposable income.">
+<meta property="og:url" content="https://iva-uk.online/budget-calculator.html">
+<meta property="og:site_name" content="IVA UK">
+<meta property="og:locale" content="en_GB">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Monthly Budget Calculator UK">
+<meta name="twitter:description" content="Understand your household budget with our free income and expenditure calculator.">
+
+<link rel="stylesheet" href="/style.css">
+
+<style>
+
+:root {
+    --bc-teal:#087f80;
+    --bc-dark:#075e60;
+    --bc-pale:#effaf8;
+    --bc-line:#d4e9e6;
+    --bc-text:#111827;
+    --bc-muted:#475569;
+}
+
+* {
+    box-sizing:border-box;
+}
+
+section[id] {
+    scroll-margin-top:120px;
+}
+
+.bc-disclosure {
+    background:#f1f7f6;
+    padding:14px 0;
+    font-size:13px;
+    line-height:1.7;
+}
+
+.bc-disclosure a {
+    color:var(--bc-dark);
+    text-decoration:underline;
+}
+
+.bc-breadcrumb {
+    padding:18px 0;
+    font-size:14px;
+}
+
+.bc-hero {
+    background:linear-gradient(135deg,#effaf8,#d9f4ef);
+    padding:65px 0;
+}
+
+.bc-hero-grid {
+    display:grid;
+    grid-template-columns:1.6fr 1fr;
+    gap:40px;
+    align-items:center;
+}
+
+.bc-hero h1 {
+    font-size:clamp(36px,5vw,64px);
+    line-height:1.12;
+    margin:15px 0 25px;
+    color:var(--bc-text);
+}
+
+.bc-hero p {
+    line-height:1.8;
+}
+
+.bc-panel {
+    background:white;
+    border:1px solid var(--bc-line);
+    border-radius:18px;
+    padding:30px;
+    box-shadow:0 12px 35px rgba(8,127,128,.08);
+}
+
+.bc-panel h2 {
+    margin-top:0;
+}
+
+.bc-panel .btn {
+    display:block;
+    text-align:center;
+    margin-top:15px;
+}
+
+.bc-small {
+    font-size:13px;
+    color:var(--bc-muted);
+    line-height:1.7;
+}
+
+.bc-stats {
+    padding:30px 0;
+    border-bottom:1px solid var(--bc-line);
+}
+
+.bc-stat-grid {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:20px;
+    text-align:center;
+}
+
+.bc-stat strong {
+    display:block;
+    font-size:30px;
+    color:var(--bc-dark);
+    margin-bottom:8px;
+}
+
+.bc-stat span {
+    font-size:14px;
+    color:var(--bc-muted);
+}
+
+.bc-tool-section {
+    background:#f5faf9;
+    padding:55px 0;
+}
+
+.bc-tool-layout {
+    display:grid;
+    grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);
+    gap:30px;
+    align-items:start;
+}
+
+.bc-form {
+    min-width:0;
+}
+
+.bc-group {
+    background:white;
+    border:1px solid var(--bc-line);
+    border-radius:14px;
+    margin-bottom:20px;
+    overflow:hidden;
+}
+
+.bc-group summary {
+    cursor:pointer;
+    padding:22px;
+    font-size:20px;
+    font-weight:700;
+    color:var(--bc-dark);
+    background:white;
+}
+
+.bc-group[open] summary {
+    background:var(--bc-pale);
+    border-bottom:1px solid var(--bc-line);
+}
+
+.bc-group-body {
+    padding:22px;
+}
+
+.bc-field {
+    margin-bottom:18px;
+}
+
+.bc-field label {
+    display:block;
+    font-size:14px;
+    font-weight:700;
+    margin-bottom:7px;
+}
+
+.bc-input-row {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 135px;
+    gap:10px;
+}
+
+.bc-money-input {
+    position:relative;
+}
+
+.bc-money-input span {
+    position:absolute;
+    left:13px;
+    top:50%;
+    transform:translateY(-50%);
+    color:var(--bc-muted);
+}
+
+.bc-field input,
+.bc-field select {
+    width:100%;
+    min-width:0;
+    padding:12px;
+    border:1px solid #b7cecb;
+    border-radius:8px;
+    background:white;
+    color:var(--bc-text);
+    font-size:15px;
+}
+
+.bc-field input {
+    padding-left:30px;
+}
+
+.bc-field input:focus,
+.bc-field select:focus {
+    outline:2px solid var(--bc-teal);
+    outline-offset:2px;
+}
+
+.bc-subtotal {
+    background:var(--bc-pale);
+    padding:15px;
+    border-radius:8px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    font-weight:700;
+}
+
+.bc-results {
+    position:sticky;
+    top:110px;
+    background:white;
+    border:1px solid var(--bc-line);
+    border-radius:16px;
+    padding:25px;
+    box-shadow:0 8px 25px rgba(8,127,128,.07);
+}
+
+.bc-results h2 {
+    margin-top:0;
+    font-size:27px;
+}
+
+.bc-result-item {
+    padding:15px 0;
+    border-bottom:1px solid var(--bc-line);
+}
+
+.bc-result-item span {
+    display:block;
+    font-size:14px;
+    color:var(--bc-muted);
+}
+
+.bc-result-item strong {
+    display:block;
+    font-size:27px;
+    margin-top:7px;
+    overflow-wrap:anywhere;
+}
+
+.bc-balance {
+    padding:20px;
+    margin:20px 0;
+    border-radius:12px;
+    background:var(--bc-pale);
+}
+
+.bc-balance span {
+    font-size:14px;
+    display:block;
+}
+
+.bc-balance strong {
+    display:block;
+    font-size:clamp(28px,4vw,42px);
+    margin:8px 0;
+    overflow-wrap:anywhere;
+}
+
+.bc-positive {
+    color:#166534;
+}
+
+.bc-negative {
+    color:#b91c1c;
+}
+
+.bc-neutral {
+    color:#334155;
+}
+
+.bc-chart-row {
+    margin:15px 0;
+}
+
+.bc-chart-label {
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    font-size:13px;
+    margin-bottom:7px;
+}
+
+.bc-track {
+    height:12px;
+    background:#e2e8f0;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.bc-fill {
+    height:100%;
+    border-radius:20px;
+    background:var(--bc-teal);
+    width:0;
+    transition:width .2s ease;
+}
+
+.bc-results .btn {
+    display:block;
+    width:100%;
+    text-align:center;
+    margin-top:12px;
+}
+
+.bc-info {
+    background:var(--bc-pale);
+    border:1px solid var(--bc-line);
+    border-left:5px solid var(--bc-teal);
+    padding:22px;
+    border-radius:10px;
+    margin:25px 0;
+    line-height:1.8;
+}
+
+.bc-risk {
+    background:#fff8ed;
+    border:1px solid #ecd4ae;
+    border-left:5px solid #a66b13;
+    padding:22px;
+    border-radius:10px;
+    margin:25px 0;
+    line-height:1.8;
+}
+
+.bc-error {
+    color:#b91c1c;
+    font-weight:700;
+}
+
+.bc-layout {
+    display:grid;
+    grid-template-columns:250px minmax(0,1fr);
+    gap:40px;
+    padding-top:50px;
+    padding-bottom:60px;
+    align-items:start;
+}
+
+.bc-sidebar {
+    position:sticky;
+    top:110px;
+    max-height:calc(100vh - 130px);
+    overflow:auto;
+    background:white;
+    border:1px solid var(--bc-line);
+    border-radius:12px;
+    padding:22px;
+}
+
+.bc-sidebar h2 {
+    font-size:20px;
+    margin-top:0;
+}
+
+.bc-sidebar a {
+    display:block;
+    padding:10px 0;
+    border-bottom:1px solid #edf2f2;
+    text-decoration:none;
+    color:#334155;
+    font-size:14px;
+}
+
+.bc-sidebar .btn {
+    color:white;
+    text-align:center;
+    margin-top:20px;
+}
+
+.bc-content {
+    min-width:0;
+}
+
+.bc-content section {
+    padding:35px 0;
+    border-bottom:1px solid var(--bc-line);
+}
+
+.bc-content section:first-child {
+    padding-top:0;
+}
+
+.bc-content h2 {
+    font-size:clamp(27px,3vw,36px);
+    line-height:1.3;
+}
+
+.bc-content h3 {
+    font-size:21px;
+}
+
+.bc-content p,
+.bc-content li {
+    line-height:1.85;
+}
+
+.bc-content li {
+    margin-bottom:10px;
+}
+
+.bc-content a:not(.btn) {
+    color:var(--bc-dark);
+    text-decoration:underline;
+}
+
+.bc-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:20px;
+    margin:25px 0;
+}
+
+.bc-card {
+    background:white;
+    border:1px solid var(--bc-line);
+    border-radius:12px;
+    padding:25px;
+}
+
+.bc-card h3 {
+    color:var(--bc-dark);
+    margin-top:0;
+}
+
+.bc-card strong.bc-example {
+    display:block;
+    color:var(--bc-dark);
+    font-size:30px;
+    margin:12px 0;
+}
+
+.bc-step {
+    display:flex;
+    align-items:flex-start;
+    gap:18px;
+    padding:22px;
+    border:1px solid var(--bc-line);
+    border-radius:12px;
+    margin-bottom:15px;
+}
+
+.bc-step-number {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-width:42px;
+    height:42px;
+    border-radius:50%;
+    background:var(--bc-teal);
+    color:white;
+    font-weight:800;
+}
+
+.bc-step h3 {
+    margin:0 0 10px;
+}
+
+.bc-step p {
+    margin:0;
+}
+
+.bc-faq details {
+    background:white;
+    border:1px solid var(--bc-line);
+    border-radius:10px;
+    padding:20px;
+    margin-bottom:12px;
+}
+
+.bc-faq details[open] {
+    background:var(--bc-pale);
+}
+
+.bc-faq summary {
+    cursor:pointer;
+    font-weight:700;
+    line-height:1.5;
+}
+
+.bc-final {
+    background:var(--bc-dark);
+    color:white;
+    padding:60px 0;
+    text-align:center;
+}
+
+.bc-final h2 {
+    color:white;
+    font-size:clamp(28px,4vw,42px);
+}
+
+.bc-final p {
+    max-width:800px;
+    margin:20px auto;
+    line-height:1.8;
+}
+
+.bc-final .btn {
+    background:white;
+    color:var(--bc-dark);
+}
+
+.bc-final a:not(.btn),
+footer a {
+    color:white;
+}
+
+#bcPrintSummary {
+    display:none;
+}
+
+[hidden] {
+    display:none !important;
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .bc-fill {
+        transition:none;
+    }
+}
+
+@media(max-width:1000px) {
+
+    .bc-tool-layout,
+    .bc-layout,
+    .bc-hero-grid {
+        grid-template-columns:1fr;
+    }
+
+    .bc-results,
+    .bc-sidebar {
+        position:static;
+        max-height:none;
+    }
+
+    .bc-stat-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+}
+
+@media(max-width:600px) {
+
+    .bc-grid {
+        grid-template-columns:1fr;
+    }
+
+    .bc-hero {
+        padding:35px 0;
+    }
+
+    .bc-panel,
+    .bc-group-body,
+    .bc-results {
+        padding:18px;
+    }
+
+    .bc-input-row {
+        grid-template-columns:minmax(0,1fr) 115px;
+    }
+
+}
+
+@media print {
+
+    @page {
+        margin:18mm;
+    }
+
+    body > * {
+        display:none !important;
+    }
+
+    body > #bcPrintSummary {
+        display:block !important;
+        color:black;
+        background:white;
+        font-family:Arial,sans-serif;
+        font-size:12px;
+    }
+
+    #bcPrintSummary h1 {
+        font-size:24px;
+    }
+
+    #bcPrintSummary h2 {
+        font-size:17px;
+        margin-top:20px;
+    }
+
+    .bc-print-row {
+        display:flex;
+        justify-content:space-between;
+        gap:15px;
+        padding:5px 0;
+        border-bottom:1px solid #ddd;
+        break-inside:avoid;
+    }
+
+}
+
+</style>
+
+<script type="application/ld+json">
+{
+    "@context":"https://schema.org",
+    "@graph":[
+        {
+            "@type":"WebPage",
+            "@id":"https://iva-uk.online/budget-calculator.html#webpage",
+            "url":"https://iva-uk.online/budget-calculator.html",
+            "name":"Free Monthly Budget Calculator UK",
+            "description":"Calculate monthly household income, expenditure, debt repayments and disposable income.",
+            "inLanguage":"en-GB",
+            "isPartOf":{
+                "@type":"WebSite",
+                "name":"IVA UK",
+                "url":"https://iva-uk.online/"
+            },
+            "publisher":{
+                "@type":"Organization",
+                "name":"IVA UK",
+                "url":"https://iva-uk.online/"
+            }
+        },
+        {
+            "@type":"BreadcrumbList",
+            "itemListElement":[
+                {
+                    "@type":"ListItem",
+                    "position":1,
+                    "name":"Home",
+                    "item":"https://iva-uk.online/"
+                },
+                {
+                    "@type":"ListItem",
+                    "position":2,
+                    "name":"Budget Calculator",
+                    "item":"https://iva-uk.online/budget-calculator.html"
+                }
+            ]
+        },
+        {
+            "@type":"WebApplication",
+            "name":"IVA UK Monthly Budget Calculator",
+            "url":"https://iva-uk.online/budget-calculator.html#calculator",
+            "applicationCategory":"FinanceApplication",
+            "operatingSystem":"Any",
+            "browserRequirements":"Requires JavaScript",
+            "offers":{
+                "@type":"Offer",
+                "price":"0",
+                "priceCurrency":"GBP"
+            }
+        }
+    ]
+}
+</script>
+
+</head>
+
+<body>
+
+<a class="skip" href="#main-content">
+    Skip to main content
+</a>
+
+<!-- HEADER -->
+
+<header>
+<div class="navwrap">
+
+    <a class="logo" href="/">
+        IVA <span>UK</span>
+    </a>
+
+    <button class="menu"
+            id="menuButton"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="mainNav">
+        &#9776; Menu
+    </button>
+
+    <nav id="mainNav" aria-label="Main navigation">
+
+        <details>
+            <summary>Start Here</summary>
+            <div>
+                <a href="/debt-help.html">Debt Help</a>
+                <a href="/what-is-an-iva.html">What Is an IVA?</a>
+                <a href="/iva-eligibility.html">IVA Eligibility</a>
+                <a href="/how-long-does-an-iva-last.html">How Long IVAs Last</a>
+                <a href="/iva-credit-score.html">IVA and Credit Score</a>
+                <a href="/is-an-iva-right-for-me.html">Is an IVA Right for Me?</a>
+                <a href="/iva-pros-and-cons.html">IVA Pros and Cons</a>
+                <a href="/iva-companies.html">IVA Companies</a>
+                <a href="/apply-for-an-iva.html">Apply for an IVA</a>
+                <a href="/iva-calculator.html">IVA Calculator</a>
+            </div>
+        </details>
+
+        <details>
+            <summary>Debt Solutions</summary>
+            <div>
+                <a href="/what-is-an-iva.html">Individual Voluntary Arrangement</a>
+                <a href="/debt-management-plan.html">Debt Management Plan</a>
+                <a href="/debt-relief-order.html">Debt Relief Order</a>
+                <a href="/bankruptcy.html">Bankruptcy</a>
+                <a href="/breathing-space.html">Breathing Space</a>
+                <a href="/iva-vs-dmp.html">IVA vs DMP</a>
+                <a href="/iva-vs-bankruptcy.html">IVA vs Bankruptcy</a>
+                <a href="/iva-vs-dro.html">IVA vs DRO</a>
+            </div>
+        </details>
+
+        <details>
+            <summary>Debt Types</summary>
+            <div>
+                <a href="/credit-card-debt.html">Credit Card Debt</a>
+                <a href="/personal-loan-debt.html">Personal Loan Debt</a>
+                <a href="/catalogue-debt.html">Catalogue Debt</a>
+                <a href="/payday-loan-debt.html">Payday Loan Debt</a>
+                <a href="/overdraft-debt.html">Overdraft Debt</a>
+                <a href="/klarna-debt.html">Klarna Debt</a>
+                <a href="/council-tax-debt.html">Council Tax Debt</a>
+                <a href="/utility-debt.html">Utility Debt</a>
+                <a href="/hmrc-debt.html">HMRC Debt</a>
+                <a href="/gambling-debt.html">Gambling Debt</a>
+            </div>
+        </details>
+
+        <details>
+            <summary>Resources</summary>
+            <div>
+                <a href="/iva-calculator.html">IVA Calculator</a>
+                <a href="/budget-calculator.html" aria-current="page">Budget Calculator</a>
+                <a href="/debt-collectors.html">Debt Collection Companies</a>
+                <a href="/bailiff-help.html">Bailiff Help</a>
+                <a href="/#faq">Frequently Asked Questions</a>
+                <a href="/blog/">Latest Articles</a>
+                <a href="/about.html">About Us</a>
+                <a href="/contact.html">Contact Us</a>
+            </div>
+        </details>
+
+    </nav>
+
+    <a class="btn topcta" href="/iva-eligibility.html">
+        Start Free Enquiry
+    </a>
+
+</div>
+</header>
+
+<!-- COMMERCIAL DISCLOSURE -->
+
+<div class="bc-disclosure">
+<div class="wrap">
+
+    IVA UK is a commercial debt information
+    and introduction service.
+
+    We are not authorised or regulated by
+    the Financial Conduct Authority.
+
+    Our calculators provide general educational
+    information, not personal debt advice.
+
+    We may receive remuneration for lawful introductions.
+
+    <a href="https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt/debt-advice-locator">
+        Free independent debt advice is available.
+    </a>
+
+</div>
+</div>
+
+<main id="main-content">
+
+<div class="wrap bc-breadcrumb">
+    <a href="/">Home</a> &rsaquo; Budget Calculator
+</div>
+
+<!-- HERO -->
+
+<section class="bc-hero">
+<div class="wrap bc-hero-grid">
+
+    <div>
+
+        <p class="eyebrow">
+            FREE UK BUDGET PLANNING TOOL
+        </p>
+
+        <h1>Take control of your monthly household budget.</h1>
+
+        <p class="intro">
+
+            Calculate your income, household bills,
+            living expenses and debt repayments
+            with our free income and expenditure
+            calculator.
+
+        </p>
+
+        <p>
+
+            Understand how much money comes into
+            your household, where it goes and
+            how much remains each month after
+            your existing financial commitments.
+
+        </p>
+
+        <div class="actions">
+
+            <a class="btn" href="#calculator">
+                Calculate Your Monthly Budget
+            </a>
+
+            <a class="btn outline" href="/debt-help.html">
+                Explore Debt Help
+            </a>
+
+        </div>
+
+        <p class="bc-small">
+
+            Free to use. No registration required.
+
+            Your calculator entries are processed
+            locally in your browser by this tool.
+
+            Results are illustrative and do not
+            establish eligibility for any debt solution.
+
+        </p>
+
+    </div>
+
+    <aside class="bc-panel">
+
+        <p class="eyebrow">
+            UNDERSTAND YOUR MONEY
+        </p>
+
+        <h2>What can you calculate?</h2>
+
+        <ul class="ticks">
+            <li>Total monthly household income</li>
+            <li>Housing and household bills</li>
+            <li>Food and essential expenditure</li>
+            <li>Transport and vehicle costs</li>
+            <li>Existing debt repayments</li>
+            <li>Remaining disposable income</li>
+            <li>Monthly budget shortfall</li>
+            <li>Printable budget summary</li>
+        </ul>
+
+        <a class="btn" href="#calculator">
+            Start Free Budget Calculator
+        </a>
+
+        <p class="bc-small">
+
+            You do not need to provide your
+            name, telephone number, email address
+            or bank account details.
+
+        </p>
+
+    </aside>
+
+</div>
+</section>
+
+<!-- KEY FACTS -->
+
+<section class="bc-stats">
+<div class="wrap bc-stat-grid">
+
+    <div class="bc-stat">
+        <strong>£0</strong>
+        <span>Cost to use</span>
+    </div>
+
+    <div class="bc-stat">
+        <strong>50+</strong>
+        <span>Income and expenditure fields</span>
+    </div>
+
+    <div class="bc-stat">
+        <strong>Instant</strong>
+        <span>Monthly calculations</span>
+    </div>
+
+    <div class="bc-stat">
+        <strong>Private</strong>
+        <span>No calculator submission required</span>
+    </div>
+
+</div>
+</section>
+
+<!-- BUDGET CALCULATOR -->
+
+<section class="bc-tool-section" id="calculator">
+<div class="wrap">
+
+    <p class="eyebrow">
+        INTERACTIVE INCOME AND EXPENDITURE TOOL
+    </p>
+
+    <h2>Free monthly budget calculator</h2>
+
+    <p>
+
+        Enter your regular income and expenditure.
+
+        Choose the payment frequency for each
+        amount and the calculator will automatically
+        convert it into a monthly equivalent.
+
+        Leave categories that do not apply to
+        you at zero.
+
+    </p>
+
+    <div class="bc-info">
+
+        Use take-home income after tax and
+        other payroll deductions.
+
+        Only include income available to the
+        household budget you are calculating.
+
+        Avoid counting the same income or
+        expense more than once.
+
+    </div>
+
+    <noscript>
+        <p class="bc-risk">
+            JavaScript must be enabled to use
+            this interactive budget calculator.
+        </p>
+    </noscript>
+
+    <div class="bc-tool-layout">
+
+        <form class="bc-form"
+              id="bcForm"
+              autocomplete="off"
+              novalidate>
+
+            <div id="bcFields"></div>
+
+            <p id="bcError"
+               class="bc-error"
+               role="alert"
+               hidden></p>
+
+            <div class="actions">
+
+                <button type="button"
+                        class="btn"
+                        id="bcExample">
+                    Load Example Budget
+                </button>
+
+                <button type="button"
+                        class="btn outline"
+                        id="bcReset">
+                    Reset All Amounts
+                </button>
+
+            </div>
+
+            <p class="bc-small">
+
+                The example uses fictional household
+                figures for demonstration purposes.
+
+                It is not a recommended spending
+                allowance or affordability standard.
+
+            </p>
+
+        </form>
+
+        <!-- LIVE RESULTS -->
+
+        <aside class="bc-results">
+
+            <p class="eyebrow">
+                YOUR MONTHLY SUMMARY
+            </p>
+
+            <h2>Budget results</h2>
+
+            <div id="bcResultsContent"
+                 aria-live="polite">
+
+                <div class="bc-result-item">
+                    <span>Total monthly income</span>
+                    <strong id="bcIncome">£0.00</strong>
+                </div>
+
+                <div class="bc-result-item">
+                    <span>Living costs and other non-debt expenditure</span>
+                    <strong id="bcExpenses">£0.00</strong>
+                </div>
+
+                <div class="bc-result-item">
+                    <span>Available before debt repayments</span>
+                    <strong id="bcBeforeDebt">£0.00</strong>
+                </div>
+
+                <div class="bc-result-item">
+                    <span>Existing debt repayments</span>
+                    <strong id="bcDebt">£0.00</strong>
+                </div>
+
+                <div class="bc-result-item">
+                    <span>Total monthly expenditure</span>
+                    <strong id="bcTotalExpenses">£0.00</strong>
+                </div>
+
+                <div class="bc-balance">
+
+                    <span>Remaining monthly balance</span>
+
+                    <strong id="bcRemaining"
+                            class="bc-neutral">
+                        £0.00
+                    </strong>
+
+                    <p id="bcStatus"
+                       class="bc-small">
+                        Enter your income and expenditure.
+                    </p>
+
+                </div>
+
+                <h3>Expenditure breakdown</h3>
+
+                <div id="bcChart"></div>
+
+                <div class="bc-info"
+                     id="bcExplanation">
+
+                    Your budget results will update
+                    automatically as you enter amounts.
+
+                </div>
+
+            </div>
+
+            <button type="button"
+                    class="btn outline"
+                    id="bcPrint">
+                Print My Budget
+            </button>
+
+            <a class="btn"
+               href="https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt/debt-advice-locator">
+                Find Free Debt Advice
+            </a>
+
+            <a class="btn outline"
+               href="/iva-eligibility.html">
+                Start Free Factual Enquiry
+            </a>
+
+            <p class="bc-small">
+
+                A positive or negative budget balance
+                does not establish suitability for an IVA,
+                DMP, DRO or bankruptcy.
+
+                An appropriate professional must consider
+                your wider financial circumstances.
+
+            </p>
+
+        </aside>
+
+    </div>
+
+</div>
+</section>
+
+<!-- INFORMATION GUIDE -->
+
+<div class="wrap bc-layout">
+
+<aside class="bc-sidebar">
+
+    <h2>In this guide</h2>
+
+    <a href="#calculator">Budget calculator</a>
+    <a href="#what-is-budget">What is a budget?</a>
+    <a href="#how-to-use">How to use the calculator</a>
+    <a href="#monthly-income">Calculating monthly income</a>
+    <a href="#payment-frequency">Payment frequencies</a>
+    <a href="#essential-expenses">Essential living expenses</a>
+    <a href="#priority-debts">Priority debts</a>
+    <a href="#disposable-income">Disposable income</a>
+    <a href="#example-budget">Example monthly budget</a>
+    <a href="#negative-budget">Negative monthly budget</a>
+    <a href="#positive-budget">Positive monthly budget</a>
+    <a href="#irregular-income">Irregular income</a>
+    <a href="#joint-budget">Joint household budgets</a>
+    <a href="#budgeting-tips">Budgeting tips</a>
+    <a href="#iva-budget">IVA income and expenditure</a>
+    <a href="#debt-solutions">Available debt solutions</a>
+    <a href="#privacy">Calculator privacy</a>
+    <a href="#our-service">Our introduction service</a>
+    <a href="#faq">Frequently asked questions</a>
+    <a href="#sources">Independent resources</a>
+
+    <a class="btn" href="#calculator">
+        Calculate Your Budget
+    </a>
+
+</aside>
+
+<article class="bc-content">
+
+<!-- WHAT IS A BUDGET -->
+
+<section id="what-is-budget">
+
+    <h2>What is a monthly budget?</h2>
+
+    <p>
+
+        A monthly budget is a record of
+        the money you receive and the money
+        you spend during a typical month.
+
+        It can help you understand your
+        household finances, identify financial commitments
+        and prepare for future expenditure.
+
+    </p>
+
+    <p>
+
+        An income and expenditure assessment is
+        particularly useful when you are struggling
+        to maintain existing credit repayments or
+        household bills.
+
+    </p>
+
+    <div class="bc-grid">
+
+        <div class="bc-card">
+            <h3>Income</h3>
+            <p>
+                Wages, pensions, benefits and other
+                regular money available to your household.
+            </p>
+        </div>
+
+        <div class="bc-card">
+            <h3>Expenditure</h3>
+            <p>
+                Housing, food, utilities, transport,
+                insurance and other living costs.
+            </p>
+        </div>
+
+        <div class="bc-card">
+            <h3>Debt repayments</h3>
+            <p>
+                Existing payments towards credit cards,
+                loans, overdrafts and other liabilities.
+            </p>
+        </div>
+
+        <div class="bc-card">
+            <h3>Remaining balance</h3>
+            <p>
+                The difference between your income
+                and total recorded expenditure.
+            </p>
+        </div>
+
+    </div>
+
+    <a class="btn" href="#calculator">
+        Calculate Your Monthly Budget
+    </a>
+
+</section>
+
+<!-- HOW TO USE -->
+
+<section id="how-to-use">
+
+    <h2>How to use our income and expenditure calculator</h2>
+
+    <div class="bc-step">
+        <span class="bc-step-number">1</span>
+        <div>
+            <h3>Enter your take-home income</h3>
+            <p>
+                Include regular wages, benefits,
+                pensions and other available income.
+            </p>
+        </div>
+    </div>
+
+    <div class="bc-step">
+        <span class="bc-step-number">2</span>
+        <div>
+            <h3>Add housing and household costs</h3>
+            <p>
+                Enter rent, mortgage payments, council tax,
+                utilities and other regular household bills.
+            </p>
+        </div>
+    </div>
+
+    <div class="bc-step">
+        <span class="bc-step-number">3</span>
+        <div>
+            <h3>Include everyday living expenses</h3>
+            <p>
+                Record food, clothing, transport, childcare,
+                healthcare and other regular expenditure.
+            </p>
+        </div>
+    </div>
+
+    <div class="bc-step">
+        <span class="bc-step-number">4</span>
+        <div>
+            <h3>Add existing debt repayments</h3>
+            <p>
+                Include payments towards outstanding credit
+                and separately recorded arrears.
+            </p>
+        </div>
+    </div>
+
+    <div class="bc-step">
+        <span class="bc-step-number">5</span>
+        <div>
+            <h3>Review your monthly results</h3>
+            <p>
+                See your estimated remaining income
+                or monthly budget shortfall.
+            </p>
+        </div>
+    </div>
+
+    <div class="bc-step">
+        <span class="bc-step-number">6</span>
+        <div>
+            <h3>Print your budget summary</h3>
+            <p>
+                Keep a copy for your own records
+                or discuss it with an independent
+                debt adviser.
+            </p>
+        </div>
+    </div>
+
+    <a class="btn" href="#calculator">
+        Start Your Free Budget
+    </a>
+
+</section>
+
+<!-- INCOME -->
+
+<section id="monthly-income">
+
+    <h2>What should you include as monthly income?</h2>
+
+    <p>
+
+        Your budget should reflect the money
+        that is genuinely available to meet
+        your financial commitments.
+
+    </p>
+
+    <ul>
+        <li>Take-home wages and salaries.</li>
+        <li>Self-employed income after business costs and appropriate tax provision.</li>
+        <li>Universal Credit.</li>
+        <li>Child Benefit.</li>
+        <li>State and private pensions.</li>
+        <li>Maintenance payments received.</li>
+        <li>Disability-related benefits.</li>
+        <li>Regular household contributions.</li>
+        <li>Other reliable income.</li>
+    </ul>
+
+    <div class="bc-info">
+
+        Some income may be intended to meet
+        particular needs, such as disability-related costs.
+
+        Include the corresponding expenditure and obtain
+        professional guidance before treating that income
+        as available for debt repayments.
+
+    </div>
+
+    <p>
+
+        Credit card borrowing, overdraft withdrawals
+        and new loans should not be recorded
+        as ordinary household income.
+
+    </p>
+
+</section>
+
+<!-- PAYMENT FREQUENCIES -->
+
+<section id="payment-frequency">
+
+    <h2>How do you convert weekly income into monthly income?</h2>
+
+    <p>
+
+        Not everyone receives wages or pays
+        bills on a calendar-month basis.
+
+        Our calculator automatically converts regular
+        payments into average monthly equivalents.
+
+    </p>
+
+    <div class="bc-grid">
+
+        <div class="bc-card">
+            <h3>Weekly payments</h3>
+            <p>Weekly amount × 52 ÷ 12.</p>
+            <strong class="bc-example">£433.33</strong>
+            <p>Monthly equivalent of £100 per week.</p>
+        </div>
+
+        <div class="bc-card">
+            <h3>Fortnightly payments</h3>
+            <p>Fortnightly amount × 26 ÷ 12.</p>
+            <strong class="bc-example">£216.67</strong>
+            <p>Monthly equivalent of £100 every two weeks.</p>
+        </div>
+
+        <div class="bc-card">
+            <h3>Four-weekly payments</h3>
+            <p>Four-weekly amount × 13 ÷ 12.</p>
+            <strong class="bc-example">£108.33</strong>
+            <p>Monthly equivalent of £100 every four weeks.</p>
+        </div>
+
+        <div class="bc-card">
+            <h3>Annual payments</h3>
+            <p>Annual amount ÷ 12.</p>
+            <strong class="bc-example">£50.00</strong>
+            <p>Monthly equivalent of a £600 annual bill.</p>
+        </div>
+
+    </div>
+
+    <p>
+
+        These calculations provide average monthly
+        figures rather than predicting the exact
+        cash available on a particular date.
+
+        Actual payment dates should also be
+        considered when managing household finances.
+
+    </p>
+
+    <a class="btn" href="#calculator">
+        Convert Your Regular Payments
+    </a>
+
+</section>
+
+<!-- ESSENTIAL EXPENSES -->
+
+<section id="essential-expenses">
+
+    <h2>What are essential living expenses?</h2>
+
+    <p>
+
+        Essential living expenses are costs associated
+        with maintaining your household, health,
+        employment and everyday needs.
+
+        The amount required will vary between
+        individuals and households.
+
+    </p>
+
+    <div class="bc-grid">
+
+        <div class="bc-card">
+            <h3>Housing</h3>
+            <ul>
+                <li>Rent or mortgage.</li>
+                <li>Council tax.</li>
+                <li>Service charges.</li>
+                <li>Essential home maintenance.</li>
+            </ul>
+        </div>
+
+        <div class="bc-card">
+            <h3>Household bills</h3>
+            <ul>
+                <li>Gas and electricity.</li>
+                <li>Water.</li>
+                <li>Telephone and internet.</li>
+                <li>Necessary insurance.</li>
+            </ul>
+        </div>
+
+        <div class="bc-card">
+            <h3>Food and personal needs</h3>
+            <ul>
+                <li>Groceries.</li>
+                <li>Household cleaning products.</li>
+                <li>Clothing and footwear.</li>
+                <li>Personal care.</li>
+            </ul>
+        </div>
+
+        <div class="bc-card">
+            <h3>Transport</h3>
+            <ul>
+                <li>Fuel.</li>
+                <li>Public transport.</li>
+                <li>Vehicle insurance.</li>
+                <li>MOT, tax and maintenance.</li>
+            </ul>
+        </div>
+
+        <div class="bc-card">
+            <h3>Family commitments</h3>
+            <ul>
+                <li>Childcare.</li>
+                <li>School expenses.</li>
+                <li>Child maintenance.</li>
+                <li>Other dependant costs.</li>
+            </ul>
+        </div>
+
+        <div class="bc-card">
+            <h3>Health and accessibility</h3>
+            <ul>
+                <li>Prescriptions.</li>
+                <li>Dental expenses.</li>
+                <li>Optical expenses.</li>
+                <li>Disability-related expenditure.</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="bc-risk">
+
+        Do not deliberately underestimate essential
+        living costs to make a debt repayment
+        appear affordable.
+
+        A sustainable budget should reflect realistic
+        household needs and foreseeable expenditure.
+
+    </div>
+
+</section>
+
+<!-- PRIORITY DEBTS -->
+
+<section id="priority-debts">
+
+    <h2>Which debts are considered priority debts?</h2>
+
+    <p>
+
+        Priority debts are generally liabilities where
+        non-payment may result in particularly serious
+        consequences.
+
+        They are not necessarily the debts with
+        the highest interest rates or largest balances.
+
+    </p>
+
+    <ul>
+        <li>Rent and mortgage arrears.</li>
+        <li>Council tax arrears.</li>
+        <li>Gas and electricity arrears.</li>
+        <li>Certain tax liabilities.</li>
+        <li>Court fines.</li>
+        <li>Child maintenance arrears.</li>
+        <li>Certain secured borrowing and essential hire purchase agreements.</li>
+    </ul>
+
+    <p>
+
+        Credit cards, unsecured personal loans and
+        overdrafts are commonly treated as non-priority
+        debts, although they can still have serious
+        financial and legal consequences.
+
+    </p>
+
+    <div class="bc-risk">
+
+        If you are facing eviction, repossession,
+        enforcement action or an urgent court deadline,
+        seek independent debt advice promptly.
+
+        Completing this calculator does not stop
+        creditor action or legal deadlines.
+
+    </div>
+
+    <a class="btn" href="/council-tax-debt.html">
+        Understand Priority Debt
+    </a>
+
+</section>
+
+<!-- DISPOSABLE INCOME -->
+
+<section id="disposable-income">
+
+    <h2>What is disposable income?</h2>
+
+    <p>
+
+        In household budgeting, disposable income is
+        often used to describe the money remaining
+        after relevant living expenses have been deducted
+        from available income.
+
+    </p>
+
+    <p>
+
+        Our calculator distinguishes between the amount
+        remaining before existing debt repayments and
+        the amount remaining after those repayments.
+
+    </p>
+
+    <div class="bc-info">
+
+        <strong>Available before debt repayments</strong>
+
+        <p>
+            Monthly income minus recorded non-debt
+            expenditure.
+        </p>
+
+        <strong>Remaining monthly balance</strong>
+
+        <p>
+            Monthly income minus recorded non-debt
+            expenditure and existing debt repayments.
+        </p>
+
+    </div>
+
+    <p>
+
+        The calculated figure is not necessarily the
+        amount you can afford to pay into a
+        formal debt arrangement.
+
+        An adviser may identify additional essential costs,
+        priority liabilities, irregular expenditure or other
+        relevant financial circumstances.
+
+    </p>
+
+    <a class="btn" href="#calculator">
+        Calculate Your Disposable Income
+    </a>
+
+</section>
+
+<!-- EXAMPLE BUDGET -->
+
+<section id="example-budget">
+
+    <h2>Example monthly household budget</h2>
+
+    <p>
+
+        The following fictional example demonstrates how
+        income, living expenses and debt repayments
+        affect the remaining household balance.
+
+    </p>
+
+    <div class="bc-grid">
+
+        <div class="bc-card">
+            <h3>Monthly take-home income</h3>
+            <strong class="bc-example">£2,200</strong>
+            <p>Total available monthly income.</p>
+        </div>
+
+        <div class="bc-card">
+            <h3>Monthly living expenses</h3>
+            <strong class="bc-example">£1,750</strong>
+            <p>Recorded household and living costs.</p>
+        </div>
+
+        <div class="bc-card">
+            <h3>Before debt repayments</h3>
+            <strong class="bc-example">£450</strong>
+            <p>Income remaining before debt repayments.</p>
+        </div>
+
+        <div class="bc-card">
+            <h3>Existing debt repayments</h3>
+            <strong class="bc-example">£600</strong>
+            <p>Current monthly credit commitments.</p>
+        </div>
+
+    </div>
+
+    <div class="bc-risk">
+
+        <h3>Illustrative monthly shortfall: £150</h3>
+
+        Total recorded expenditure is £2,350,
+        compared with monthly income of £2,200.
+
+        This example demonstrates a budget deficit.
+
+        It does not establish eligibility for any
+        particular debt solution.
+
+    </div>
+
+    <a class="btn" href="#calculator">
+        Calculate Your Own Budget
+    </a>
+
+</section>
+
+<!-- NEGATIVE BUDGET -->
+
+<section id="negative-budget">
+
+    <h2>What happens if your monthly budget is negative?</h2>
+
+    <p>
+
+        A negative monthly balance means that your
+        recorded expenditure exceeds your recorded income.
+
+        This is commonly described as a budget
+        deficit or monthly shortfall.
+
+    </p>
+
+    <p>
+
+        A persistent shortfall may make it difficult
+        to maintain household bills and existing credit
+        repayments without further borrowing.
+
+    </p>
+
+    <h3>Factors to consider</h3>
+
+    <ul>
+        <li>Whether all income has been recorded accurately.</li>
+        <li>Whether any expenditure has been counted twice.</li>
+        <li>Whether essential household costs are being maintained.</li>
+        <li>Whether income or expenditure has recently changed.</li>
+        <li>Whether additional benefits or support may be available.</li>
+        <li>Whether independent debt advice is needed.</li>
+    </ul>
+
+    <div class="bc-info">
+
+        Free independent debt advice is available
+        through organisations listed by MoneyHelper.
+
+        A qualified adviser can consider the wider
+        financial position and available options.
+
+    </div>
+
+    <a class="btn"
+       href="https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt/debt-advice-locator">
+        Find Free Debt Advice
+    </a>
+
+</section>
+
+<!-- POSITIVE BUDGET -->
+
+<section id="positive-budget">
+
+    <h2>What if you have money left over each month?</h2>
+
+    <p>
+
+        A positive budget balance indicates that your
+        recorded income exceeds your recorded expenditure.
+
+        However, this does not automatically mean that
+        all remaining income is available for additional
+        debt repayments.
+
+    </p>
+
+    <p>
+
+        Consider irregular costs that may not occur
+        every month, including:
+
+    </p>
+
+    <ul>
+        <li>Vehicle repairs and servicing.</li>
+        <li>Home maintenance.</li>
+        <li>Replacement household appliances.</li>
+        <li>Annual insurance payments.</li>
+        <li>School and family expenses.</li>
+        <li>Unexpected essential expenditure.</li>
+    </ul>
+
+    <p>
+
+        Including realistic provision for irregular expenses
+        may provide a more accurate picture of your
+        financial position.
+
+    </p>
+
+</section>
+
+<!-- IRREGULAR INCOME -->
+
+<section id="irregular-income">
+
+    <h2>How do you budget with irregular income?</h2>
+
+    <p>
+
+        People who are self-employed, work overtime,
+        receive commission or work variable shifts may
+        have different income levels each month.
+
+    </p>
+
+    <p>
+
+        Reviewing several months of actual income can
+        help identify an average and understand how
+        much income varies.
+
+    </p>
+
+    <h3>Illustrative income example</h3>
+
+    <div class="bc-grid">
+
+        <div class="bc-card">
+            <h3>Month one</h3>
+            <strong class="bc-example">£1,800</strong>
+        </div>
+
+        <div class="bc-card">
+            <h3>Month two</h3>
+            <strong class="bc-example">£2,100</strong>
+        </div>
+
+        <div class="bc-card">
+            <h3>Month three</h3>
+            <strong class="bc-example">£2,400</strong>
+        </div>
+
+        <div class="bc-card">
+            <h3>Average monthly income</h3>
+            <strong class="bc-example">£2,100</strong>
+        </div>
+
+    </div>
+
+    <p>
+
+        An average does not guarantee that the same
+        income will be received in future months.
+
+        Lower-income periods and foreseeable changes should
+        also be considered.
+
+    </p>
+
+</section>
+
+<!-- JOINT BUDGET -->
+
+<section id="joint-budget">
+
+    <h2>How do you calculate a joint household budget?</h2>
+
+    <p>
+
+        Couples and people sharing household expenses may
+        wish to calculate either a combined household budget
+        or their individual share of financial commitments.
+
+    </p>
+
+    <div class="bc-grid">
+
+        <div class="bc-card">
+            <h3>Combined household budget</h3>
+            <p>
+                Record the available income of the household
+                and its total shared expenditure.
+            </p>
+        </div>
+
+        <div class="bc-card">
+            <h3>Individual budget</h3>
+            <p>
+                Record your own available income and your
+                actual share of household expenses.
+            </p>
+        </div>
+
+    </div>
+
+    <p>
+
+        Use one consistent approach throughout the calculator.
+
+        Do not include all household income while only
+        recording one person's share of the household costs.
+
+    </p>
+
+    <div class="bc-info">
+
+        A partner is not automatically legally responsible
+        for another person's individual debts.
+
+        Joint liabilities and shared assets require separate
+        consideration.
+
+    </div>
+
+</section>
+
+<!-- BUDGETING TIPS -->
+
+<section id="budgeting-tips">
+
+    <h2>Ten practical household budgeting tips</h2>
+
+    <div class="bc-step">
+        <span class="bc-step-number">1</span>
+        <div>
+            <h3>Review recent bank statements</h3>
+            <p>
+                Use actual transactions rather than relying
+                entirely on estimates.
+            </p>
+        </div>
+    </div>
+
+    <div class="bc-step">
+        <span class="bc-step-number">2</span>
+        <div>
+            <h3>Record essential costs accurately</h3>
+            <p>
+                Include realistic housing, food, energy
+                and transport expenditure.
+            </p>
+        </div>
+    </div>
+
+    <div class="bc-step">
+        <span class="bc-step-number">3</span>
+        <div>
+            <h3>Account for annual bills</h3>
+            <p>
+                Divide annual expenses into monthly equivalents
+                when preparing an average budget.
+            </p>
+        </div>
+    </div>
+
+    <div class="bc-step">
+        <span class="bc-step-number">4</span>
+        <div>
+            <h3>Review subscriptions</h3>
+            <p>
+                Identify services you no longer use,
+                while considering cancellation conditions.
+            </p>
+        </div>
+    </div>
+
+    <div class="bc-step">
+        <span class="bc-step-number">5</span>
+        <div>
+            <h3>Understand payment dates</h3>
+            <p>
+                Check when wages arrive and when
+                regular bills are due.
+            </p>
+        </div>
+    </div>
+
+    <div class="bc-step">
+        <span class="bc-step-number">6</span>
+        <div>
+            <h3>Check available support</h3>
+            <p>
+                Explore independent information about benefits,
+                grants and household support schemes.
+            </p>
+        </div>
+    </div>
+
+    <div class="bc-step">
+        <span class="bc-step-number">7</span>
+        <div>
+            <h3>Record outstanding debts</h3>
+            <p>
+                Maintain an accurate list of balances,
+                creditors and existing repayment commitments.
+            </p>
+        </div>
+    </div>
+
+    <div class="bc-step">
+        <span class="bc-step-number">8</span>
+        <div>
+            <h3>Allow for irregular expenditure</h3>
+            <p>
+                Consider repairs, replacement appliances and
+                other foreseeable household costs.
+            </p>
+        </div>
+    </div>
+
+    <div class="bc-step">
+        <span class="bc-step-number">9</span>
+        <div>
+            <h3>Review changes in circumstances</h3>
+            <p>
+                Update your budget when income, housing
+                costs or family circumstances change.
+            </p>
+        </div>
+    </div>
+
+    <div class="bc-step">
+        <span class="bc-step-number">10</span>
+        <div>
+            <h3>Access independent advice when needed</h3>
+            <p>
+                Seek appropriate assistance if existing financial
+                commitments have become difficult to maintain.
+            </p>
+        </div>
+    </div>
+
+    <a class="btn" href="#calculator">
+        Review Your Monthly Spending
+    </a>
+
+</section>
+
+<!-- IVA BUDGET -->
+
+<section id="iva-budget">
+
+    <h2>How is income and expenditure calculated for an IVA?</h2>
+
+    <p>
+
+        An Individual Voluntary Arrangement involves a
+        formal proposal to creditors based on the
+        individual's financial circumstances.
+
+        An insolvency practitioner will consider relevant
+        income, expenditure, assets, debts and other
+        financial information.
+
+    </p>
+
+    <h3>Information that may be considered</h3>
+
+    <ul>
+        <li>Regular take-home income.</li>
+        <li>Household contributions.</li>
+        <li>Housing and essential living expenses.</li>
+        <li>Dependants and childcare costs.</li>
+        <li>Transport and employment expenses.</li>
+        <li>Health-related expenditure.</li>
+        <li>Priority liabilities.</li>
+        <li>Assets and property.</li>
+        <li>Changes in financial circumstances.</li>
+    </ul>
+
+    <p>
+
+        Professional assessments may use recognised budgeting
+        frameworks alongside consideration of individual needs
+        and circumstances.
+
+    </p>
+
+    <div class="bc-risk">
+
+        This calculator does not use a formal
+        insolvency affordability assessment or confidential
+        spending guidelines.
+
+        It does not calculate a proposed IVA contribution,
+        determine eligibility or guarantee creditor approval.
+
+        IVAs involve fees, restrictions and credit
+        consequences and may fail.
+
+    </div>
+
+    <div class="actions">
+
+        <a class="btn" href="/iva-calculator.html">
+            Explore Our IVA Calculator
+        </a>
+
+        <a class="btn outline" href="/iva-pros-and-cons.html">
+            Understand IVA Risks
+        </a>
+
+    </div>
+
+</section>
+
+<!-- DEBT SOLUTIONS -->
+
+<section id="debt-solutions">
+
+    <h2>What debt solutions are available if repayments are unaffordable?</h2>
+
+    <p>
+
+        There are several informal and formal options
+        for dealing with personal debt in England
+        and Wales.
+
+        Their suitability depends on individual financial
+        circumstances and applicable requirements.
+
+    </p>
+
+    <div class="bc-grid">
+
+        <div class="bc-card">
+
+            <h3>Individual Voluntary Arrangement</h3>
+
+            <p>
+                A formal insolvency arrangement involving
+                an agreed proposal to creditors.
+            </p>
+
+            <p>
+                Qualifying remaining balances may be released
+                following successful completion.
+            </p>
+
+            <p>
+                Fees, restrictions and failure risks apply.
+            </p>
+
+            <a href="/what-is-an-iva.html">
+                Understand how IVAs work
+            </a>
+
+        </div>
+
+        <div class="bc-card">
+
+            <h3>Debt Management Plan</h3>
+
+            <p>
+                An informal repayment arrangement for
+                eligible unsecured debts.
+            </p>
+
+            <p>
+                Interest freezes and creditor cooperation
+                are not guaranteed.
+            </p>
+
+            <a href="/debt-management-plan.html">
+                Understand Debt Management Plans
+            </a>
+
+        </div>
+
+        <div class="bc-card">
+
+            <h3>Debt Relief Order</h3>
+
+            <p>
+                A formal procedure for qualifying individuals
+                who satisfy statutory debt, asset and
+                income requirements.
+            </p>
+
+            <p>
+                Restrictions and credit consequences apply.
+            </p>
+
+            <a href="/debt-relief-order.html">
+                Understand Debt Relief Orders
+            </a>
+
+        </div>
+
+        <div class="bc-card">
+
+            <h3>Bankruptcy</h3>
+
+            <p>
+                A formal insolvency procedure that may
+                release qualifying liabilities.
+            </p>
+
+            <p>
+                Property, assets, income and employment
+                may be affected.
+            </p>
+
+            <a href="/bankruptcy.html">
+                Understand bankruptcy consequences
+            </a>
+
+        </div>
+
+        <div class="bc-card">
+
+            <h3>Breathing Space</h3>
+
+            <p>
+                Temporary statutory protection for qualifying
+                debts in England and Wales.
+            </p>
+
+            <p>
+                It does not permanently cancel debts.
+            </p>
+
+            <a href="/breathing-space.html">
+                Understand Breathing Space
+            </a>
+
+        </div>
+
+        <div class="bc-card">
+
+            <h3>Creditor hardship support</h3>
+
+            <p>
+                Creditors may offer appropriate support
+                where financial difficulties arise.
+            </p>
+
+            <p>
+                Available arrangements vary according to
+                the circumstances.
+            </p>
+
+            <a href="/debt-help.html">
+                Explore general debt information
+            </a>
+
+        </div>
+
+    </div>
+
+    <p>
+
+        Scotland and Northern Ireland have separate
+        debt and insolvency procedures.
+
+        Independent advice should reflect the jurisdiction
+        in which you live.
+
+    </p>
+
+    <a class="btn"
+       href="https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt/debt-advice-locator">
+        Find Independent Debt Advice
+    </a>
+
+</section>
+
+<!-- PRIVACY -->
+
+<section id="privacy">
+
+    <h2>Is the budget calculator private?</h2>
+
+    <p>
+
+        The budget calculator performs its calculations
+        locally within your web browser.
+
+        It does not require registration or the
+        submission of personal contact information.
+
+    </p>
+
+    <ul>
+        <li>No name or email address required.</li>
+        <li>No telephone number required.</li>
+        <li>No bank account information required.</li>
+        <li>No credit check performed by the calculator.</li>
+        <li>No automatic submission of calculator entries.</li>
+        <li>No calculator-specific browser storage.</li>
+    </ul>
+
+    <p>
+
+        Printing or saving your budget as a PDF
+        creates a separate copy on your device.
+
+        Keep that information secure, particularly when
+        using a shared or public computer.
+
+    </p>
+
+    <p>
+
+        If you separately choose to submit an enquiry,
+        different personal data processing will apply.
+
+        See our <a href="/privacy-policy.html">Privacy Policy</a>
+        for information about website data processing.
+
+    </p>
+
+</section>
+
+<!-- OUR SERVICE -->
+
+<section id="our-service">
+
+    <h2>How does the IVA UK introduction service work?</h2>
+
+    <p>
+
+        IVA UK provides general educational debt
+        information and a commercial introduction service.
+
+        We do not provide regulated debt advice,
+        personal suitability assessments or formal
+        insolvency administration.
+
+    </p>
+
+    <div class="bc-step">
+        <span class="bc-step-number">1</span>
+        <div>
+            <h3>Complete a factual enquiry</h3>
+            <p>
+                Request information about our service and
+                provide basic contact details separately
+                from the budget calculator.
+            </p>
+        </div>
+    </div>
+
+    <div class="bc-step">
+        <span class="bc-step-number">2</span>
+        <div>
+            <h3>Understand our commercial role</h3>
+            <p>
+                Our introduction service and applicable
+                remuneration arrangements are explained.
+            </p>
+        </div>
+    </div>
+
+    <div class="bc-step">
+        <span class="bc-step-number">3</span>
+        <div>
+            <h3>Separate permission for any introduction</h3>
+            <p>
+                Where lawful arrangements exist, the proposed
+                recipient and relevant data sharing are
+                explained before separate permission is requested.
+            </p>
+        </div>
+    </div>
+
+    <div class="bc-step">
+        <span class="bc-step-number">4</span>
+        <div>
+            <h3>Professional assessment</h3>
+            <p>
+                Personal debt advice and suitability assessments
+                must be undertaken by appropriately authorised
+                or otherwise qualifying professionals.
+            </p>
+        </div>
+    </div>
+
+    <div class="bc-info">
+
+        Your calculator results are not automatically
+        transferred to our enquiry form.
+
+        Completing the calculator does not commit you
+        to any debt solution.
+
+    </div>
+
+    <a class="btn" href="/iva-eligibility.html">
+        Start Free Factual Enquiry
+    </a>
+
+    <p class="bc-small">
+
+        IVA UK may receive remuneration for lawful
+        introductions.
+
+        Free independent debt advice is available directly
+        through MoneyHelper.
+
+    </p>
+
+</section>
+
+<!-- FAQ -->
+
+<section id="faq" class="bc-faq">
+
+    <h2>Budget calculator frequently asked questions</h2>
+
+    <details>
+        <summary>Is the budget calculator free?</summary>
+        <p>
+            Yes. The calculator is free to use
+            and does not require registration.
+        </p>
+    </details>
+
+    <details>
+        <summary>What is an income and expenditure calculator?</summary>
+        <p>
+            It is a tool that records available
+            income and financial commitments to calculate
+            an estimated remaining balance.
+        </p>
+    </details>
+
+    <details>
+        <summary>How do I calculate my monthly budget?</summary>
+        <p>
+            Add together your available monthly income
+            and subtract your recorded monthly expenditure,
+            including existing debt repayments.
+        </p>
+    </details>
+
+    <details>
+        <summary>Should I enter gross or net wages?</summary>
+        <p>
+            Use take-home wages after tax and
+            other payroll deductions.
+
+            Avoid recording deducted expenses again.
+        </p>
+    </details>
+
+    <details>
+        <summary>Can I enter weekly wages?</summary>
+        <p>
+            Yes. Select weekly as the payment frequency.
+
+            The calculator multiplies the amount by
+            52 and divides it by 12.
+        </p>
+    </details>
+
+    <details>
+        <summary>Can I enter four-weekly benefits?</summary>
+        <p>
+            Yes. Select four-weekly as the payment
+            frequency to calculate the average monthly
+            equivalent.
+        </p>
+    </details>
+
+    <details>
+        <summary>Can I include annual expenses?</summary>
+        <p>
+            Yes. Select annually and the calculator
+            will divide the amount by 12.
+        </p>
+    </details>
+
+    <details>
+        <summary>Should I include Universal Credit?</summary>
+        <p>
+            Record available Universal Credit income consistently
+            with the housing costs and other expenditure
+            it is intended to cover.
+        </p>
+    </details>
+
+    <details>
+        <summary>Should I include disability benefits?</summary>
+        <p>
+            Relevant income and corresponding disability-related
+            expenditure can be recorded.
+
+            Obtain professional guidance before treating this
+            income as available for debt repayments.
+        </p>
+    </details>
+
+    <details>
+        <summary>Should I include my partner's wages?</summary>
+        <p>
+            This depends on whether you are calculating
+            a combined household budget or your individual
+            financial position.
+
+            Use a consistent approach.
+        </p>
+    </details>
+
+    <details>
+        <summary>Should credit card payments be included?</summary>
+        <p>
+            Yes. Record existing credit card repayments
+            in the debt repayment section.
+        </p>
+    </details>
+
+    <details>
+        <summary>Should I include my total outstanding debt?</summary>
+        <p>
+            No. This calculator records regular repayments,
+            not total outstanding credit balances.
+        </p>
+    </details>
+
+    <details>
+        <summary>Should I include my mortgage payment?</summary>
+        <p>
+            Yes. Record regular mortgage payments under
+            housing costs and separately record any
+            additional arrears payments without double counting.
+        </p>
+    </details>
+
+    <details>
+        <summary>What is disposable income?</summary>
+        <p>
+            In this calculator, the available balance
+            before debt repayments is income minus
+            recorded non-debt expenditure.
+        </p>
+    </details>
+
+    <details>
+        <summary>What does a negative budget mean?</summary>
+        <p>
+            It means recorded expenditure exceeds
+            recorded income.
+
+            Independent debt advice may help identify
+            appropriate options.
+        </p>
+    </details>
+
+    <details>
+        <summary>What does a positive budget mean?</summary>
+        <p>
+            It means recorded income exceeds recorded
+            expenditure.
+
+            This does not automatically establish how much
+            is affordable for additional debt repayments.
+        </p>
+    </details>
+
+    <details>
+        <summary>Can I use the calculator if I am unemployed?</summary>
+        <p>
+            Yes. Record any available benefits, household
+            contributions and other regular income.
+        </p>
+    </details>
+
+    <details>
+        <summary>Can self-employed people use the calculator?</summary>
+        <p>
+            Yes. Use available personal income after
+            appropriate business expenses and tax provision.
+
+            Variable income may require further assessment.
+        </p>
+    </details>
+
+    <details>
+        <summary>Can I print my budget?</summary>
+        <p>
+            Yes. Select Print My Budget to open
+            a printable summary of your recorded figures.
+        </p>
+    </details>
+
+    <details>
+        <summary>Can I save my budget as a PDF?</summary>
+        <p>
+            Most modern browsers allow you to select
+            Save as PDF from the print dialogue.
+        </p>
+    </details>
+
+    <details>
+        <summary>Does the calculator perform a credit check?</summary>
+        <p>
+            No. The calculator does not access credit
+            reference agency records.
+        </p>
+    </details>
+
+    <details>
+        <summary>Does the calculator submit my financial information?</summary>
+        <p>
+            No. The calculator performs its calculations
+            locally and does not automatically submit
+            your entries.
+        </p>
+    </details>
+
+    <details>
+        <summary>Will my budget be saved automatically?</summary>
+        <p>
+            The calculator does not implement automatic
+            storage of your entries.
+
+            Print or save a copy if you
+            want to retain the information.
+        </p>
+    </details>
+
+    <details>
+        <summary>Can this calculator tell me if I qualify for an IVA?</summary>
+        <p>
+            No. IVA eligibility and suitability require
+            consideration of wider financial circumstances
+            and relevant professional assessment.
+        </p>
+    </details>
+
+    <details>
+        <summary>Can this calculator determine my IVA payment?</summary>
+        <p>
+            No. It calculates an illustrative household
+            budget, not an agreed IVA contribution.
+        </p>
+    </details>
+
+    <details>
+        <summary>Can I use this calculator for a Debt Management Plan?</summary>
+        <p>
+            You can use the results to help
+            organise your financial information.
+
+            It does not establish an affordable or
+            agreed DMP payment.
+        </p>
+    </details>
+
+    <details>
+        <summary>How often should I update my budget?</summary>
+        <p>
+            Regular reviews may be useful, particularly
+            when income, expenditure or household
+            circumstances change.
+        </p>
+    </details>
+
+    <details>
+        <summary>Where can I get free independent debt advice?</summary>
+        <p>
+            MoneyHelper provides access to free
+            independent debt advice services.
+        </p>
+
+        <a href="https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt/debt-advice-locator">
+            Find free independent debt advice
+        </a>
+    </details>
+
+</section>
+
+<!-- SOURCES -->
+
+<section id="sources">
+
+    <h2>Official and independent budgeting resources</h2>
+
+    <ul>
+
+        <li>
+            <a href="https://www.moneyhelper.org.uk/en/everyday-money/budgeting/budget-planner">
+                MoneyHelper – Budget Planner
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt/debt-advice-locator">
+                MoneyHelper – Free Debt Advice Locator
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.gov.uk/benefits-calculators">
+                GOV.UK – Benefits Calculators
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.gov.uk/options-for-dealing-with-your-debts">
+                GOV.UK – Options for Dealing With Debts
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.stepchange.org/">
+                StepChange Debt Charity
+            </a>
+        </li>
+
+        <li>
+            <a href="https://nationaldebtline.org/">
+                National Debtline
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.citizensadvice.org.uk/">
+                Citizens Advice
+            </a>
+        </li>
+
+    </ul>
+
+    <p class="bc-small">
+
+        This calculator provides general educational
+        information and illustrative arithmetic.
+
+        It is not a regulated debt advice service
+        or formal insolvency affordability assessment.
+
+    </p>
+
+</section>
+
+</article>
+</div>
+
+<!-- RELATED DEBT TYPES -->
+
+<section style="background:#effaf8;">
+<div class="wrap section">
+
+    <p class="eyebrow">
+        UNDERSTAND YOUR FINANCIAL COMMITMENTS
+    </p>
+
+    <h2>Are debt repayments affecting your budget?</h2>
+
+    <div class="cards">
+
+        <article>
+            <h3>Credit Card Debt</h3>
+            <p>
+                Understand outstanding balances,
+                interest and minimum repayments.
+            </p>
+            <a class="btn" href="/credit-card-debt.html">
+                Explore Credit Card Debt
+            </a>
+        </article>
+
+        <article>
+            <h3>Personal Loan Debt</h3>
+            <p>
+                Explore repayment difficulties
+                and unsecured loan commitments.
+            </p>
+            <a class="btn" href="/personal-loan-debt.html">
+                Explore Personal Loan Debt
+            </a>
+        </article>
+
+        <article>
+            <h3>Overdraft Debt</h3>
+            <p>
+                Understand persistent overdraft borrowing
+                and associated interest costs.
+            </p>
+            <a class="btn" href="/overdraft-debt.html">
+                Explore Overdraft Debt
+            </a>
+        </article>
+
+        <article>
+            <h3>Klarna Debt</h3>
+            <p>
+                Understand outstanding buy now,
+                pay later commitments.
+            </p>
+            <a class="btn" href="/klarna-debt.html">
+                Explore Klarna Debt
+            </a>
+        </article>
+
+        <article>
+            <h3>Council Tax Debt</h3>
+            <p>
+                Understand priority arrears
+                and recovery procedures.
+            </p>
+            <a class="btn" href="/council-tax-debt.html">
+                Explore Council Tax Debt
+            </a>
+        </article>
+
+        <article>
+            <h3>Utility Debt</h3>
+            <p>
+                Understand outstanding household
+                energy and utility bills.
+            </p>
+            <a class="btn" href="/utility-debt.html">
+                Explore Utility Debt
+            </a>
+        </article>
+
+    </div>
+
+</div>
+</section>
+
+<!-- RELATED TOOLS -->
+
+<section class="wrap section">
+
+    <p class="eyebrow">
+        MORE FREE INFORMATION
+    </p>
+
+    <h2>Explore our debt information and tools</h2>
+
+    <div class="cards">
+
+        <article>
+            <h3>IVA Calculator</h3>
+            <p>
+                Explore illustrative contribution amounts
+                and repayment periods.
+            </p>
+            <a class="btn" href="/iva-calculator.html">
+                Open IVA Calculator
+            </a>
+        </article>
+
+        <article>
+            <h3>IVA Eligibility</h3>
+            <p>
+                Understand general assessment factors
+                and our introduction service.
+            </p>
+            <a class="btn" href="/iva-eligibility.html">
+                Explore IVA Information
+            </a>
+        </article>
+
+        <article>
+            <h3>IVA vs DMP</h3>
+            <p>
+                Understand the differences between
+                formal and informal debt arrangements.
+            </p>
+            <a class="btn" href="/iva-vs-dmp.html">
+                Compare IVA And DMP
+            </a>
+        </article>
+
+        <article>
+            <h3>IVA Pros and Cons</h3>
+            <p>
+                Understand potential benefits,
+                disadvantages and financial restrictions.
+            </p>
+            <a class="btn" href="/iva-pros-and-cons.html">
+                Understand IVA Risks
+            </a>
+        </article>
+
+    </div>
+
+</section>
+
+<!-- FINAL CTA -->
+
+<section class="bc-final">
+<div class="wrap">
+
+    <h2>Are existing debt repayments difficult to maintain?</h2>
+
+    <p>
+
+        Understanding your monthly budget is an
+        important part of understanding your wider
+        financial circumstances.
+
+        Explore independent debt advice or find
+        out about our commercial introduction service.
+
+    </p>
+
+    <a class="btn" href="/iva-eligibility.html">
+        Start Free Factual Enquiry
+    </a>
+
+    <p>
+
+        Free initial enquiry. No obligation to proceed.
+
+        IVA UK does not provide regulated debt advice.
+
+        IVAs involve fees, restrictions and credit
+        consequences and may fail.
+
+    </p>
+
+    <p>
+
+        <a href="https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt/debt-advice-locator">
+            Access free independent debt advice directly
+        </a>
+
+    </p>
+
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+<div class="wrap">
+
+    <h2>IVA UK</h2>
+
+    <p>
+        Commercial debt information,
+        enquiry generation and introductions.
+    </p>
+
+    <div class="cards">
+
+        <div>
+
+            <h3>IVA Information</h3>
+
+            <p><a href="/">Home</a></p>
+            <p><a href="/debt-help.html">Debt Help</a></p>
+            <p><a href="/what-is-an-iva.html">What Is an IVA?</a></p>
+            <p><a href="/iva-eligibility.html">IVA Eligibility</a></p>
+            <p><a href="/iva-calculator.html">IVA Calculator</a></p>
+            <p><a href="/apply-for-an-iva.html">Apply for an IVA</a></p>
+            <p><a href="/iva-pros-and-cons.html">IVA Pros and Cons</a></p>
+            <p><a href="/iva-credit-score.html">IVA and Credit Score</a></p>
+            <p><a href="/how-long-does-an-iva-last.html">How Long IVAs Last</a></p>
+            <p><a href="/is-an-iva-right-for-me.html">Is an IVA Right for Me?</a></p>
+            <p><a href="/iva-companies.html">IVA Companies</a></p>
+
+        </div>
+
+        <div>
+
+            <h3>Debt Solutions</h3>
+
+            <p><a href="/debt-management-plan.html">Debt Management Plan</a></p>
+            <p><a href="/debt-relief-order.html">Debt Relief Order</a></p>
+            <p><a href="/bankruptcy.html">Bankruptcy</a></p>
+            <p><a href="/breathing-space.html">Breathing Space</a></p>
+            <p><a href="/iva-vs-dmp.html">IVA vs DMP</a></p>
+            <p><a href="/iva-vs-bankruptcy.html">IVA vs Bankruptcy</a></p>
+            <p><a href="/iva-vs-dro.html">IVA vs DRO</a></p>
+
+        </div>
+
+        <div>
+
+            <h3>Debt Types</h3>
+
+            <p><a href="/credit-card-debt.html">Credit Card Debt</a></p>
+            <p><a href="/personal-loan-debt.html">Personal Loan Debt</a></p>
+            <p><a href="/catalogue-debt.html">Catalogue Debt</a></p>
+            <p><a href="/payday-loan-debt.html">Payday Loan Debt</a></p>
+            <p><a href="/overdraft-debt.html">Overdraft Debt</a></p>
+            <p><a href="/klarna-debt.html">Klarna Debt</a></p>
+            <p><a href="/council-tax-debt.html">Council Tax Debt</a></p>
+            <p><a href="/utility-debt.html">Utility Debt</a></p>
+            <p><a href="/hmrc-debt.html">HMRC Debt</a></p>
+            <p><a href="/gambling-debt.html">Gambling Debt</a></p>
+
+        </div>
+
+        <div>
+
+            <h3>Resources and Information</h3>
+
+            <p><a href="/budget-calculator.html">Budget Calculator</a></p>
+            <p><a href="/iva-calculator.html">IVA Calculator</a></p>
+            <p><a href="/debt-collectors.html">Debt Collection Companies</a></p>
+            <p><a href="/bailiff-help.html">Bailiff Help</a></p>
+            <p><a href="/blog/">Latest Articles</a></p>
+            <p><a href="/about.html">About Us</a></p>
+            <p><a href="/contact.html">Contact Us</a></p>
+            <p><a href="/privacy-policy.html">Privacy Policy</a></p>
+            <p><a href="/terms.html">Terms and Conditions</a></p>
+            <p><a href="/cookie-policy.html">Cookie Policy</a></p>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h3>Regulatory and Commercial Disclosure</h3>
+
+    <p>
+
+        IVA UK is not authorised or regulated
+        by the Financial Conduct Authority.
+
+        We provide general educational debt information
+        and a commercial introduction service.
+
+        We do not provide regulated debt advice,
+        personal suitability assessments, creditor negotiation
+        or formal insolvency administration.
+
+    </p>
+
+    <p>
+
+        Where lawful referral arrangements exist,
+        we may receive remuneration for introductions.
+
+        Separate permission must be obtained before
+        any proposed referral.
+
+    </p>
+
+    <p>
+
+        Individual Voluntary Arrangements involve insolvency
+        practitioner fees, financial restrictions and
+        credit consequences.
+
+        An IVA may fail and is not
+        suitable for everyone.
+
+    </p>
+
+    <p>
+
+        Free independent debt advice is available
+        through organisations listed by
+
+        <a href="https://www.moneyhelper.org.uk/">
+            MoneyHelper
+        </a>.
+
+    </p>
+
+    <!--
+
+        WEBSITE OWNER:
+
+        Insert verified legal business identity,
+        business address and contact details.
+
+        Confirm regulatory perimeter, lawful referral
+        arrangements, remuneration disclosures, privacy
+        documentation and hosting suitability.
+
+        Do not accept real customer enquiries until
+        these matters have been resolved.
+
+    -->
+
+    <hr>
+
+    <p>
+
+        &copy; <span id="year">2026</span>
+        IVA-UK.online. All rights reserved.
+
+    </p>
+
+</div>
+</footer>
+
+<!-- PRINTABLE BUDGET -->
+
+<div id="bcPrintSummary"></div>
+
+<script src="/script.js" defer></script>
+
+<!-- BUDGET CALCULATOR JAVASCRIPT -->
+
+<script>
+
+(function () {
+
+    "use strict";
+
+    const groups = [
+
+        {
+            id:"income",
+            title:"1. Monthly household income",
+            type:"income",
+            fields:[
+                ["wages","Your take-home wages"],
+                ["partnerWages","Partner's available take-home wages"],
+                ["selfEmployment","Available self-employed income"],
+                ["universalCredit","Universal Credit"],
+                ["childBenefit","Child Benefit"],
+                ["pension","State and private pensions"],
+                ["disabilityBenefit","Disability-related benefits"],
+                ["maintenanceReceived","Maintenance received"],
+                ["otherBenefits","Other benefits"],
+                ["householdContribution","Other household contributions"],
+                ["otherIncome","Other regular income"]
+            ]
+        },
+
+        {
+            id:"housing",
+            title:"2. Housing costs",
+            type:"expense",
+            fields:[
+                ["rent","Rent"],
+                ["mortgage","Mortgage payments"],
+                ["councilTax","Council tax"],
+                ["serviceCharge","Service charges"],
+                ["groundRent","Ground rent"],
+                ["homeMaintenance","Home maintenance"],
+                ["homeInsurance","Buildings and contents insurance"]
+            ]
+        },
+
+        {
+            id:"utilities",
+            title:"3. Utilities and household bills",
+            type:"expense",
+            fields:[
+                ["gas","Gas"],
+                ["electricity","Electricity"],
+                ["water","Water"],
+                ["internet","Broadband and internet"],
+                ["mobile","Mobile phone"],
+                ["landline","Landline"],
+                ["tvLicence","TV licence"],
+                ["otherUtilities","Other household bills"]
+            ]
+        },
+
+        {
+            id:"living",
+            title:"4. Food and everyday living",
+            type:"expense",
+            fields:[
+                ["groceries","Food and groceries"],
+                ["cleaning","Household products"],
+                ["clothing","Clothing and footwear"],
+                ["personalCare","Personal care and toiletries"],
+                ["laundry","Laundry"],
+                ["mealsOut","Meals out and takeaways"],
+                ["otherLiving","Other everyday expenses"]
+            ]
+        },
+
+        {
+            id:"transport",
+            title:"5. Transport and vehicle costs",
+            type:"expense",
+            fields:[
+                ["fuel","Fuel"],
+                ["carFinance","Regular vehicle finance"],
+                ["carInsurance","Vehicle insurance"],
+                ["carTax","Vehicle tax"],
+                ["mot","MOT and servicing"],
+                ["repairs","Vehicle repairs"],
+                ["publicTransport","Public transport"],
+                ["parking","Parking and tolls"],
+                ["otherTransport","Other transport costs"]
+            ]
+        },
+
+        {
+            id:"family",
+            title:"6. Children and family commitments",
+            type:"expense",
+            fields:[
+                ["childcare","Childcare"],
+                ["schoolMeals","School meals"],
+                ["schoolCosts","School uniforms and expenses"],
+                ["maintenancePaid","Child maintenance paid"],
+                ["dependantCosts","Other dependant costs"]
+            ]
+        },
+
+        {
+            id:"health",
+            title:"7. Health and insurance",
+            type:"expense",
+            fields:[
+                ["prescriptions","Prescriptions and medication"],
+                ["dental","Dental costs"],
+                ["optical","Optical costs"],
+                ["disabilityCosts","Disability-related expenses"],
+                ["lifeInsurance","Life insurance"],
+                ["healthInsurance","Health insurance"],
+                ["otherHealth","Other health costs"]
+            ]
+        },
+
+        {
+            id:"other",
+            title:"8. Other regular expenditure",
+            type:"expense",
+            fields:[
+                ["subscriptions","Subscriptions and streaming"],
+                ["gym","Gym and memberships"],
+                ["pets","Pet food, insurance and care"],
+                ["entertainment","Entertainment and leisure"],
+                ["gifts","Gifts and celebrations"],
+                ["emergency","Provision for irregular essential costs"],
+                ["otherExpenses","Other regular expenses"]
+            ]
+        },
+
+        {
+            id:"debts",
+            title:"9. Existing debt repayments",
+            type:"debt",
+            fields:[
+                ["creditCards","Credit card repayments"],
+                ["personalLoans","Personal loan repayments"],
+                ["overdrafts","Overdraft payments and interest"],
+                ["catalogues","Catalogue repayments"],
+                ["paydayLoans","Payday loan repayments"],
+                ["bnpl","Buy now, pay later repayments"],
+                ["rentArrears","Additional rent arrears payments"],
+                ["mortgageArrears","Additional mortgage arrears payments"],
+                ["councilArrears","Additional council tax arrears payments"],
+                ["utilityArrears","Additional utility arrears payments"],
+                ["taxDebt","Tax debt repayments"],
+                ["courtFines","Court fines and arrears payments"],
+                ["familyDebt","Family and informal borrowing repayments"],
+                ["otherDebt","Other debt repayments"]
+            ]
+        }
+
+    ];
+
+    const frequencies = [
+
+        ["weekly","Weekly",52 / 12],
+
+        ["fortnightly","Fortnightly",26 / 12],
+
+        ["fourweekly","Four-weekly",13 / 12],
+
+        ["monthly","Monthly",1],
+
+        ["quarterly","Quarterly",1 / 3],
+
+        ["annually","Annually",1 / 12]
+
+    ];
+
+    const formatter =
+        new Intl.NumberFormat("en-GB",{
+
+            style:"currency",
+            currency:"GBP",
+            minimumFractionDigits:2,
+            maximumFractionDigits:2
+
+        });
+
+    const form =
+        document.getElementById("bcForm");
+
+    const fieldsContainer =
+        document.getElementById("bcFields");
+
+    const resultsContent =
+        document.getElementById("bcResultsContent");
+
+    const error =
+        document.getElementById("bcError");
+
+    const printButton =
+        document.getElementById("bcPrint");
+
+    const printSummary =
+        document.getElementById("bcPrintSummary");
+
+    let latestResults = null;
+
+    function money(pence) {
+
+        return formatter.format(pence / 100);
+
+    }
+
+    function createElement(tag,className,text) {
+
+        const element =
+            document.createElement(tag);
+
+        if (className) {
+            element.className = className;
+        }
+
+        if (text !== undefined) {
+            element.textContent = text;
+        }
+
+        return element;
+
+    }
+
+    function buildCalculator() {
+
+        groups.forEach(function(group,index) {
+
+            const details =
+                createElement("details","bc-group");
+
+            details.setAttribute(
+                "data-budget-group",
+                group.id
+            );
+
+            if (index === 0) {
+                details.open = true;
+            }
+
+            const summary =
+                createElement("summary","",group.title);
+
+            const body =
+                createElement("div","bc-group-body");
+
+            group.fields.forEach(function(field) {
+
+                const id = field[0];
+
+                const labelText = field[1];
+
+                const wrapper =
+                    createElement("div","bc-field");
+
+                const label =
+                    createElement("label","",labelText);
+
+                label.htmlFor = "bc_" + id;
+
+                const row =
+                    createElement("div","bc-input-row");
+
+                const moneyWrapper =
+                    createElement("div","bc-money-input");
+
+                const currency =
+                    createElement("span","","£");
+
+                currency.setAttribute("aria-hidden","true");
+
+                const input =
+                    createElement("input");
+
+                input.id = "bc_" + id;
+
+                input.type = "number";
+
+                input.min = "0";
+
+                input.max = "1000000";
+
+                input.step = "0.01";
+
+                input.value = "0";
+
+                input.inputMode = "decimal";
+
+                input.setAttribute(
+                    "aria-label",
+                    labelText + " in pounds"
+                );
+
+                const select =
+                    createElement("select");
+
+                select.id = "bc_freq_" + id;
+
+                select.setAttribute(
+                    "aria-label",
+                    labelText + " payment frequency"
+                );
+
+                frequencies.forEach(function(frequency) {
+
+                    const option =
+                        createElement(
+                            "option",
+                            "",
+                            frequency[1]
+                        );
+
+                    option.value = frequency[0];
+
+                    if (frequency[0] === "monthly") {
+                        option.selected = true;
+                    }
+
+                    select.appendChild(option);
+
+                });
+
+                moneyWrapper.append(currency,input);
+
+                row.append(moneyWrapper,select);
+
+                wrapper.append(label,row);
+
+                body.appendChild(wrapper);
+
+            });
+
+            const subtotal =
+                createElement("div","bc-subtotal");
+
+            const subtotalLabel =
+                createElement("span","","Monthly subtotal");
+
+            const subtotalValue =
+                createElement("strong","","£0.00");
+
+            subtotalValue.id =
+                "bc_subtotal_" + group.id;
+
+            subtotal.append(
+                subtotalLabel,
+                subtotalValue
+            );
+
+            body.appendChild(subtotal);
+
+            details.append(summary,body);
+
+            fieldsContainer.appendChild(details);
+
+        });
+
+    }
+
+    function readMonthlyAmount(id) {
+
+        const input =
+            document.getElementById("bc_" + id);
+
+        const select =
+            document.getElementById("bc_freq_" + id);
+
+        const amount =
+            input.value === ""
+            ? 0
+            : Number(input.value);
+
+        if (
+
+            !input.validity.valid ||
+            !Number.isFinite(amount) ||
+            amount < 0 ||
+            amount > 1000000
+
+        ) {
+
+            return null;
+
+        }
+
+        const frequency =
+            frequencies.find(function(item) {
+
+                return item[0] === select.value;
+
+            });
+
+        if (!frequency) {
+            return null;
+        }
+
+        return Math.round(
+            amount * frequency[2] * 100
+        );
+
+    }
+
+    function setResult(id,value) {
+
+        document.getElementById(id)
+            .textContent = value;
+
+    }
+
+    function drawChart(groupTotals,totalExpenses) {
+
+        const chart =
+            document.getElementById("bcChart");
+
+        chart.replaceChildren();
+
+        if (totalExpenses === 0) {
+
+            chart.appendChild(
+
+                createElement(
+                    "p",
+                    "bc-small",
+                    "No expenditure has been entered."
+                )
+
+            );
+
+            return;
+
+        }
+
+        groupTotals.forEach(function(group) {
+
+            if (
+
+                group.type === "income" ||
+                group.total === 0
+
+            ) {
+
+                return;
+
+            }
+
+            const row =
+                createElement("div","bc-chart-row");
+
+            const label =
+                createElement("div","bc-chart-label");
+
+            const name =
+                createElement(
+                    "span",
+                    "",
+                    group.title.replace(/^\d+\.\s*/,"")
+                );
+
+            const value =
+                createElement(
+                    "strong",
+                    "",
+                    money(group.total)
+                );
+
+            const track =
+                createElement("div","bc-track");
+
+            track.setAttribute("aria-hidden","true");
+
+            const fill =
+                createElement("div","bc-fill");
+
+            fill.style.width =
+
+                Math.min(
+                    100,
+                    group.total / totalExpenses * 100
+                ) + "%";
+
+            label.append(name,value);
+
+            track.appendChild(fill);
+
+            row.append(label,track);
+
+            chart.appendChild(row);
+
+        });
+
+    }
+
+    function showError(message) {
+
+        error.textContent = message;
+
+        error.hidden = false;
+
+        resultsContent.hidden = true;
+
+        printButton.disabled = true;
+
+        latestResults = null;
+
+    }
+
+    function calculate() {
+
+        error.hidden = true;
+
+        error.textContent = "";
+
+        let income = 0;
+
+        let expenses = 0;
+
+        let debt = 0;
+
+        const groupTotals = [];
+
+        for (const group of groups) {
+
+            let subtotal = 0;
+
+            const items = [];
+
+            for (const field of group.fields) {
+
+                const amount =
+                    readMonthlyAmount(field[0]);
+
+                if (amount === null) {
+
+                    showError(
+
+                        "Please enter a valid amount for " +
+                        field[1] +
+                        "."
+
+                    );
+
+                    return;
+
+                }
+
+                subtotal += amount;
+
+                items.push({
+
+                    name:field[1],
+                    amount:amount
+
+                });
+
+            }
+
+            setResult(
+
+                "bc_subtotal_" + group.id,
+
+                money(subtotal)
+
+            );
+
+            groupTotals.push({
+
+                id:group.id,
+
+                title:group.title,
+
+                type:group.type,
+
+                total:subtotal,
+
+                items:items
+
+            });
+
+            if (group.type === "income") {
+
+                income += subtotal;
+
+            } else if (group.type === "expense") {
+
+                expenses += subtotal;
+
+            } else if (group.type === "debt") {
+
+                debt += subtotal;
+
+            }
+
+        }
+
+        const beforeDebt =
+            income - expenses;
+
+        const totalExpenses =
+            expenses + debt;
+
+        const remaining =
+            income - totalExpenses;
+
+        setResult("bcIncome",money(income));
+
+        setResult("bcExpenses",money(expenses));
+
+        setResult("bcBeforeDebt",money(beforeDebt));
+
+        setResult("bcDebt",money(debt));
+
+        setResult(
+            "bcTotalExpenses",
+            money(totalExpenses)
+        );
+
+        setResult(
+            "bcRemaining",
+            money(remaining)
+        );
+
+        const balance =
+            document.getElementById("bcRemaining");
+
+        const status =
+            document.getElementById("bcStatus");
+
+        const explanation =
+            document.getElementById("bcExplanation");
+
+        balance.classList.remove(
+
+            "bc-positive",
+            "bc-negative",
+            "bc-neutral"
+
+        );
+
+        if (income === 0 && totalExpenses === 0) {
+
+            balance.classList.add("bc-neutral");
+
+            status.textContent =
+                "Enter your income and expenditure.";
+
+            explanation.textContent =
+                "Your results will update automatically as you enter amounts.";
+
+        } else if (remaining < 0) {
+
+            balance.classList.add("bc-negative");
+
+            status.textContent =
+                "Your recorded budget has a monthly shortfall.";
+
+            explanation.textContent =
+
+                "Your recorded expenditure exceeds your income by " +
+
+                money(Math.abs(remaining)) +
+
+                " per month. Review your figures and consider free independent debt advice if you are experiencing financial difficulties.";
+
+        } else if (remaining > 0) {
+
+            balance.classList.add("bc-positive");
+
+            status.textContent =
+                "Your recorded budget has a positive balance.";
+
+            explanation.textContent =
+
+                "Your recorded income exceeds your expenditure by " +
+
+                money(remaining) +
+
+                " per month. This figure does not establish an affordable debt repayment or eligibility for a formal debt solution.";
+
+        } else {
+
+            balance.classList.add("bc-neutral");
+
+            status.textContent =
+                "Your recorded budget is balanced.";
+
+            explanation.textContent =
+                "Your recorded income equals your expenditure. Consider whether irregular expenses and foreseeable costs have been included.";
+
+        }
+
+        drawChart(groupTotals,totalExpenses);
+
+        latestResults = {
+
+            income:income,
+
+            expenses:expenses,
+
+            debt:debt,
+
+            beforeDebt:beforeDebt,
+
+            totalExpenses:totalExpenses,
+
+            remaining:remaining,
+
+            groups:groupTotals
+
+        };
+
+        resultsContent.hidden = false;
+
+        printButton.disabled = false;
+
+    }
+
+    function resetCalculator() {
+
+        groups.forEach(function(group) {
+
+            group.fields.forEach(function(field) {
+
+                document.getElementById(
+                    "bc_" + field[0]
+                ).value = "0";
+
+                document.getElementById(
+                    "bc_freq_" + field[0]
+                ).value = "monthly";
+
+            });
+
+        });
+
+        calculate();
+
+    }
+
+    function loadExample() {
+
+        resetCalculator();
+
+        const example = {
+
+            wages:2200,
+
+            rent:750,
+
+            councilTax:140,
+
+            gas:65,
+
+            electricity:75,
+
+            water:35,
+
+            internet:30,
+
+            mobile:20,
+
+            groceries:280,
+
+            cleaning:30,
+
+            clothing:40,
+
+            personalCare:25,
+
+            fuel:100,
+
+            carInsurance:50,
+
+            carTax:15,
+
+            mot:20,
+
+            repairs:25,
+
+            subscriptions:15,
+
+            emergency:30,
+
+            creditCards:200,
+
+            personalLoans:300,
+
+            catalogues:50,
+
+            bnpl:50
+
+        };
+
+        Object.keys(example).forEach(function(id) {
+
+            const input =
+                document.getElementById("bc_" + id);
+
+            if (input) {
+
+                input.value = example[id];
+
+            }
+
+        });
+
+        calculate();
+
+    }
+
+    function printRow(parent,label,amount,bold) {
+
+        const row =
+            createElement("div","bc-print-row");
+
+        const name =
+            createElement(
+                bold ? "strong" : "span",
+                "",
+                label
+            );
+
+        const value =
+            createElement(
+                bold ? "strong" : "span",
+                "",
+                money(amount)
+            );
+
+        row.append(name,value);
+
+        parent.appendChild(row);
+
+    }
+
+    function printBudget() {
+
+        calculate();
+
+        if (!latestResults) {
+            return;
+        }
+
+        printSummary.replaceChildren();
+
+        printSummary.appendChild(
+
+            createElement(
+                "h1",
+                "",
+                "IVA UK – Monthly Budget Summary"
+            )
+
+        );
+
+        printSummary.appendChild(
+
+            createElement(
+
+                "p",
+
+                "",
+
+                "Prepared on " +
+
+                new Date().toLocaleDateString("en-GB")
+
+            )
+
+        );
+
+        printSummary.appendChild(
+
+            createElement(
+
+                "p",
+
+                "",
+
+                "All figures are average monthly equivalents based on the amounts entered."
+
+            )
+
+        );
+
+        printSummary.appendChild(
+
+            createElement("h2","","Monthly summary")
+
+        );
+
+        printRow(
+            printSummary,
+            "Total income",
+            latestResults.income,
+            true
+        );
+
+        printRow(
+            printSummary,
+            "Non-debt expenditure",
+            latestResults.expenses,
+            true
+        );
+
+        printRow(
+            printSummary,
+            "Available before debt repayments",
+            latestResults.beforeDebt,
+            true
+        );
+
+        printRow(
+            printSummary,
+            "Existing debt repayments",
+            latestResults.debt,
+            true
+        );
+
+        printRow(
+            printSummary,
+            "Total expenditure",
+            latestResults.totalExpenses,
+            true
+        );
+
+        printRow(
+            printSummary,
+            "Remaining monthly balance",
+            latestResults.remaining,
+            true
+        );
+
+        latestResults.groups.forEach(function(group) {
+
+            if (group.total === 0) {
+                return;
+            }
+
+            printSummary.appendChild(
+
+                createElement("h2","",group.title)
+
+            );
+
+            group.items.forEach(function(item) {
+
+                if (item.amount > 0) {
+
+                    printRow(
+
+                        printSummary,
+
+                        item.name,
+
+                        item.amount,
+
+                        false
+
+                    );
+
+                }
+
+            });
+
+            printRow(
+
+                printSummary,
+
+                "Monthly subtotal",
+
+                group.total,
+
+                true
+
+            );
+
+        });
+
+        printSummary.appendChild(
+
+            createElement(
+
+                "p",
+
+                "",
+
+                "This summary is illustrative and based on user-entered information. It is not regulated debt advice, an affordability assessment or confirmation of eligibility for a debt solution."
+
+            )
+
+        );
+
+        printSummary.appendChild(
+
+            createElement(
+
+                "p",
+
+                "",
+
+                "Free independent debt advice: www.moneyhelper.org.uk"
+
+            )
+
+        );
+
+        printSummary.appendChild(
+
+            createElement(
+
+                "p",
+
+                "",
+
+                "Calculator: https://iva-uk.online/budget-calculator.html"
+
+            )
+
+        );
+
+        window.print();
+
+    }
+
+    buildCalculator();
+
+    form.addEventListener("submit",function(event) {
+
+        event.preventDefault();
+
+        calculate();
+
+    });
+
+    form.addEventListener("input",calculate);
+
+    form.addEventListener("change",calculate);
+
+    document.getElementById("bcReset")
+        .addEventListener("click",resetCalculator);
+
+    document.getElementById("bcExample")
+        .addEventListener("click",loadExample);
+
+    printButton.addEventListener("click",printBudget);
+
+    calculate();
+
+})();
+
+</script>
+
+</body>
+</html>
