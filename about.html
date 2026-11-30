@@ -1,0 +1,2285 @@
+
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#087f80">
+
+    <title>About IVA UK | Debt Information & Introduction Service</title>
+
+    <meta name="description" content="Learn about IVA UK, our debt information website, free initial enquiries and commercial introduction service. Understand how we operate and how we handle your information.">
+
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+
+    <link rel="canonical" href="https://iva-uk.online/about.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="About IVA UK">
+    <meta property="og:description" content="Learn how IVA UK operates and how our debt enquiry and introduction service works.">
+    <meta property="og:url" content="https://iva-uk.online/about.html">
+    <meta property="og:site_name" content="IVA UK">
+    <meta property="og:locale" content="en_GB">
+
+    <meta name="twitter:card" content="summary">
+
+    <link rel="stylesheet" href="/style.css">
+
+    <style>
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .breadcrumb {
+            padding: 20px 0;
+            font-size: 14px;
+        }
+
+        .about-hero {
+            background: linear-gradient(
+                135deg,
+                #effaf8,
+                #d9f4ef
+            );
+            padding: 75px 0;
+        }
+
+        .about-hero-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .about-hero h1 {
+            font-size: clamp(38px, 5vw, 65px);
+            line-height: 1.12;
+            margin: 15px 0 25px;
+        }
+
+        .about-hero p {
+            line-height: 1.8;
+        }
+
+        .about-panel {
+            background: #ffffff;
+            border: 1px solid #d4e9e6;
+            border-radius: 18px;
+            padding: 32px;
+            box-shadow: 0 15px 40px rgba(8,127,128,0.10);
+        }
+
+        .about-panel h2 {
+            margin-top: 0;
+            font-size: 28px;
+        }
+
+        .about-panel .btn {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .pale-section {
+            background: #effaf8;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+            margin: 30px 0;
+        }
+
+        .about-card {
+            background: #ffffff;
+            border: 1px solid #d4e9e6;
+            border-radius: 14px;
+            padding: 28px;
+        }
+
+        .about-card h3 {
+            color: #075e60;
+            margin: 15px 0;
+            font-size: 22px;
+        }
+
+        .about-card p {
+            line-height: 1.75;
+        }
+
+        .about-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 55px;
+            height: 55px;
+            border-radius: 12px;
+            background: #effaf8;
+            color: #087f80;
+            font-size: 27px;
+            font-weight: 700;
+        }
+
+        .disclosure-box {
+            background: #effaf8;
+            border: 1px solid #d4e9e6;
+            border-left: 5px solid #087f80;
+            border-radius: 9px;
+            padding: 24px;
+            margin: 25px 0;
+            line-height: 1.8;
+        }
+
+        .risk-warning {
+            background: #fff8ed;
+            border: 1px solid #e7cca4;
+            border-left: 5px solid #a66b13;
+            border-radius: 9px;
+            padding: 20px;
+            margin: 25px 0;
+            color: #493511;
+            line-height: 1.75;
+            font-size: 15px;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+            margin: 35px 0;
+        }
+
+        .process-card {
+            background: #ffffff;
+            border: 1px solid #d4e9e6;
+            border-radius: 14px;
+            padding: 25px;
+        }
+
+        .step-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #087f80;
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .process-card h3 {
+            font-size: 21px;
+            margin: 20px 0 12px;
+        }
+
+        .process-card p {
+            line-height: 1.75;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .comparison-card {
+            border: 1px solid #d4e9e6;
+            border-radius: 14px;
+            background: #ffffff;
+            padding: 30px;
+        }
+
+        .comparison-card h3 {
+            margin-top: 0;
+            color: #075e60;
+        }
+
+        .comparison-card li {
+            margin-bottom: 13px;
+            line-height: 1.7;
+        }
+
+        .business-panel {
+            border: 1px solid #d4e9e6;
+            background: #f5fbfa;
+            border-radius: 12px;
+            padding: 28px;
+            margin: 25px 0;
+        }
+
+        .business-panel p {
+            overflow-wrap: anywhere;
+        }
+
+        .about-cta {
+            background: #075e60;
+            color: #ffffff;
+            padding: 65px 0;
+            text-align: center;
+        }
+
+        .about-cta h2 {
+            color: #ffffff;
+            font-size: clamp(30px, 4vw, 46px);
+            line-height: 1.2;
+        }
+
+        .about-cta p {
+            max-width: 760px;
+            margin: 20px auto;
+            line-height: 1.8;
+        }
+
+        .about-cta .btn {
+            display: inline-block;
+            background: #ffffff;
+            color: #075e60;
+            padding: 17px 30px;
+            margin: 15px 0;
+        }
+
+        .about-cta .btn:hover {
+            background: #d9f4ef;
+        }
+
+        .about-cta a:not(.btn) {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        section[id] {
+            scroll-margin-top: 110px;
+        }
+
+        footer a {
+            color: #ffffff;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #087f80;
+            outline-offset: 4px;
+        }
+
+        @media (max-width: 1000px) {
+
+            .process-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .about-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+        @media (max-width: 900px) {
+
+            .about-hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .about-hero {
+                padding: 40px 0;
+            }
+
+            .about-grid,
+            .process-grid,
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            .about-card,
+            .about-panel,
+            .process-card,
+            .comparison-card {
+                padding: 22px;
+            }
+
+            .about-cta {
+                padding: 45px 0;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+        }
+
+    </style>
+
+    <!-- STRUCTURED DATA -->
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": "https://iva-uk.online/#organization",
+                "name": "IVA UK",
+                "url": "https://iva-uk.online/",
+                "description": "Commercial debt information, enquiry generation and introduction service.",
+                "contactPoint": {
+                    "@type": "ContactPoint",
+                    "contactType": "General enquiries",
+                    "url": "https://iva-uk.online/contact.html",
+                    "availableLanguage": "English"
+                }
+            },
+            {
+                "@type": "AboutPage",
+                "@id": "https://iva-uk.online/about.html#webpage",
+                "url": "https://iva-uk.online/about.html",
+                "name": "About IVA UK",
+                "description": "Learn about IVA UK's debt information and commercial introduction service.",
+                "inLanguage": "en-GB",
+                "about": {
+                    "@id": "https://iva-uk.online/#organization"
+                },
+                "isPartOf": {
+                    "@type": "WebSite",
+                    "name": "IVA UK",
+                    "url": "https://iva-uk.online/"
+                }
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": "https://iva-uk.online/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "About Us",
+                        "item": "https://iva-uk.online/about.html"
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+
+</head>
+
+<body>
+
+    <a class="skip" href="#main-content">
+        Skip to main content
+    </a>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="navwrap">
+
+            <a class="logo" href="/">
+                IVA <span>UK</span>
+            </a>
+
+            <button class="menu"
+                    id="menuButton"
+                    type="button"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false"
+                    aria-controls="mainNav">
+
+                &#9776; Menu
+
+            </button>
+
+            <nav id="mainNav" aria-label="Main navigation">
+
+                <details>
+                    <summary>Start Here</summary>
+                    <div>
+                        <a href="/debt-help.html">Debt Help</a>
+                        <a href="/what-is-an-iva.html">What Is an IVA?</a>
+                        <a href="/iva-eligibility.html">IVA Eligibility</a>
+                        <a href="/how-long-does-an-iva-last.html">How Long IVAs Last</a>
+                        <a href="/iva-credit-score.html">IVA and Credit Score</a>
+                        <a href="/is-an-iva-right-for-me.html">Is an IVA Right for Me?</a>
+                        <a href="/iva-pros-and-cons.html">IVA Pros and Cons</a>
+                        <a href="/iva-companies.html">IVA Companies</a>
+                        <a href="/apply-for-an-iva.html">Apply for an IVA</a>
+                        <a href="/iva-calculator.html">IVA Calculator</a>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Debt Solutions</summary>
+                    <div>
+                        <a href="/what-is-an-iva.html">Individual Voluntary Arrangement</a>
+                        <a href="/debt-management-plan.html">Debt Management Plan</a>
+                        <a href="/debt-relief-order.html">Debt Relief Order</a>
+                        <a href="/bankruptcy.html">Bankruptcy</a>
+                        <a href="/breathing-space.html">Breathing Space</a>
+                        <a href="/iva-vs-dmp.html">IVA vs DMP</a>
+                        <a href="/iva-vs-bankruptcy.html">IVA vs Bankruptcy</a>
+                        <a href="/iva-vs-dro.html">IVA vs DRO</a>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Debt Types</summary>
+                    <div>
+                        <a href="/credit-card-debt.html">Credit Card Debt</a>
+                        <a href="/personal-loan-debt.html">Personal Loan Debt</a>
+                        <a href="/catalogue-debt.html">Catalogue Debt</a>
+                        <a href="/payday-loan-debt.html">Payday Loan Debt</a>
+                        <a href="/overdraft-debt.html">Overdraft Debt</a>
+                        <a href="/klarna-debt.html">Klarna Debt</a>
+                        <a href="/council-tax-debt.html">Council Tax Debt</a>
+                        <a href="/utility-debt.html">Utility Debt</a>
+                        <a href="/hmrc-debt.html">HMRC Debt</a>
+                        <a href="/gambling-debt.html">Gambling Debt</a>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Resources</summary>
+                    <div>
+                        <a href="/iva-calculator.html">IVA Calculator</a>
+                        <a href="/budget-calculator.html">Budget Calculator</a>
+                        <a href="/debt-collectors.html">Debt Collection Companies</a>
+                        <a href="/bailiff-help.html">Bailiff Help</a>
+                        <a href="/#faq">Frequently Asked Questions</a>
+                        <a href="/blog/">Latest Articles</a>
+                        <a href="/about.html" aria-current="page">About Us</a>
+                        <a href="/contact.html">Contact Us</a>
+                    </div>
+                </details>
+
+            </nav>
+
+            <a class="btn topcta"
+               href="/iva-eligibility.html">
+
+                Start Free Enquiry
+
+            </a>
+
+        </div>
+
+    </header>
+
+    <main id="main-content">
+
+        <!-- BREADCRUMB -->
+
+        <div class="wrap breadcrumb">
+
+            <a href="/">Home</a>
+            &rsaquo;
+            About Us
+
+        </div>
+
+        <!-- HERO -->
+
+        <section class="about-hero">
+
+            <div class="wrap about-hero-grid">
+
+                <div>
+
+                    <p class="eyebrow">
+                        ABOUT IVA UK
+                    </p>
+
+                    <h1>
+                        Making debt information easier to understand.
+                    </h1>
+
+                    <p class="intro">
+
+                        Clear information, straightforward
+                        enquiries and a better understanding
+                        of the debt solutions available in the UK.
+
+                    </p>
+
+                    <p>
+
+                        IVA UK is a commercial debt information,
+                        enquiry generation and introduction service.
+
+                        Our aim is to make information about
+                        debt solutions easier to access and
+                        provide a straightforward way to
+                        request an initial telephone callback.
+
+                    </p>
+
+                    <div class="disclosure-box">
+
+                        <strong>Who we are:</strong>
+
+                        IVA UK is not authorised or regulated
+                        by the Financial Conduct Authority.
+
+                        We do not provide regulated debt advice,
+                        recommend individual debt solutions
+                        or administer IVAs.
+
+                        We may receive commercial remuneration
+                        for introductions where lawful referral
+                        arrangements have been established.
+
+                    </div>
+
+                    <div class="actions">
+
+                        <a class="btn"
+                           href="/iva-eligibility.html">
+
+                            Start My Free Enquiry
+
+                        </a>
+
+                        <a class="btn outline"
+                           href="#how-it-works">
+
+                            How It Works
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <aside class="about-panel">
+
+                    <p class="eyebrow">
+                        YOUR ENQUIRY, YOUR CHOICE
+                    </p>
+
+                    <h2>
+                        A straightforward starting point
+                    </h2>
+
+                    <ul class="ticks">
+
+                        <li>Free initial enquiry</li>
+
+                        <li>No obligation to proceed</li>
+
+                        <li>No credit search by IVA UK</li>
+
+                        <li>Optional telephone callback</li>
+
+                        <li>Separate permission before referral</li>
+
+                        <li>No automated IVA approval</li>
+
+                    </ul>
+
+                    <a class="btn"
+                       href="/iva-eligibility.html">
+
+                        Start Free Enquiry
+
+                    </a>
+
+                    <p class="small">
+
+                        Free independent debt advice is
+                        also available through
+
+                        <a href="https://www.moneyhelper.org.uk/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            MoneyHelper
+
+                        </a>.
+
+                    </p>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+        <!-- TRUST BAR -->
+
+        <div class="wrap trust">
+
+            <span>&#10003; Free Initial Enquiry</span>
+
+            <span>&#10003; No Obligation</span>
+
+            <span>&#10003; Clear Information</span>
+
+            <span>&#10003; Your Choice</span>
+
+        </div>
+
+        <!-- WHO WE ARE -->
+
+        <section class="wrap section" id="who-we-are">
+
+            <p class="eyebrow">
+                WHO WE ARE
+            </p>
+
+            <h2>
+                What is IVA UK?
+            </h2>
+
+            <p>
+
+                IVA UK is an online information and
+                commercial introduction service focused
+                on Individual Voluntary Arrangements
+                and other UK debt solutions.
+
+            </p>
+
+            <p>
+
+                Financial difficulties can be complicated,
+                particularly when different organisations
+                use unfamiliar terminology or offer
+                different types of debt support.
+
+                Our website aims to explain these topics
+                in straightforward language.
+
+            </p>
+
+            <p>
+
+                We publish general information about
+                debt solutions, creditor arrangements,
+                insolvency procedures and the potential
+                consequences of different options.
+
+            </p>
+
+            <p>
+
+                Visitors can also complete an initial
+                enquiry questionnaire and choose whether
+                to request a telephone callback.
+
+            </p>
+
+            <p>
+
+                Our intended role is to gather factual
+                information and, where an appropriate
+                lawful referral arrangement exists,
+                introduce customers to an appropriately
+                authorised debt advice provider with
+                their separate permission.
+
+            </p>
+
+            <div class="risk-warning">
+
+                <strong>Important:</strong>
+
+                IVA UK is not a government organisation,
+                debt advice charity, regulated debt adviser
+                or licensed insolvency practitioner.
+
+                An IVA is not suitable for everyone.
+                Fees apply, and your credit rating
+                and assets may be affected.
+
+            </div>
+
+            <a class="btn"
+               href="/iva-eligibility.html">
+
+                Start My Free Enquiry
+
+            </a>
+
+        </section>
+
+        <!-- OUR PURPOSE -->
+
+        <section class="pale-section">
+
+            <div class="wrap section">
+
+                <p class="eyebrow">
+                    OUR PURPOSE
+                </p>
+
+                <h2>
+                    What we aim to achieve
+                </h2>
+
+                <div class="about-grid">
+
+                    <article class="about-card">
+
+                        <div class="about-icon" aria-hidden="true">
+                            i
+                        </div>
+
+                        <h3>Clear Information</h3>
+
+                        <p>
+
+                            Explain debt-related topics
+                            using straightforward language
+                            without unnecessary financial jargon.
+
+                        </p>
+
+                    </article>
+
+                    <article class="about-card">
+
+                        <div class="about-icon" aria-hidden="true">
+                            &#10003;
+                        </div>
+
+                        <h3>Simple Enquiries</h3>
+
+                        <p>
+
+                            Provide an easy-to-use questionnaire
+                            for visitors who choose to request
+                            an initial telephone callback.
+
+                        </p>
+
+                    </article>
+
+                    <article class="about-card">
+
+                        <div class="about-icon" aria-hidden="true">
+                            &#163;
+                        </div>
+
+                        <h3>Transparent Costs</h3>
+
+                        <p>
+
+                            Explain that our initial enquiry
+                            is free while third-party debt
+                            solutions may involve fees.
+
+                        </p>
+
+                    </article>
+
+                    <article class="about-card">
+
+                        <div class="about-icon" aria-hidden="true">
+                            &#128274;
+                        </div>
+
+                        <h3>Respect for Privacy</h3>
+
+                        <p>
+
+                            Explain why information is
+                            requested and how it is
+                            intended to be processed.
+
+                        </p>
+
+                    </article>
+
+                    <article class="about-card">
+
+                        <div class="about-icon" aria-hidden="true">
+                            &#8644;
+                        </div>
+
+                        <h3>Optional Introductions</h3>
+
+                        <p>
+
+                            Request separate permission
+                            before transferring information
+                            to an identified debt advice provider.
+
+                        </p>
+
+                    </article>
+
+                    <article class="about-card">
+
+                        <div class="about-icon" aria-hidden="true">
+                            &#9878;
+                        </div>
+
+                        <h3>Informed Decisions</h3>
+
+                        <p>
+
+                            Present general information about
+                            benefits, risks and alternatives
+                            without making personal recommendations.
+
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <a class="btn"
+                   href="/iva-eligibility.html">
+
+                    Start Free Enquiry
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- WHAT WE DO AND DO NOT DO -->
+
+        <section class="wrap section">
+
+            <p class="eyebrow">
+                TRANSPARENCY
+            </p>
+
+            <h2>
+                What IVA UK does and does not do
+            </h2>
+
+            <div class="two-column">
+
+                <article class="comparison-card">
+
+                    <h3>What we do</h3>
+
+                    <ul>
+
+                        <li>
+                            Publish general information
+                            about UK debt solutions.
+                        </li>
+
+                        <li>
+                            Provide an initial debt
+                            enquiry questionnaire.
+                        </li>
+
+                        <li>
+                            Receive requested telephone
+                            callback enquiries.
+                        </li>
+
+                        <li>
+                            Gather basic factual information
+                            about financial circumstances.
+                        </li>
+
+                        <li>
+                            Explain our commercial
+                            introduction service.
+                        </li>
+
+                        <li>
+                            Offer optional introductions
+                            where appropriate lawful
+                            arrangements exist.
+                        </li>
+
+                        <li>
+                            Signpost free independent
+                            debt advice services.
+                        </li>
+
+                    </ul>
+
+                </article>
+
+                <article class="comparison-card">
+
+                    <h3>What we do not do</h3>
+
+                    <ul>
+
+                        <li>
+                            Provide regulated debt advice.
+                        </li>
+
+                        <li>
+                            Recommend a particular
+                            debt solution to an individual.
+                        </li>
+
+                        <li>
+                            Determine whether an IVA
+                            is suitable for you.
+                        </li>
+
+                        <li>
+                            Approve or administer IVAs.
+                        </li>
+
+                        <li>
+                            Negotiate with creditors
+                            on your behalf.
+                        </li>
+
+                        <li>
+                            Guarantee debt write-off,
+                            creditor approval or savings.
+                        </li>
+
+                        <li>
+                            Transfer enquiry details
+                            for an optional referral
+                            without separate permission.
+                        </li>
+
+                    </ul>
+
+                </article>
+
+            </div>
+
+            <div class="disclosure-box">
+
+                Any regulated debt advice must be
+                provided by an appropriately authorised
+                or otherwise legally permitted provider.
+
+                An IVA must be arranged and supervised
+                by a licensed insolvency practitioner.
+
+            </div>
+
+        </section>
+
+        <!-- HOW IT WORKS -->
+
+        <section class="pale-section" id="how-it-works">
+
+            <div class="wrap section">
+
+                <p class="eyebrow">
+                    A STRAIGHTFORWARD PROCESS
+                </p>
+
+                <h2>
+                    How our introduction service works
+                </h2>
+
+                <p>
+
+                    Our intended process is designed
+                    to keep customers informed about
+                    each stage of their enquiry.
+
+                </p>
+
+                <div class="process-grid">
+
+                    <article class="process-card">
+
+                        <div class="step-number">
+                            1
+                        </div>
+
+                        <h3>Complete Your Enquiry</h3>
+
+                        <p>
+
+                            Answer basic questions about
+                            your debt, income, creditors
+                            and housing circumstances.
+
+                        </p>
+
+                    </article>
+
+                    <article class="process-card">
+
+                        <div class="step-number">
+                            2
+                        </div>
+
+                        <h3>Request a Callback</h3>
+
+                        <p>
+
+                            Choose whether to provide
+                            your contact details and
+                            request a telephone call.
+
+                        </p>
+
+                    </article>
+
+                    <article class="process-card">
+
+                        <div class="step-number">
+                            3
+                        </div>
+
+                        <h3>Factual Information Gathering</h3>
+
+                        <p>
+
+                            We may contact you to clarify
+                            the information you have
+                            provided without recommending
+                            a particular debt solution.
+
+                        </p>
+
+                    </article>
+
+                    <article class="process-card">
+
+                        <div class="step-number">
+                            4
+                        </div>
+
+                        <h3>Optional Introduction</h3>
+
+                        <p>
+
+                            Where an appropriate provider
+                            is available, we may offer an
+                            introduction after explaining
+                            the arrangements and obtaining
+                            your separate permission.
+
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="disclosure-box">
+
+                    You are under no obligation to
+                    accept an introduction or enter
+                    any debt solution.
+
+                    Completing our questionnaire
+                    does not establish IVA eligibility.
+
+                </div>
+
+                <a class="btn"
+                   href="/iva-eligibility.html">
+
+                    Start My Free Enquiry
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- HOW WE MAKE MONEY -->
+
+        <section class="wrap section" id="how-we-make-money">
+
+            <p class="eyebrow">
+                COMMERCIAL TRANSPARENCY
+            </p>
+
+            <h2>
+                How does IVA UK make money?
+            </h2>
+
+            <p>
+
+                IVA UK is a commercial website,
+                not a charitable debt advice service.
+
+            </p>
+
+            <p>
+
+                We intend to establish lawful
+                commercial introduction arrangements
+                with third-party providers.
+
+                Where such arrangements exist,
+                IVA UK may receive remuneration
+                for introductions.
+
+            </p>
+
+            <p>
+
+                Commercial remuneration may create
+                a financial incentive for introductions.
+
+                For this reason, it is important
+                to understand that IVA UK does not
+                provide independent or regulated
+                personal debt advice.
+
+            </p>
+
+            <p>
+
+                Relevant commercial arrangements
+                will be explained before any referral
+                is made.
+
+            </p>
+
+            <h3>
+                Do customers pay IVA UK?
+            </h3>
+
+            <p>
+
+                IVA UK does not charge customers
+                for completing an initial enquiry
+                or requesting an initial callback.
+
+            </p>
+
+            <p>
+
+                However, debt solutions provided
+                by third parties may involve fees,
+                expenses and other financial consequences.
+
+            </p>
+
+            <div class="disclosure-box">
+
+                You do not need to use a commercial
+                introduction service to obtain debt advice.
+
+                Free independent debt advice is
+                available through
+
+                <a href="https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt/debt-advice-locator"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    MoneyHelper's debt advice locator
+
+                </a>.
+
+            </div>
+
+        </section>
+
+        <!-- DEBT INFORMATION -->
+
+        <section class="pale-section">
+
+            <div class="wrap section">
+
+                <p class="eyebrow">
+                    UNDERSTANDING DEBT
+                </p>
+
+                <h2>
+                    Debt topics covered by IVA UK
+                </h2>
+
+                <p>
+
+                    Our website is intended to cover
+                    a range of personal debt topics,
+                    including the following.
+
+                </p>
+
+                <div class="about-grid">
+
+                    <article class="about-card">
+
+                        <h3>Credit Card Debt</h3>
+
+                        <p>
+
+                            Information about outstanding
+                            credit card balances, interest,
+                            repayments and financial difficulties.
+
+                        </p>
+
+                    </article>
+
+                    <article class="about-card">
+
+                        <h3>Personal Loans</h3>
+
+                        <p>
+
+                            General information about
+                            unsecured borrowing and
+                            difficulties maintaining repayments.
+
+                        </p>
+
+                    </article>
+
+                    <article class="about-card">
+
+                        <h3>Overdraft Debt</h3>
+
+                        <p>
+
+                            Understand common issues
+                            associated with persistent
+                            overdraft borrowing.
+
+                        </p>
+
+                    </article>
+
+                    <article class="about-card">
+
+                        <h3>Catalogue and Store Credit</h3>
+
+                        <p>
+
+                            Information about shopping
+                            credit, catalogue balances
+                            and store card debts.
+
+                        </p>
+
+                    </article>
+
+                    <article class="about-card">
+
+                        <h3>Payday Loans</h3>
+
+                        <p>
+
+                            General information about
+                            short-term borrowing and
+                            repayment difficulties.
+
+                        </p>
+
+                    </article>
+
+                    <article class="about-card">
+
+                        <h3>Council Tax and Utility Debt</h3>
+
+                        <p>
+
+                            Information about household
+                            arrears and the importance
+                            of priority financial commitments.
+
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <a class="btn"
+                   href="/iva-eligibility.html">
+
+                    Start Free Enquiry
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- DEBT SOLUTIONS -->
+
+        <section class="wrap section">
+
+            <p class="eyebrow">
+                AVAILABLE OPTIONS
+            </p>
+
+            <h2>
+                An IVA is not the only debt solution
+            </h2>
+
+            <p>
+
+                Although our website focuses on
+                Individual Voluntary Arrangements,
+                other debt solutions may be more
+                appropriate depending on your circumstances.
+
+            </p>
+
+            <div class="about-grid">
+
+                <article class="about-card">
+
+                    <h3>Individual Voluntary Arrangement</h3>
+
+                    <p>
+
+                        A formal insolvency arrangement
+                        involving an agreed proposal
+                        with creditors.
+
+                        Fees, restrictions and financial
+                        consequences apply.
+
+                    </p>
+
+                    <a href="/iva-eligibility.html">
+
+                        Read about IVA eligibility
+
+                    </a>
+
+                </article>
+
+                <article class="about-card">
+
+                    <h3>Debt Management Plan</h3>
+
+                    <p>
+
+                        An informal repayment arrangement
+                        for qualifying unsecured debts.
+
+                        Creditors are not generally
+                        required to freeze interest.
+
+                    </p>
+
+                </article>
+
+                <article class="about-card">
+
+                    <h3>Debt Relief Order</h3>
+
+                    <p>
+
+                        A formal debt solution available
+                        to individuals who meet the
+                        applicable eligibility requirements.
+
+                    </p>
+
+                </article>
+
+                <article class="about-card">
+
+                    <h3>Bankruptcy</h3>
+
+                    <p>
+
+                        A formal insolvency procedure
+                        that may have significant effects
+                        on assets and financial affairs.
+
+                    </p>
+
+                </article>
+
+                <article class="about-card">
+
+                    <h3>Breathing Space</h3>
+
+                    <p>
+
+                        Temporary protection from certain
+                        creditor actions for eligible
+                        individuals in England and Wales.
+
+                        It does not write off debts.
+
+                    </p>
+
+                </article>
+
+                <article class="about-card">
+
+                    <h3>Creditor Arrangements</h3>
+
+                    <p>
+
+                        Informal arrangements that may
+                        involve reduced repayments or
+                        temporary support from creditors.
+
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="risk-warning">
+
+                The availability, eligibility requirements
+                and consequences of debt solutions
+                vary depending on where you live.
+
+                An appropriately qualified professional
+                can assess your individual circumstances.
+
+            </div>
+
+        </section>
+
+        <!-- PRIVACY -->
+
+        <section class="pale-section" id="privacy">
+
+            <div class="wrap section">
+
+                <p class="eyebrow">
+                    YOUR PERSONAL INFORMATION
+                </p>
+
+                <h2>
+                    Your privacy and your choices
+                </h2>
+
+                <p>
+
+                    We understand that financial information
+                    is personal and should be handled
+                    appropriately.
+
+                </p>
+
+                <p>
+
+                    Our initial questionnaire requests
+                    basic information about your
+                    financial circumstances.
+
+                    Contact details are requested
+                    when you choose to submit an enquiry
+                    and request a callback.
+
+                </p>
+
+                <div class="about-grid">
+
+                    <article class="about-card">
+
+                        <h3>Voluntary Enquiries</h3>
+
+                        <p>
+
+                            You can browse our publicly
+                            available information without
+                            submitting your contact details.
+
+                        </p>
+
+                    </article>
+
+                    <article class="about-card">
+
+                        <h3>Specific Callback Requests</h3>
+
+                        <p>
+
+                            Requesting a callback does not
+                            constitute permission for
+                            unrelated marketing.
+
+                        </p>
+
+                    </article>
+
+                    <article class="about-card">
+
+                        <h3>Separate Referral Permission</h3>
+
+                        <p>
+
+                            We will identify a proposed
+                            referral recipient and request
+                            your permission before transferring
+                            information for an optional introduction.
+
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <p>
+
+                    Website enquiries are processed
+                    using Formspree.
+
+                    Further information about personal
+                    data processing and your rights
+                    is available in our privacy policy.
+
+                </p>
+
+                <a class="btn"
+                   href="/privacy-policy.html">
+
+                    Read Our Privacy Policy
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- EDITORIAL STANDARDS -->
+
+        <section class="wrap section">
+
+            <p class="eyebrow">
+                OUR CONTENT
+            </p>
+
+            <h2>
+                Our approach to debt information
+            </h2>
+
+            <p>
+
+                Our aim is to publish understandable
+                general information about UK debt
+                and insolvency procedures.
+
+            </p>
+
+            <p>
+
+                Debt legislation, insolvency protocols,
+                eligibility requirements and regulatory
+                guidance can change over time.
+
+            </p>
+
+            <p>
+
+                Website information should therefore
+                be read alongside current official
+                guidance and appropriate professional advice.
+
+            </p>
+
+            <h3>
+                Useful official information sources
+            </h3>
+
+            <ul>
+
+                <li>
+
+                    <a href="https://www.gov.uk/options-for-dealing-with-your-debts"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        GOV.UK — Options for dealing with debt
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="https://www.gov.uk/government/organisations/insolvency-service"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        The Insolvency Service
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="https://www.fca.org.uk/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Financial Conduct Authority
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="https://www.moneyhelper.org.uk/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        MoneyHelper
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="https://ico.org.uk/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Information Commissioner's Office
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+            <p>
+
+                These organisations are listed as
+                useful information sources.
+
+                Their inclusion does not imply
+                endorsement, approval or affiliation
+                with IVA UK.
+
+            </p>
+
+            <p>
+
+                If you believe information on our
+                website is inaccurate or outdated,
+                please contact us.
+
+            </p>
+
+            <a class="btn" href="/contact.html">
+
+                Contact IVA UK
+
+            </a>
+
+        </section>
+
+        <!-- BUSINESS DETAILS -->
+
+        <section class="pale-section" id="business-information">
+
+            <div class="wrap section">
+
+                <h2>
+                    Business and regulatory information
+                </h2>
+
+                <div class="business-panel">
+
+                    <p>
+
+                        <strong>Trading name:</strong>
+                        IVA UK
+
+                    </p>
+
+                    <p>
+
+                        <strong>Website:</strong>
+
+                        <a href="https://iva-uk.online/">
+
+                            iva-uk.online
+
+                        </a>
+
+                    </p>
+
+                    <p>
+
+                        <strong>Business activity:</strong>
+
+                        Commercial debt information,
+                        enquiry generation and introductions.
+
+                    </p>
+
+                    <p>
+
+                        <strong>FCA status:</strong>
+
+                        Not authorised or regulated
+                        by the Financial Conduct Authority.
+
+                    </p>
+
+                    <p>
+
+                        <strong>Legal operator:</strong>
+
+                        [INSERT LEGAL BUSINESS NAME]
+
+                    </p>
+
+                    <p>
+
+                        <strong>Business address:</strong>
+
+                        [INSERT BUSINESS ADDRESS]
+
+                    </p>
+
+                    <p>
+
+                        <strong>Business email:</strong>
+
+                        [INSERT BUSINESS EMAIL]
+
+                    </p>
+
+                    <!--
+                        BUSINESS OWNER:
+
+                        Complete the genuine business
+                        information before public launch.
+
+                        Add company registration details
+                        and ICO registration information
+                        where applicable.
+
+                        Do not use another company's
+                        FCA registration number.
+                    -->
+
+                    <p>
+
+                        <strong>Contact:</strong>
+
+                        <a href="/contact.html">
+
+                            Contact IVA UK
+
+                        </a>
+
+                    </p>
+
+                </div>
+
+                <p>
+
+                    You can check the authorisation
+                    status and permissions of regulated
+                    financial services providers using
+                    the FCA Financial Services Register.
+
+                </p>
+
+                <a href="https://register.fca.org.uk/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Visit the FCA Financial Services Register
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- FAQ -->
+
+        <section class="wrap section" id="faq">
+
+            <p class="eyebrow">
+                FREQUENTLY ASKED QUESTIONS
+            </p>
+
+            <h2>
+                Frequently asked questions about IVA UK
+            </h2>
+
+            <details>
+
+                <summary>
+                    Is IVA UK a debt advice company?
+                </summary>
+
+                <p>
+
+                    No. IVA UK is a commercial debt
+                    information and introduction service.
+
+                    We do not provide regulated debt advice
+                    or recommend individual debt solutions.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Is IVA UK FCA regulated?
+                </summary>
+
+                <p>
+
+                    No. IVA UK is not authorised
+                    or regulated by the Financial
+                    Conduct Authority.
+
+                    Our intended activities are
+                    limited to general information,
+                    factual information gathering
+                    and lawful introductions.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Is IVA UK a government website?
+                </summary>
+
+                <p>
+
+                    No. IVA UK is a commercial website.
+
+                    We are not part of the government,
+                    the Insolvency Service, MoneyHelper
+                    or a debt advice charity.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Is it free to contact IVA UK?
+                </summary>
+
+                <p>
+
+                    IVA UK does not charge for
+                    submitting an initial enquiry
+                    or requesting an initial callback.
+
+                    Third-party debt solutions may
+                    involve fees and expenses.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Can IVA UK approve my IVA?
+                </summary>
+
+                <p>
+
+                    No. IVA UK does not approve IVAs
+                    or assess their suitability.
+
+                    An IVA must be arranged by
+                    a licensed insolvency practitioner
+                    and approved in accordance with
+                    applicable insolvency rules.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Will IVA UK contact my creditors?
+                </summary>
+
+                <p>
+
+                    No. We do not negotiate with
+                    creditors or administer debt
+                    repayment arrangements.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    How does IVA UK receive payment?
+                </summary>
+
+                <p>
+
+                    IVA UK may receive commercial
+                    remuneration for introductions
+                    where lawful referral arrangements
+                    have been established.
+
+                    Relevant arrangements will be
+                    explained before a referral.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Will my details be shared?
+                </summary>
+
+                <p>
+
+                    Your initial website enquiry is
+                    processed using Formspree.
+
+                    Before an optional referral to
+                    a debt advice provider, we will
+                    identify the proposed recipient
+                    and request your separate permission.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Am I obliged to enter an IVA?
+                </summary>
+
+                <p>
+
+                    No. Completing an enquiry
+                    or requesting a callback does
+                    not oblige you to enter an IVA
+                    or another debt solution.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Where can I get free independent debt advice?
+                </summary>
+
+                <p>
+
+                    MoneyHelper provides a free
+                    debt advice locator that can
+                    help you find independent
+                    debt advice services.
+
+                </p>
+
+                <p>
+
+                    <a href="https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt/debt-advice-locator"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Find free independent debt advice
+
+                    </a>.
+
+                </p>
+
+            </details>
+
+        </section>
+
+        <!-- FINAL CTA -->
+
+        <section class="about-cta">
+
+            <div class="wrap">
+
+                <h2>
+                    Take the first step towards understanding your debt options
+                </h2>
+
+                <p>
+
+                    Complete our initial debt enquiry
+                    questionnaire and choose whether
+                    to request a free telephone callback.
+
+                </p>
+
+                <a class="btn"
+                   href="/iva-eligibility.html">
+
+                    Start My Free Enquiry
+
+                </a>
+
+                <p>
+
+                    Free initial enquiry &bull;
+                    No obligation &bull;
+                    No credit search by IVA UK
+
+                </p>
+
+                <p>
+
+                    IVA UK is a commercial introduction
+                    service, not a regulated debt adviser.
+
+                    IVAs are not suitable for everyone.
+                    Fees apply, and your credit rating
+                    and assets may be affected.
+
+                </p>
+
+                <p>
+
+                    Free independent debt advice is
+                    available through
+
+                    <a href="https://www.moneyhelper.org.uk/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        MoneyHelper
+
+                    </a>.
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="wrap">
+
+            <h2>IVA UK</h2>
+
+            <p>
+
+                Commercial debt information,
+                enquiry generation and introductions.
+
+            </p>
+
+            <div class="cards">
+
+                <div>
+
+                    <h3>IVA Information</h3>
+
+                    <p><a href="/">Home</a></p>
+
+                    <p>
+                        <a href="/iva-eligibility.html">
+                            IVA Eligibility
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="/iva-calculator.html">
+                            IVA Calculator
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="/what-is-an-iva.html">
+                            What Is an IVA?
+                        </a>
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <h3>Company Information</h3>
+
+                    <p>
+                        <a href="/about.html"
+                           aria-current="page">
+
+                            About Us
+
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="/contact.html">
+                            Contact Us
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="/#debt-solutions">
+                            Debt Solutions
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="https://www.moneyhelper.org.uk/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Independent Debt Advice
+
+                        </a>
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <h3>Legal Information</h3>
+
+                    <p>
+                        <a href="/privacy-policy.html">
+                            Privacy Policy
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="/terms.html">
+                            Terms and Conditions
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="/cookie-policy.html">
+                            Cookie Policy
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="https://register.fca.org.uk/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            FCA Register
+
+                        </a>
+                    </p>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <h3>
+                Regulatory and Commercial Disclosure
+            </h3>
+
+            <p>
+
+                IVA UK is not authorised or regulated
+                by the Financial Conduct Authority.
+
+                We are a commercial introduction
+                service and do not provide regulated
+                debt advice, assess IVA suitability
+                or administer insolvency arrangements.
+
+            </p>
+
+            <p>
+
+                We may receive commercial remuneration
+                for introductions where lawful referral
+                arrangements have been established.
+
+                Optional referrals require separate
+                customer permission.
+
+            </p>
+
+            <p>
+
+                IVAs must be arranged and supervised
+                by licensed insolvency practitioners.
+
+                IVAs are not suitable for everyone.
+                Fees apply, and your credit rating
+                and assets may be affected.
+
+                Other debt solutions may be more appropriate.
+
+            </p>
+
+            <p>
+
+                Free independent debt advice is available
+                through MoneyHelper.
+
+            </p>
+
+            <hr>
+
+            <p>
+
+                &copy; <span id="year">2026</span>
+                IVA-UK.online. All rights reserved.
+
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script src="/script.js" defer></script>
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const year =
+                    document.getElementById("year");
+
+                if (year) {
+
+                    year.textContent =
+                        new Date().getFullYear();
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
