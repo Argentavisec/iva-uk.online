@@ -1,0 +1,3161 @@
+
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#087f80">
+
+    <title>Free IVA Calculator UK | Illustrate Monthly Debt Payments</title>
+
+    <meta name="description" content="Use our free IVA calculator to explore illustrative monthly debt payments over five or six years. Understand IVA fees, risks and request a free initial callback.">
+
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+
+    <link rel="canonical" href="https://iva-uk.online/iva-calculator.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Free IVA Calculator UK">
+    <meta property="og:description" content="Explore illustrative monthly debt payments using our free interactive calculator.">
+    <meta property="og:url" content="https://iva-uk.online/iva-calculator.html">
+    <meta property="og:site_name" content="IVA UK">
+    <meta property="og:locale" content="en_GB">
+
+    <meta name="twitter:card" content="summary">
+
+    <link rel="stylesheet" href="/style.css">
+
+    <style>
+
+        :root {
+            --calculator-teal: #087f80;
+            --calculator-dark: #075e60;
+            --calculator-pale: #effaf8;
+            --calculator-border: #d4e9e6;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        .breadcrumb {
+            padding: 18px 0;
+            font-size: 14px;
+        }
+
+        .commercial-notice {
+            background: #f1f7f6;
+            padding: 12px 0;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #334155;
+        }
+
+        .calculator-hero {
+            background: linear-gradient(135deg, #effaf8, #d9f4ef);
+            padding: 65px 0;
+        }
+
+        .calculator-hero h1 {
+            font-size: clamp(38px, 5vw, 65px);
+            line-height: 1.12;
+            margin: 15px 0 20px;
+        }
+
+        .calculator-hero .intro {
+            max-width: 850px;
+            line-height: 1.8;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            align-items: start;
+            margin-top: 35px;
+        }
+
+        .calculator-card {
+            background: #ffffff;
+            border: 1px solid var(--calculator-border);
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 12px 35px rgba(8,127,128,.08);
+        }
+
+        .calculator-card h2 {
+            margin-top: 0;
+            font-size: 27px;
+        }
+
+        .calculator-field {
+            margin: 25px 0;
+        }
+
+        .calculator-field label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .range-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .range-value {
+            color: var(--calculator-dark);
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--calculator-teal);
+            cursor: pointer;
+            margin: 12px 0;
+        }
+
+        .range-labels {
+            display: flex;
+            justify-content: space-between;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .calculator-field input[type="number"],
+        .lead-field input,
+        .lead-field select,
+        .calculator-field select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #b8d5d1;
+            border-radius: 8px;
+            font: inherit;
+            background: #ffffff;
+            color: #111827;
+        }
+
+        .calculator-field input:focus,
+        .lead-field input:focus,
+        .lead-field select:focus {
+            outline: 2px solid var(--calculator-teal);
+            outline-offset: 2px;
+        }
+
+        .field-help {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 8px;
+        }
+
+        .result-card {
+            background: #075e60;
+            color: #ffffff;
+            border-radius: 18px;
+            padding: 32px;
+        }
+
+        .result-card h2,
+        .result-card h3 {
+            color: #ffffff;
+        }
+
+        .result-label {
+            font-size: 15px;
+            color: #d5efeb;
+            margin-bottom: 5px;
+        }
+
+        .main-result {
+            font-size: clamp(40px, 6vw, 65px);
+            font-weight: 800;
+            line-height: 1.2;
+            margin: 10px 0;
+        }
+
+        .result-divider {
+            height: 1px;
+            background: rgba(255,255,255,.25);
+            margin: 25px 0;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin: 17px 0;
+            font-size: 15px;
+        }
+
+        .result-row strong {
+            font-size: 19px;
+            white-space: nowrap;
+        }
+
+        .repayment-bar {
+            height: 16px;
+            background: rgba(255,255,255,.25);
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 20px 0 10px;
+        }
+
+        .repayment-fill {
+            height: 100%;
+            width: 0;
+            background: #8de1cb;
+            border-radius: 20px;
+            transition: width .2s ease;
+        }
+
+        .result-note {
+            font-size: 13px;
+            line-height: 1.7;
+            color: #e1f3f0;
+        }
+
+        .result-card .btn {
+            display: block;
+            text-align: center;
+            background: #ffffff;
+            color: #075e60;
+            margin-top: 25px;
+        }
+
+        .risk-box {
+            background: #fff8ed;
+            border: 1px solid #e7cca4;
+            border-left: 5px solid #a66b13;
+            border-radius: 9px;
+            padding: 20px;
+            margin: 25px 0;
+            color: #493511;
+            line-height: 1.75;
+            font-size: 15px;
+        }
+
+        .information-box {
+            background: #effaf8;
+            border: 1px solid #d4e9e6;
+            border-left: 5px solid #087f80;
+            border-radius: 9px;
+            padding: 22px;
+            margin: 25px 0;
+            line-height: 1.8;
+        }
+
+        .pale-section {
+            background: #effaf8;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0,1fr));
+            gap: 22px;
+            margin: 30px 0;
+        }
+
+        .content-card {
+            background: #ffffff;
+            border: 1px solid #d4e9e6;
+            border-radius: 14px;
+            padding: 25px;
+        }
+
+        .content-card h3 {
+            color: #075e60;
+            margin-top: 0;
+        }
+
+        .content-card p,
+        .content-card li {
+            line-height: 1.75;
+        }
+
+        .lead-section {
+            background: #effaf8;
+            padding: 65px 0;
+        }
+
+        .lead-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            align-items: start;
+        }
+
+        .lead-form {
+            background: #ffffff;
+            border: 1px solid #d4e9e6;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 12px 35px rgba(8,127,128,.08);
+        }
+
+        .lead-form h2 {
+            margin-top: 0;
+        }
+
+        .lead-field {
+            margin-bottom: 18px;
+        }
+
+        .lead-field label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .name-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .consent-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin: 18px 0;
+            font-size: 14px;
+            line-height: 1.65;
+        }
+
+        .consent-row input {
+            width: 19px;
+            height: 19px;
+            flex-shrink: 0;
+            accent-color: #087f80;
+            margin-top: 3px;
+        }
+
+        .submit-button {
+            display: block;
+            width: 100%;
+            background: #087f80;
+            color: #ffffff;
+            border: none;
+            border-radius: 9px;
+            padding: 16px;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .submit-button:hover {
+            background: #075e60;
+        }
+
+        .submit-button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .form-status {
+            padding: 16px;
+            margin-top: 18px;
+            border-radius: 9px;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .form-status[hidden] {
+            display: none;
+        }
+
+        .form-status.success {
+            background: #e5f5ef;
+            color: #075e60;
+        }
+
+        .form-status.error {
+            background: #fff0f0;
+            color: #991b1b;
+        }
+
+        .honeypot {
+            display: none !important;
+        }
+
+        .summary-panel {
+            background: #ffffff;
+            border: 1px solid #d4e9e6;
+            border-radius: 12px;
+            padding: 22px;
+            margin: 25px 0;
+        }
+
+        .summary-panel p {
+            margin: 10px 0;
+        }
+
+        .small-print {
+            font-size: 13px;
+            line-height: 1.75;
+            color: #475569;
+        }
+
+        .calculator-final {
+            background: #075e60;
+            color: #ffffff;
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .calculator-final h2 {
+            color: #ffffff;
+        }
+
+        .calculator-final p {
+            max-width: 800px;
+            margin: 20px auto;
+            line-height: 1.8;
+        }
+
+        .calculator-final .btn {
+            background: #ffffff;
+            color: #075e60;
+        }
+
+        .calculator-final a:not(.btn) {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        section[id] {
+            scroll-margin-top: 110px;
+        }
+
+        footer a {
+            color: #ffffff;
+        }
+
+        @media (max-width: 900px) {
+
+            .calculator-grid,
+            .lead-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .content-grid {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .calculator-hero,
+            .lead-section {
+                padding: 35px 0;
+            }
+
+            .calculator-card,
+            .result-card,
+            .lead-form {
+                padding: 22px;
+            }
+
+            .content-grid,
+            .name-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .repayment-fill {
+                transition: none;
+            }
+
+        }
+
+    </style>
+
+    <!-- STRUCTURED DATA -->
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebPage",
+                "@id": "https://iva-uk.online/iva-calculator.html#webpage",
+                "url": "https://iva-uk.online/iva-calculator.html",
+                "name": "Free IVA Calculator UK",
+                "description": "An interactive calculator illustrating monthly debt contributions over a selected period.",
+                "inLanguage": "en-GB",
+                "isPartOf": {
+                    "@type": "WebSite",
+                    "name": "IVA UK",
+                    "url": "https://iva-uk.online/"
+                }
+            },
+            {
+                "@type": "WebApplication",
+                "name": "IVA UK Illustrative Payment Calculator",
+                "url": "https://iva-uk.online/iva-calculator.html",
+                "applicationCategory": "FinanceApplication",
+                "operatingSystem": "Any",
+                "browserRequirements": "JavaScript enabled",
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "GBP"
+                }
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": "https://iva-uk.online/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "IVA Calculator",
+                        "item": "https://iva-uk.online/iva-calculator.html"
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+
+</head>
+
+<body>
+
+    <a class="skip" href="#main-content">
+        Skip to main content
+    </a>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="navwrap">
+
+            <a class="logo" href="/">
+                IVA <span>UK</span>
+            </a>
+
+            <button class="menu"
+                    id="menuButton"
+                    type="button"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false"
+                    aria-controls="mainNav">
+
+                &#9776; Menu
+
+            </button>
+
+            <nav id="mainNav" aria-label="Main navigation">
+
+                <details>
+                    <summary>Start Here</summary>
+                    <div>
+                        <a href="/debt-help.html">Debt Help</a>
+                        <a href="/what-is-an-iva.html">What Is an IVA?</a>
+                        <a href="/iva-eligibility.html">IVA Eligibility</a>
+                        <a href="/how-long-does-an-iva-last.html">How Long IVAs Last</a>
+                        <a href="/iva-credit-score.html">IVA and Credit Score</a>
+                        <a href="/is-an-iva-right-for-me.html">Is an IVA Right for Me?</a>
+                        <a href="/iva-pros-and-cons.html">IVA Pros and Cons</a>
+                        <a href="/iva-companies.html">IVA Companies</a>
+                        <a href="/apply-for-an-iva.html">Apply for an IVA</a>
+                        <a href="/iva-calculator.html" aria-current="page">IVA Calculator</a>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Debt Solutions</summary>
+                    <div>
+                        <a href="/what-is-an-iva.html">Individual Voluntary Arrangement</a>
+                        <a href="/debt-management-plan.html">Debt Management Plan</a>
+                        <a href="/debt-relief-order.html">Debt Relief Order</a>
+                        <a href="/bankruptcy.html">Bankruptcy</a>
+                        <a href="/breathing-space.html">Breathing Space</a>
+                        <a href="/iva-vs-dmp.html">IVA vs DMP</a>
+                        <a href="/iva-vs-bankruptcy.html">IVA vs Bankruptcy</a>
+                        <a href="/iva-vs-dro.html">IVA vs DRO</a>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Debt Types</summary>
+                    <div>
+                        <a href="/credit-card-debt.html">Credit Card Debt</a>
+                        <a href="/personal-loan-debt.html">Personal Loan Debt</a>
+                        <a href="/catalogue-debt.html">Catalogue Debt</a>
+                        <a href="/payday-loan-debt.html">Payday Loan Debt</a>
+                        <a href="/overdraft-debt.html">Overdraft Debt</a>
+                        <a href="/klarna-debt.html">Klarna Debt</a>
+                        <a href="/council-tax-debt.html">Council Tax Debt</a>
+                        <a href="/utility-debt.html">Utility Debt</a>
+                        <a href="/hmrc-debt.html">HMRC Debt</a>
+                        <a href="/gambling-debt.html">Gambling Debt</a>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Resources</summary>
+                    <div>
+                        <a href="/iva-calculator.html">IVA Calculator</a>
+                        <a href="/budget-calculator.html">Budget Calculator</a>
+                        <a href="/debt-collectors.html">Debt Collection Companies</a>
+                        <a href="/bailiff-help.html">Bailiff Help</a>
+                        <a href="/#faq">Frequently Asked Questions</a>
+                        <a href="/blog/">Latest Articles</a>
+                        <a href="/about.html">About Us</a>
+                        <a href="/contact.html">Contact Us</a>
+                    </div>
+                </details>
+
+            </nav>
+
+            <a class="btn topcta" href="/iva-eligibility.html">
+                Start Free Enquiry
+            </a>
+
+        </div>
+
+    </header>
+
+    <div class="commercial-notice">
+
+        <div class="wrap">
+
+            IVA UK is a commercial introduction service,
+            not a regulated debt adviser. We may receive
+            remuneration for lawful introductions.
+
+            Free independent debt advice is available through
+
+            <a href="https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt/debt-advice-locator">
+                MoneyHelper
+            </a>.
+
+        </div>
+
+    </div>
+
+    <main id="main-content">
+
+        <div class="wrap breadcrumb">
+            <a href="/">Home</a> &rsaquo; IVA Calculator
+        </div>
+
+        <!-- CALCULATOR HERO -->
+
+        <section class="calculator-hero" id="calculator">
+
+            <div class="wrap">
+
+                <p class="eyebrow">
+                    FREE INTERACTIVE DEBT CALCULATOR
+                </p>
+
+                <h1>IVA Calculator UK</h1>
+
+                <p class="intro">
+
+                    Explore how different monthly contributions
+                    and repayment periods affect the total
+                    amount paid towards a hypothetical
+                    debt arrangement.
+
+                </p>
+
+                <p>
+
+                    Free to use &bull; Instant calculations
+                    &bull; No credit check &bull;
+                    No contact details required to calculate
+
+                </p>
+
+                <div class="risk-box">
+
+                    <strong>Important information:</strong>
+
+                    This calculator does not assess IVA suitability,
+                    recommend a monthly payment or estimate guaranteed
+                    debt write-off.
+
+                    IVAs are not suitable for everyone.
+                    Fees apply, and your credit rating
+                    and assets may be affected.
+
+                </div>
+
+                <div class="calculator-grid">
+
+                    <!-- INPUTS -->
+
+                    <div class="calculator-card">
+
+                        <h2>Your debt information</h2>
+
+                        <p>
+
+                            Adjust the figures below to explore
+                            an illustrative repayment scenario.
+
+                        </p>
+
+                        <div class="calculator-field">
+
+                            <div class="range-heading">
+
+                                <label for="debtRange">
+                                    Total unsecured debt
+                                </label>
+
+                                <output class="range-value"
+                                        id="debtDisplay"
+                                        for="debtRange">
+
+                                    £15,000
+
+                                </output>
+
+                            </div>
+
+                            <input type="range"
+                                   id="debtRange"
+                                   min="1000"
+                                   max="100000"
+                                   step="500"
+                                   value="15000">
+
+                            <div class="range-labels">
+                                <span>£1,000</span>
+                                <span>£100,000</span>
+                            </div>
+
+                            <label for="debtAmount">
+                                Or enter your debt amount
+                            </label>
+
+                            <input type="number"
+                                   id="debtAmount"
+                                   min="1"
+                                   max="1000000"
+                                   step="1"
+                                   value="15000">
+
+                            <p class="field-help">
+
+                                Include unsecured debts such as
+                                credit cards, personal loans and
+                                overdrafts. Not all debts can
+                                necessarily be included in an IVA.
+
+                            </p>
+
+                        </div>
+
+                        <div class="calculator-field">
+
+                            <div class="range-heading">
+
+                                <label for="paymentRange">
+                                    Illustrative monthly contribution
+                                </label>
+
+                                <output class="range-value"
+                                        id="paymentDisplay"
+                                        for="paymentRange">
+
+                                    £150
+
+                                </output>
+
+                            </div>
+
+                            <input type="range"
+                                   id="paymentRange"
+                                   min="0"
+                                   max="1000"
+                                   step="5"
+                                   value="150">
+
+                            <div class="range-labels">
+                                <span>£0</span>
+                                <span>£1,000</span>
+                            </div>
+
+                            <label for="paymentAmount">
+                                Or enter a monthly amount
+                            </label>
+
+                            <input type="number"
+                                   id="paymentAmount"
+                                   min="0"
+                                   max="100000"
+                                   step="1"
+                                   value="150">
+
+                            <p class="field-help">
+
+                                This is a hypothetical amount
+                                selected by you, not an affordability
+                                assessment or recommended payment.
+
+                            </p>
+
+                        </div>
+
+                        <div class="calculator-field">
+
+                            <label for="duration">
+                                Illustrative repayment period
+                            </label>
+
+                            <select id="duration">
+
+                                <option value="60">
+                                    5 years (60 months)
+                                </option>
+
+                                <option value="72">
+                                    6 years (72 months)
+                                </option>
+
+                            </select>
+
+                            <p class="field-help">
+
+                                Actual IVA durations vary and
+                                arrangements may be extended,
+                                varied or ended early.
+
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+                                class="btn outline"
+                                id="resetCalculator">
+
+                            Reset Calculator
+
+                        </button>
+
+                    </div>
+
+                    <!-- RESULTS -->
+
+                    <aside class="result-card"
+                           aria-live="polite">
+
+                        <p class="result-label">
+                            YOUR ILLUSTRATIVE CALCULATION
+                        </p>
+
+                        <h2>Monthly contribution</h2>
+
+                        <div class="main-result"
+                             id="monthlyResult">
+
+                            £150
+
+                        </div>
+
+                        <p class="result-note">
+                            Per month, as selected by you.
+                        </p>
+
+                        <div class="result-divider"></div>
+
+                        <div class="result-row">
+
+                            <span>Total unsecured debt</span>
+
+                            <strong id="debtResult">
+                                £15,000
+                            </strong>
+
+                        </div>
+
+                        <div class="result-row">
+
+                            <span>Illustrative duration</span>
+
+                            <strong id="durationResult">
+                                60 months
+                            </strong>
+
+                        </div>
+
+                        <div class="result-row">
+
+                            <span>Total contributions</span>
+
+                            <strong id="totalResult">
+                                £9,000
+                            </strong>
+
+                        </div>
+
+                        <div class="repayment-bar"
+                             aria-hidden="true">
+
+                            <div class="repayment-fill"
+                                 id="repaymentFill">
+                            </div>
+
+                        </div>
+
+                        <p class="result-note"
+                           id="percentageResult">
+
+                            Contributions equal 60% of
+                            the starting debt balance.
+
+                        </p>
+
+                        <div class="result-divider"></div>
+
+                        <h3>What does this mean?</h3>
+
+                        <p class="result-note"
+                           id="resultExplanation">
+
+                            Paying £150 each month for
+                            60 months would produce
+                            total contributions of £9,000.
+
+                        </p>
+
+                        <p class="result-note">
+
+                            This is simple arithmetic.
+                            It does not account for IVA fees,
+                            interest, changes in income,
+                            additional contributions,
+                            assets or creditor decisions.
+
+                            It is not an estimate of
+                            how much debt will be written off.
+
+                        </p>
+
+                        <a class="btn" href="#request-callback">
+
+                            Request My Free Callback
+
+                        </a>
+
+                        <p class="result-note">
+
+                            Free initial enquiry.
+                            No obligation to proceed.
+
+                        </p>
+
+                    </aside>
+
+                </div>
+
+                <noscript>
+
+                    <div class="risk-box">
+
+                        JavaScript must be enabled to use
+                        the interactive calculator and
+                        callback form.
+
+                    </div>
+
+                </noscript>
+
+            </div>
+
+        </section>
+
+        <div class="wrap trust">
+
+            <span>&#10003; Free Calculator</span>
+
+            <span>&#10003; No Credit Check</span>
+
+            <span>&#10003; Instant Illustrations</span>
+
+            <span>&#10003; No Obligation</span>
+
+        </div>
+
+        <!-- HOW THE CALCULATOR WORKS -->
+
+        <section class="wrap section">
+
+            <p class="eyebrow">
+                UNDERSTANDING YOUR RESULTS
+            </p>
+
+            <h2>How does an IVA calculator work?</h2>
+
+            <p>
+
+                Our IVA calculator illustrates the total
+                contributions that would be made over a
+                selected repayment period.
+
+                It multiplies your chosen monthly contribution
+                by the number of months selected.
+
+            </p>
+
+            <div class="content-grid">
+
+                <article class="content-card">
+
+                    <h3>1. Enter your debt</h3>
+
+                    <p>
+
+                        Enter the approximate total of
+                        your unsecured debts, including
+                        credit cards, loans and overdrafts.
+
+                    </p>
+
+                </article>
+
+                <article class="content-card">
+
+                    <h3>2. Choose a monthly amount</h3>
+
+                    <p>
+
+                        Explore different hypothetical
+                        monthly contribution amounts.
+
+                        The calculator does not decide
+                        what you can afford.
+
+                    </p>
+
+                </article>
+
+                <article class="content-card">
+
+                    <h3>3. View your calculation</h3>
+
+                    <p>
+
+                        See the total contributions
+                        that would result from your
+                        selected monthly amount and period.
+
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="information-box">
+
+                <strong>Calculation formula:</strong>
+
+                Monthly contribution multiplied by
+                the number of months equals
+                total illustrative contributions.
+
+            </div>
+
+            <a class="btn" href="#calculator">
+                Use Free Calculator
+            </a>
+
+        </section>
+
+        <!-- CALLBACK LEAD FORM -->
+
+        <section class="lead-section" id="request-callback">
+
+            <div class="wrap lead-layout">
+
+                <div>
+
+                    <p class="eyebrow">
+                        FREE INITIAL ENQUIRY
+                    </p>
+
+                    <h2>
+
+                        Would you like to discuss your enquiry?
+
+                    </h2>
+
+                    <p>
+
+                        Request an initial telephone callback
+                        from IVA UK.
+
+                        We can clarify factual information
+                        about your circumstances and explain
+                        our commercial introduction service.
+
+                    </p>
+
+                    <ul class="ticks">
+
+                        <li>Free initial callback</li>
+
+                        <li>No obligation to proceed</li>
+
+                        <li>No credit search by IVA UK</li>
+
+                        <li>No automated eligibility decision</li>
+
+                        <li>Separate permission before referral</li>
+
+                    </ul>
+
+                    <div class="summary-panel">
+
+                        <h3>Your selected figures</h3>
+
+                        <p>
+
+                            Total debt:
+                            <strong id="summaryDebt">
+                                £15,000
+                            </strong>
+
+                        </p>
+
+                        <p>
+
+                            Monthly illustration:
+                            <strong id="summaryPayment">
+                                £150
+                            </strong>
+
+                        </p>
+
+                        <p>
+
+                            Selected duration:
+                            <strong id="summaryDuration">
+                                60 months
+                            </strong>
+
+                        </p>
+
+                        <p>
+
+                            Total contributions:
+                            <strong id="summaryTotal">
+                                £9,000
+                            </strong>
+
+                        </p>
+
+                    </div>
+
+                    <div class="information-box">
+
+                        IVA UK is not authorised or regulated
+                        by the Financial Conduct Authority.
+
+                        We do not provide regulated debt advice
+                        or recommend individual debt solutions.
+
+                        We may receive commercial remuneration
+                        for lawful introductions.
+
+                    </div>
+
+                    <p class="small-print">
+
+                        You can obtain free independent debt
+                        advice without using IVA UK.
+
+                        Visit
+
+                        <a href="https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt/debt-advice-locator">
+
+                            MoneyHelper's debt advice locator
+
+                        </a>.
+
+                    </p>
+
+                </div>
+
+                <!-- FORM -->
+
+                <form class="lead-form"
+                      id="calculatorLeadForm"
+                      action="https://formspree.io/f/mdegrazw"
+                      method="POST">
+
+                    <h2>Request a free callback</h2>
+
+                    <p class="small-print">
+
+                        Your selected calculator figures
+                        will be included with your enquiry.
+
+                    </p>
+
+                    <input type="hidden"
+                           name="_subject"
+                           value="New IVA UK Calculator Lead">
+
+                    <input type="hidden"
+                           name="lead_source"
+                           value="IVA Calculator">
+
+                    <input type="hidden"
+                           name="notice_version"
+                           value="iva-calculator-callback-v1">
+
+                    <div class="honeypot"
+                         aria-hidden="true">
+
+                        <label for="websiteCheck">
+                            Leave this field empty
+                        </label>
+
+                        <input type="text"
+                               id="websiteCheck"
+                               name="_gotcha"
+                               tabindex="-1"
+                               autocomplete="off">
+
+                    </div>
+
+                    <div class="name-grid">
+
+                        <div class="lead-field">
+
+                            <label for="firstName">
+                                First name *
+                            </label>
+
+                            <input type="text"
+                                   id="firstName"
+                                   name="first_name"
+                                   autocomplete="given-name"
+                                   maxlength="80"
+                                   required>
+
+                        </div>
+
+                        <div class="lead-field">
+
+                            <label for="lastName">
+                                Last name *
+                            </label>
+
+                            <input type="text"
+                                   id="lastName"
+                                   name="last_name"
+                                   autocomplete="family-name"
+                                   maxlength="80"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                    <div class="lead-field">
+
+                        <label for="telephone">
+                            Telephone number *
+                        </label>
+
+                        <input type="tel"
+                               id="telephone"
+                               name="telephone"
+                               autocomplete="tel"
+                               maxlength="25"
+                               placeholder="07..."
+                               required>
+
+                    </div>
+
+                    <div class="lead-field">
+
+                        <label for="email">
+                            Email address (optional)
+                        </label>
+
+                        <input type="email"
+                               id="email"
+                               name="email"
+                               autocomplete="email"
+                               maxlength="150"
+                               placeholder="you@example.com">
+
+                    </div>
+
+                    <div class="lead-field">
+
+                        <label for="creditors">
+                            How many creditors do you have?
+                        </label>
+
+                        <select id="creditors"
+                                name="number_of_creditors"
+                                required>
+
+                            <option value="">
+                                Please select
+                            </option>
+
+                            <option>1 creditor</option>
+                            <option>2 creditors</option>
+                            <option>3-5 creditors</option>
+                            <option>6 or more creditors</option>
+                            <option>Not sure</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="lead-field">
+
+                        <label for="location">
+                            Where do you live?
+                        </label>
+
+                        <select id="location"
+                                name="location"
+                                required>
+
+                            <option value="">
+                                Please select
+                            </option>
+
+                            <option>England</option>
+                            <option>Wales</option>
+                            <option>Scotland</option>
+                            <option>Northern Ireland</option>
+                            <option>Outside the UK</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="lead-field">
+
+                        <label for="employment">
+                            Employment status
+                        </label>
+
+                        <select id="employment"
+                                name="employment_status">
+
+                            <option value="Not provided">
+                                Please select (optional)
+                            </option>
+
+                            <option>Full-time employment</option>
+                            <option>Part-time employment</option>
+                            <option>Self-employed</option>
+                            <option>Receiving benefits</option>
+                            <option>Unemployed</option>
+                            <option>Retired</option>
+                            <option>Other</option>
+                            <option>Prefer not to say</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="lead-field">
+
+                        <label for="housing">
+                            Housing circumstances
+                        </label>
+
+                        <select id="housing"
+                                name="residential_status">
+
+                            <option value="Not provided">
+                                Please select (optional)
+                            </option>
+
+                            <option>Homeowner</option>
+                            <option>Private tenant</option>
+                            <option>Council or housing association tenant</option>
+                            <option>Living with family or friends</option>
+                            <option>Other</option>
+                            <option>Prefer not to say</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="lead-field">
+
+                        <label for="callbackTime">
+                            Preferred callback time
+                        </label>
+
+                        <select id="callbackTime"
+                                name="preferred_callback_time">
+
+                            <option>Anytime</option>
+                            <option>Morning</option>
+                            <option>Afternoon</option>
+                            <option>Evening</option>
+
+                        </select>
+
+                    </div>
+
+                    <label class="consent-row">
+
+                        <input type="checkbox"
+                               name="aged_18_or_over"
+                               value="Yes"
+                               required>
+
+                        <span>
+
+                            I confirm that I am aged 18
+                            or over.
+
+                        </span>
+
+                    </label>
+
+                    <label class="consent-row">
+
+                        <input type="checkbox"
+                               name="callback_permission"
+                               value="Requested telephone callback"
+                               required>
+
+                        <span>
+
+                            I request a telephone callback
+                            from IVA UK concerning this
+                            specific debt enquiry.
+
+                        </span>
+
+                    </label>
+
+                    <p class="small-print">
+
+                        Your contact details, questionnaire
+                        answers and calculator figures
+                        will be submitted using Formspree.
+
+                        Read our
+
+                        <a href="/privacy-policy.html"
+                           target="_blank"
+                           rel="noopener">
+
+                            Privacy Policy
+
+                        </a>
+
+                        for information about how your
+                        personal data is handled.
+
+                        This request does not authorise
+                        unrelated marketing or an optional
+                        third-party referral.
+
+                    </p>
+
+                    <button class="submit-button"
+                            id="submitLead"
+                            type="submit"
+                            disabled>
+
+                        Request My Free Callback
+
+                    </button>
+
+                    <div class="form-status"
+                         id="formStatus"
+                         role="status"
+                         aria-live="polite"
+                         hidden>
+                    </div>
+
+                    <p class="small-print">
+
+                        No payment is required to submit
+                        an enquiry. Third-party debt
+                        solutions may involve fees.
+
+                    </p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- MONTHLY IVA PAYMENTS -->
+
+        <section class="wrap section">
+
+            <p class="eyebrow">
+                MONTHLY CONTRIBUTIONS
+            </p>
+
+            <h2>How much could an IVA cost per month?</h2>
+
+            <p>
+
+                There is no universal monthly IVA payment
+                that applies to everyone.
+
+                Contributions depend on individual
+                circumstances and the terms of any
+                formally approved arrangement.
+
+            </p>
+
+            <p>
+
+                A professional assessment may consider
+                income, essential household expenditure,
+                dependants, assets, creditors and other
+                financial commitments.
+
+            </p>
+
+            <div class="content-grid">
+
+                <article class="content-card">
+
+                    <h3>Income</h3>
+
+                    <p>
+
+                        Employment earnings, pensions,
+                        benefits and other relevant
+                        income may be considered.
+
+                    </p>
+
+                </article>
+
+                <article class="content-card">
+
+                    <h3>Essential Expenditure</h3>
+
+                    <p>
+
+                        Housing, food, utilities, transport
+                        and other reasonable living costs
+                        must be taken into account.
+
+                    </p>
+
+                </article>
+
+                <article class="content-card">
+
+                    <h3>Individual Circumstances</h3>
+
+                    <p>
+
+                        Assets, household responsibilities,
+                        creditor requirements and changes
+                        in circumstances can affect
+                        an arrangement.
+
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="risk-box">
+
+                Do not select an IVA payment simply because
+                it appears lower than your existing repayments.
+
+                Affordability, fees, consequences and
+                alternative solutions must also be considered.
+
+            </div>
+
+            <a class="btn" href="/iva-eligibility.html">
+
+                Explore IVA Eligibility
+
+            </a>
+
+        </section>
+
+        <!-- REPAYMENT EXAMPLES -->
+
+        <section class="pale-section">
+
+            <div class="wrap section">
+
+                <p class="eyebrow">
+                    ILLUSTRATIVE EXAMPLES
+                </p>
+
+                <h2>Example monthly contribution calculations</h2>
+
+                <p>
+
+                    These examples show simple arithmetic
+                    over 60 months.
+
+                    They are not available IVA offers
+                    or recommended payment amounts.
+
+                </p>
+
+                <div class="content-grid">
+
+                    <article class="content-card">
+
+                        <h3>£100 per month</h3>
+
+                        <p>Selected duration: 60 months</p>
+
+                        <p class="range-value">
+                            £6,000
+                        </p>
+
+                        <p>Total illustrative contributions</p>
+
+                    </article>
+
+                    <article class="content-card">
+
+                        <h3>£150 per month</h3>
+
+                        <p>Selected duration: 60 months</p>
+
+                        <p class="range-value">
+                            £9,000
+                        </p>
+
+                        <p>Total illustrative contributions</p>
+
+                    </article>
+
+                    <article class="content-card">
+
+                        <h3>£250 per month</h3>
+
+                        <p>Selected duration: 60 months</p>
+
+                        <p class="range-value">
+                            £15,000
+                        </p>
+
+                        <p>Total illustrative contributions</p>
+
+                    </article>
+
+                </div>
+
+                <p class="small-print">
+
+                    These figures exclude the effect of
+                    fees, changes to contributions,
+                    additional payments, assets and
+                    the terms of any approved arrangement.
+
+                </p>
+
+                <a class="btn" href="#calculator">
+
+                    Calculate Your Own Example
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- DEBT WRITE OFF -->
+
+        <section class="wrap section">
+
+            <h2>Can an IVA calculator estimate debt write-off?</h2>
+
+            <p>
+
+                An online calculator cannot reliably determine
+                how much of your debt would be written off
+                through an IVA.
+
+            </p>
+
+            <p>
+
+                An approved IVA may provide for the release
+                of remaining qualifying debts when its terms
+                have been successfully completed.
+
+                However, this depends on the arrangement
+                and its successful completion.
+
+            </p>
+
+            <p>
+
+                Simply subtracting monthly contributions
+                from your starting debt balance does not
+                establish the amount of debt that will
+                be written off.
+
+            </p>
+
+            <p>
+
+                IVA fees, additional contributions,
+                creditor claims, excluded debts and
+                changes to the arrangement may affect
+                the eventual outcome.
+
+            </p>
+
+            <div class="information-box">
+
+                IVA UK does not guarantee debt write-off,
+                creditor approval, reduced payments
+                or acceptance into an IVA.
+
+            </div>
+
+        </section>
+
+        <!-- DEBT TYPES -->
+
+        <section class="pale-section">
+
+            <div class="wrap section">
+
+                <h2>What debts can potentially be included in an IVA?</h2>
+
+                <p>
+
+                    An IVA may include various types
+                    of unsecured debt, depending on
+                    the circumstances and proposal.
+
+                </p>
+
+                <div class="content-grid">
+
+                    <article class="content-card">
+
+                        <h3>Credit Card Debt</h3>
+
+                        <p>
+
+                            Outstanding balances on
+                            unsecured credit cards.
+
+                        </p>
+
+                        <a href="/credit-card-debt.html">
+                            Credit card debt information
+                        </a>
+
+                    </article>
+
+                    <article class="content-card">
+
+                        <h3>Personal Loans</h3>
+
+                        <p>
+
+                            Unsecured personal borrowing
+                            from banks and other lenders.
+
+                        </p>
+
+                        <a href="/personal-loan-debt.html">
+                            Personal loan debt information
+                        </a>
+
+                    </article>
+
+                    <article class="content-card">
+
+                        <h3>Overdrafts</h3>
+
+                        <p>
+
+                            Outstanding unsecured
+                            bank overdraft balances.
+
+                        </p>
+
+                        <a href="/overdraft-debt.html">
+                            Overdraft debt information
+                        </a>
+
+                    </article>
+
+                    <article class="content-card">
+
+                        <h3>Catalogue Debt</h3>
+
+                        <p>
+
+                            Outstanding catalogue
+                            and shopping credit balances.
+
+                        </p>
+
+                        <a href="/catalogue-debt.html">
+                            Catalogue debt information
+                        </a>
+
+                    </article>
+
+                    <article class="content-card">
+
+                        <h3>Payday Loans</h3>
+
+                        <p>
+
+                            Outstanding unsecured
+                            short-term borrowing.
+
+                        </p>
+
+                        <a href="/payday-loan-debt.html">
+                            Payday loan information
+                        </a>
+
+                    </article>
+
+                    <article class="content-card">
+
+                        <h3>Buy Now, Pay Later</h3>
+
+                        <p>
+
+                            Certain outstanding
+                            unsecured shopping balances.
+
+                        </p>
+
+                        <a href="/klarna-debt.html">
+                            Buy now, pay later information
+                        </a>
+
+                    </article>
+
+                </div>
+
+                <div class="risk-box">
+
+                    Not every debt can be included.
+
+                    Secured borrowing, certain court fines,
+                    student loans and maintenance obligations
+                    may be excluded or require separate treatment.
+
+                    Priority household commitments must
+                    continue to be considered.
+
+                </div>
+
+                <a class="btn" href="/iva-eligibility.html">
+
+                    Read IVA Eligibility Information
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- BENEFITS AND RISKS -->
+
+        <section class="wrap section">
+
+            <h2>Potential benefits and risks of an IVA</h2>
+
+            <div class="content-grid"
+                 style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
+
+                <article class="content-card">
+
+                    <h3>Potential Benefits</h3>
+
+                    <ul>
+
+                        <li>
+                            An agreed contribution arrangement.
+                        </li>
+
+                        <li>
+                            Included creditors are generally
+                            bound by an approved IVA.
+                        </li>
+
+                        <li>
+                            Interest and charges on included
+                            debts may be restricted under
+                            the arrangement.
+                        </li>
+
+                        <li>
+                            Remaining qualifying debts may
+                            be released following successful
+                            completion.
+                        </li>
+
+                    </ul>
+
+                </article>
+
+                <article class="content-card">
+
+                    <h3>Potential Risks</h3>
+
+                    <ul>
+
+                        <li>IVA fees and expenses apply.</li>
+
+                        <li>Your credit rating may be affected.</li>
+
+                        <li>Your insolvency may be publicly recorded.</li>
+
+                        <li>Property and assets may be affected.</li>
+
+                        <li>Additional income may affect contributions.</li>
+
+                        <li>Failure may lead to further financial difficulties.</li>
+
+                    </ul>
+
+                </article>
+
+            </div>
+
+            <p>
+
+                Other debt solutions may be more appropriate.
+                An IVA should only be considered after
+                an appropriate assessment of your circumstances.
+
+            </p>
+
+            <a class="btn" href="/iva-pros-and-cons.html">
+
+                Read IVA Pros and Cons
+
+            </a>
+
+        </section>
+
+        <!-- ALTERNATIVES -->
+
+        <section class="pale-section">
+
+            <div class="wrap section">
+
+                <h2>Alternatives to an IVA</h2>
+
+                <p>
+
+                    An IVA is only one of several
+                    potential debt solutions.
+
+                    Availability depends on where
+                    you live and your circumstances.
+
+                </p>
+
+                <div class="content-grid">
+
+                    <article class="content-card">
+
+                        <h3>Debt Management Plan</h3>
+
+                        <p>
+
+                            An informal arrangement to
+                            repay eligible unsecured debts.
+
+                            Creditors are not generally
+                            required to freeze interest.
+
+                        </p>
+
+                        <a href="/debt-management-plan.html">
+                            Learn about DMPs
+                        </a>
+
+                    </article>
+
+                    <article class="content-card">
+
+                        <h3>Debt Relief Order</h3>
+
+                        <p>
+
+                            A formal debt solution for
+                            people meeting applicable
+                            debt, income and asset criteria.
+
+                        </p>
+
+                        <a href="/debt-relief-order.html">
+                            Learn about DROs
+                        </a>
+
+                    </article>
+
+                    <article class="content-card">
+
+                        <h3>Bankruptcy</h3>
+
+                        <p>
+
+                            A formal insolvency procedure
+                            that may have significant
+                            consequences for assets,
+                            employment and credit.
+
+                        </p>
+
+                        <a href="/bankruptcy.html">
+                            Learn about bankruptcy
+                        </a>
+
+                    </article>
+
+                </div>
+
+                <a href="https://www.gov.uk/options-for-dealing-with-your-debts">
+
+                    View official GOV.UK debt solution information
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- FAQ -->
+
+        <section class="wrap section" id="faq">
+
+            <p class="eyebrow">
+                FREQUENTLY ASKED QUESTIONS
+            </p>
+
+            <h2>IVA calculator frequently asked questions</h2>
+
+            <details>
+
+                <summary>Is the IVA calculator free?</summary>
+
+                <p>
+
+                    Yes. You can use the calculator
+                    without paying or submitting
+                    your contact details.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>Will using the calculator affect my credit score?</summary>
+
+                <p>
+
+                    No credit search is performed
+                    by this calculator.
+
+                    It uses figures entered into
+                    your browser to calculate
+                    illustrative contributions.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>How accurate is an IVA calculator?</summary>
+
+                <p>
+
+                    The arithmetic illustrates total
+                    contributions based on your inputs.
+
+                    It does not predict actual IVA
+                    payments, creditor approval,
+                    fees or debt write-off.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>What is the minimum IVA monthly payment?</summary>
+
+                <p>
+
+                    There is no single universal
+                    minimum payment applicable to
+                    every IVA.
+
+                    Contributions depend on individual
+                    circumstances and the proposed arrangement.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>How long does an IVA normally last?</summary>
+
+                <p>
+
+                    Many contribution-based IVAs
+                    last around five or six years.
+
+                    Actual arrangements may be shorter,
+                    longer, extended or varied depending
+                    on their terms and circumstances.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>Are IVA fees included in this calculator?</summary>
+
+                <p>
+
+                    No. The calculator shows total
+                    hypothetical contributions only.
+
+                    IVA fees and expenses must be
+                    explained within the proposed arrangement.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>Can an IVA calculator tell me if I qualify?</summary>
+
+                <p>
+
+                    No. The calculator does not assess
+                    eligibility or suitability.
+
+                    An appropriate professional assessment
+                    is required.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>Can homeowners enter an IVA?</summary>
+
+                <p>
+
+                    Homeowners may be able to enter
+                    an IVA, but property ownership
+                    and equity can affect the proposal.
+
+                    Individual circumstances and the
+                    applicable arrangement terms matter.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>Can I use the calculator if I am unemployed?</summary>
+
+                <p>
+
+                    Yes. Anyone can explore illustrative
+                    calculations.
+
+                    However, using the calculator
+                    does not establish that an IVA
+                    would be affordable or suitable.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>Does the calculator work in Scotland?</summary>
+
+                <p>
+
+                    The arithmetic can be used anywhere.
+
+                    However, Scotland has different
+                    formal debt solutions, and IVAs
+                    are not the Scottish equivalent.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>Will IVA UK contact me automatically?</summary>
+
+                <p>
+
+                    Using the calculator alone does not
+                    request a callback.
+
+                    You must separately complete
+                    and submit the callback form.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>Does requesting a callback mean I have applied for an IVA?</summary>
+
+                <p>
+
+                    No. You are submitting an initial
+                    enquiry to a commercial introduction
+                    service.
+
+                    It does not create an IVA or
+                    oblige you to enter a debt solution.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>Where can I get free independent debt advice?</summary>
+
+                <p>
+
+                    MoneyHelper provides a free
+                    debt advice locator.
+
+                    You can access independent debt
+                    advice without using a commercial
+                    introduction service.
+
+                </p>
+
+                <a href="https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt/debt-advice-locator">
+
+                    Find free independent debt advice
+
+                </a>
+
+            </details>
+
+        </section>
+
+        <!-- FINAL CTA -->
+
+        <section class="calculator-final">
+
+            <div class="wrap">
+
+                <h2>Understand your debt options</h2>
+
+                <p>
+
+                    Explore our free calculator or request
+                    an initial callback to discuss your
+                    factual enquiry and learn about
+                    our introduction service.
+
+                </p>
+
+                <a class="btn" href="#request-callback">
+
+                    Request My Free Callback
+
+                </a>
+
+                <p>
+
+                    Free initial enquiry &bull;
+                    No obligation &bull;
+                    No credit search by IVA UK
+
+                </p>
+
+                <p>
+
+                    IVA UK is not a regulated debt adviser.
+
+                    IVAs are not suitable for everyone.
+                    Fees apply, and your credit rating
+                    and assets may be affected.
+
+                </p>
+
+                <p>
+
+                    Free independent debt advice is
+                    available through
+
+                    <a href="https://www.moneyhelper.org.uk/">
+
+                        MoneyHelper
+
+                    </a>.
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="wrap">
+
+            <h2>IVA UK</h2>
+
+            <p>
+
+                Commercial debt information,
+                enquiry generation and introductions.
+
+            </p>
+
+            <div class="cards">
+
+                <div>
+
+                    <h3>IVA Information</h3>
+
+                    <p><a href="/">Home</a></p>
+
+                    <p>
+                        <a href="/iva-eligibility.html">
+                            IVA Eligibility
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="/iva-calculator.html">
+                            IVA Calculator
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="/what-is-an-iva.html">
+                            What Is an IVA?
+                        </a>
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <h3>Company Information</h3>
+
+                    <p>
+                        <a href="/about.html">
+                            About Us
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="/contact.html">
+                            Contact Us
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="/#debt-solutions">
+                            Debt Solutions
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="https://www.moneyhelper.org.uk/">
+                            Independent Debt Advice
+                        </a>
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <h3>Legal Information</h3>
+
+                    <p>
+                        <a href="/privacy-policy.html">
+                            Privacy Policy
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="/terms.html">
+                            Terms and Conditions
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="/cookie-policy.html">
+                            Cookie Policy
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="/cookie-policy.html#preferences">
+                            Cookie Preferences
+                        </a>
+                    </p>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <h3>Regulatory and Commercial Disclosure</h3>
+
+            <p>
+
+                IVA UK is not authorised or regulated
+                by the Financial Conduct Authority.
+
+                We do not provide regulated debt advice,
+                assess IVA suitability or administer
+                insolvency arrangements.
+
+            </p>
+
+            <p>
+
+                We may receive commercial remuneration
+                for introductions where lawful referral
+                arrangements have been established.
+
+                Optional introductions require separate
+                customer permission.
+
+            </p>
+
+            <p>
+
+                IVAs must be arranged and supervised
+                by licensed insolvency practitioners.
+
+                IVAs are not suitable for everyone.
+                Fees apply and your credit rating
+                and assets may be affected.
+
+            </p>
+
+            <p>
+
+                Free independent debt advice is available
+                through MoneyHelper.
+
+            </p>
+
+            <hr>
+
+            <p>
+
+                &copy; <span id="year">2026</span>
+                IVA-UK.online. All rights reserved.
+
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script src="/script.js" defer></script>
+
+    <!-- CALCULATOR AND LEAD GENERATION JAVASCRIPT -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const FORMSPREE_ENDPOINT =
+                "https://formspree.io/f/mdegrazw";
+
+            // Technical submissions enabled.
+            // Use fictional test data until launch checks are complete.
+
+            const LIVE_SUBMISSIONS_ENABLED = true;
+
+            const debtRange =
+                document.getElementById("debtRange");
+
+            const debtAmount =
+                document.getElementById("debtAmount");
+
+            const paymentRange =
+                document.getElementById("paymentRange");
+
+            const paymentAmount =
+                document.getElementById("paymentAmount");
+
+            const duration =
+                document.getElementById("duration");
+
+            const leadForm =
+                document.getElementById("calculatorLeadForm");
+
+            const submitButton =
+                document.getElementById("submitLead");
+
+            const formStatus =
+                document.getElementById("formStatus");
+
+            let currentCalculation = null;
+
+            let submissionInProgress = false;
+
+            let submissionComplete = false;
+
+            const currency = new Intl.NumberFormat(
+                "en-GB",
+                {
+                    style: "currency",
+                    currency: "GBP",
+                    maximumFractionDigits: 2
+                }
+            );
+
+            function money(value) {
+
+                return currency.format(value);
+
+            }
+
+            function setText(id, value) {
+
+                const element =
+                    document.getElementById(id);
+
+                if (element) {
+
+                    element.textContent = value;
+
+                }
+
+            }
+
+            function validNumber(input, min, max) {
+
+                if (input.value.trim() === "") {
+
+                    return false;
+
+                }
+
+                const number = Number(input.value);
+
+                return Number.isFinite(number) &&
+                       number >= min &&
+                       number <= max;
+
+            }
+
+            function updateSubmitButton() {
+
+                submitButton.disabled =
+                    !LIVE_SUBMISSIONS_ENABLED ||
+                    !currentCalculation ||
+                    submissionInProgress ||
+                    submissionComplete;
+
+            }
+
+            function updateCalculator() {
+
+                if (
+                    !validNumber(debtAmount, 1, 1000000) ||
+                    !validNumber(paymentAmount, 0, 100000)
+                ) {
+
+                    currentCalculation = null;
+
+                    [
+                        "debtDisplay",
+                        "paymentDisplay",
+                        "monthlyResult",
+                        "debtResult",
+                        "durationResult",
+                        "totalResult",
+                        "summaryDebt",
+                        "summaryPayment",
+                        "summaryDuration",
+                        "summaryTotal"
+                    ].forEach(function (id) {
+
+                        setText(id, "—");
+
+                    });
+
+                    setText(
+                        "percentageResult",
+                        "Enter valid amounts to calculate."
+                    );
+
+                    setText(
+                        "resultExplanation",
+                        "Please enter a valid debt balance and monthly contribution."
+                    );
+
+                    document.getElementById(
+                        "repaymentFill"
+                    ).style.width = "0%";
+
+                    updateSubmitButton();
+
+                    return;
+
+                }
+
+                const debt = Number(debtAmount.value);
+
+                const payment = Number(paymentAmount.value);
+
+                const months = Number(duration.value);
+
+                const total =
+                    Math.round(payment * months * 100) / 100;
+
+                const percentage =
+                    (total / debt) * 100;
+
+                currentCalculation = {
+
+                    debt: debt,
+
+                    monthlyPayment: payment,
+
+                    months: months,
+
+                    totalContributions: total
+
+                };
+
+                setText("debtDisplay", money(debt));
+
+                setText("paymentDisplay", money(payment));
+
+                setText("monthlyResult", money(payment));
+
+                setText("debtResult", money(debt));
+
+                setText(
+                    "durationResult",
+                    months + " months"
+                );
+
+                setText("totalResult", money(total));
+
+                setText("summaryDebt", money(debt));
+
+                setText("summaryPayment", money(payment));
+
+                setText(
+                    "summaryDuration",
+                    months + " months"
+                );
+
+                setText("summaryTotal", money(total));
+
+                document.getElementById(
+                    "repaymentFill"
+                ).style.width =
+                    Math.min(percentage, 100) + "%";
+
+                setText(
+
+                    "percentageResult",
+
+                    "Contributions equal " +
+                    percentage.toLocaleString(
+                        "en-GB",
+                        { maximumFractionDigits: 1 }
+                    ) +
+                    "% of the starting debt balance."
+
+                );
+
+                let explanation =
+
+                    "Paying " +
+                    money(payment) +
+                    " each month for " +
+                    months +
+                    " months would produce total contributions of " +
+                    money(total) +
+                    ".";
+
+                if (total >= debt) {
+
+                    explanation +=
+
+                        " Your selected contributions equal or exceed " +
+                        "the starting debt balance before accounting " +
+                        "for fees or other factors.";
+
+                }
+
+                if (payment === 0) {
+
+                    explanation +=
+
+                        " A zero contribution illustration does not " +
+                        "establish eligibility for any debt solution.";
+
+                }
+
+                setText(
+                    "resultExplanation",
+                    explanation
+                );
+
+                updateSubmitButton();
+
+            }
+
+            debtRange.addEventListener(
+                "input",
+                function () {
+
+                    debtAmount.value = debtRange.value;
+
+                    updateCalculator();
+
+                }
+            );
+
+            debtAmount.addEventListener(
+                "input",
+                function () {
+
+                    if (validNumber(debtAmount, 1, 1000000)) {
+
+                        debtRange.value = Math.max(
+                            1000,
+                            Math.min(
+                                Number(debtAmount.value),
+                                100000
+                            )
+                        );
+
+                    }
+
+                    updateCalculator();
+
+                }
+            );
+
+            paymentRange.addEventListener(
+                "input",
+                function () {
+
+                    paymentAmount.value =
+                        paymentRange.value;
+
+                    updateCalculator();
+
+                }
+            );
+
+            paymentAmount.addEventListener(
+                "input",
+                function () {
+
+                    if (
+                        validNumber(
+                            paymentAmount,
+                            0,
+                            100000
+                        )
+                    ) {
+
+                        paymentRange.value = Math.min(
+                            Number(paymentAmount.value),
+                            1000
+                        );
+
+                    }
+
+                    updateCalculator();
+
+                }
+            );
+
+            duration.addEventListener(
+                "change",
+                updateCalculator
+            );
+
+            document.getElementById(
+                "resetCalculator"
+            ).addEventListener(
+                "click",
+                function () {
+
+                    debtRange.value = 15000;
+
+                    debtAmount.value = 15000;
+
+                    paymentRange.value = 150;
+
+                    paymentAmount.value = 150;
+
+                    duration.value = 60;
+
+                    updateCalculator();
+
+                }
+            );
+
+            function showStatus(message, type) {
+
+                formStatus.textContent = message;
+
+                formStatus.className =
+                    "form-status " + type;
+
+                formStatus.hidden = false;
+
+            }
+
+            function validTelephone(value) {
+
+                const cleaned = value.replace(
+                    /[\s().-]/g,
+                    ""
+                );
+
+                return /^\+?\d{10,15}$/.test(cleaned);
+
+            }
+
+            leadForm.addEventListener(
+                "submit",
+                async function (event) {
+
+                    event.preventDefault();
+
+                    if (
+                        !LIVE_SUBMISSIONS_ENABLED ||
+                        submissionInProgress ||
+                        submissionComplete
+                    ) {
+
+                        return;
+
+                    }
+
+                    updateCalculator();
+
+                    if (!currentCalculation) {
+
+                        showStatus(
+                            "Please enter valid calculator figures.",
+                            "error"
+                        );
+
+                        return;
+
+                    }
+
+                    if (!leadForm.reportValidity()) {
+
+                        return;
+
+                    }
+
+                    const telephone =
+                        document.getElementById(
+                            "telephone"
+                        ).value.trim();
+
+                    if (!validTelephone(telephone)) {
+
+                        showStatus(
+
+                            "Please enter a valid telephone number.",
+
+                            "error"
+
+                        );
+
+                        document.getElementById(
+                            "telephone"
+                        ).focus();
+
+                        return;
+
+                    }
+
+                    if (
+                        !document.getElementById(
+                            "firstName"
+                        ).value.trim() ||
+                        !document.getElementById(
+                            "lastName"
+                        ).value.trim()
+                    ) {
+
+                        showStatus(
+                            "Please enter your first and last name.",
+                            "error"
+                        );
+
+                        return;
+
+                    }
+
+                    const formData =
+                        new FormData(leadForm);
+
+                    formData.set(
+
+                        "total_unsecured_debt",
+
+                        currentCalculation.debt
+
+                    );
+
+                    formData.set(
+
+                        "illustrative_monthly_contribution",
+
+                        currentCalculation.monthlyPayment
+
+                    );
+
+                    formData.set(
+
+                        "illustrative_duration_months",
+
+                        currentCalculation.months
+
+                    );
+
+                    formData.set(
+
+                        "illustrative_total_contributions",
+
+                        currentCalculation.totalContributions
+
+                    );
+
+                    formData.set(
+
+                        "currency",
+
+                        "GBP"
+
+                    );
+
+                    formData.set(
+
+                        "calculation_type",
+
+                        "Illustrative arithmetic only - not an affordability or suitability assessment"
+
+                    );
+
+                    formData.set(
+
+                        "submission_date",
+
+                        new Date().toISOString()
+
+                    );
+
+                    formData.set(
+
+                        "source_page",
+
+                        "https://iva-uk.online/iva-calculator.html"
+
+                    );
+
+                    formData.set(
+
+                        "referral_permission",
+
+                        "Not requested or granted"
+
+                    );
+
+                    formData.set(
+
+                        "consent_scope",
+
+                        "Callback concerning this enquiry only"
+
+                    );
+
+                    submissionInProgress = true;
+
+                    updateSubmitButton();
+
+                    submitButton.textContent =
+                        "Sending your enquiry...";
+
+                    formStatus.hidden = true;
+
+                    try {
+
+                        const response = await fetch(
+
+                            FORMSPREE_ENDPOINT,
+
+                            {
+
+                                method: "POST",
+
+                                body: formData,
+
+                                headers: {
+
+                                    "Accept": "application/json"
+
+                                },
+
+                                credentials: "omit"
+
+                            }
+
+                        );
+
+                        if (!response.ok) {
+
+                            throw new Error(
+                                "Submission unsuccessful"
+                            );
+
+                        }
+
+                        submissionComplete = true;
+
+                        leadForm.reset();
+
+                        showStatus(
+
+                            "Thank you. Your callback request has been " +
+                            "submitted successfully. IVA UK may contact " +
+                            "you regarding this specific enquiry. " +
+                            "You are under no obligation to proceed.",
+
+                            "success"
+
+                        );
+
+                        submitButton.textContent =
+                            "Enquiry Submitted";
+
+                    } catch (error) {
+
+                        showStatus(
+
+                            "We could not confirm that your enquiry was " +
+                            "received. Please check your connection " +
+                            "or contact IVA UK before trying again.",
+
+                            "error"
+
+                        );
+
+                        submitButton.textContent =
+                            "Request My Free Callback";
+
+                    } finally {
+
+                        submissionInProgress = false;
+
+                        updateSubmitButton();
+
+                    }
+
+                }
+            );
+
+            if (!LIVE_SUBMISSIONS_ENABLED) {
+
+                showStatus(
+
+                    "Callback requests are temporarily unavailable.",
+
+                    "error"
+
+                );
+
+            }
+
+            const year =
+                document.getElementById("year");
+
+            if (year) {
+
+                year.textContent =
+                    new Date().getFullYear();
+
+            }
+
+            updateCalculator();
+
+        });
+
+    </script>
+
+</body>
+
+</html>
