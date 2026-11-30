@@ -1,9 +1,13 @@
 
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
+    <!-- HOMEPAGE -->
+
     <url>
         <loc>https://iva-uk.online/</loc>
     </url>
+
+    <!-- START HERE -->
 
     <url>
         <loc>https://iva-uk.online/debt-help.html</loc>
@@ -45,12 +49,22 @@
         <loc>https://iva-uk.online/iva-calculator.html</loc>
     </url>
 
+    <!-- DEBT SOLUTIONS -->
+
     <url>
         <loc>https://iva-uk.online/debt-management-plan.html</loc>
     </url>
 
     <url>
         <loc>https://iva-uk.online/debt-relief-order.html</loc>
+    </url>
+
+    <url>
+        <loc>https://iva-uk.online/bankruptcy.html</loc>
+    </url>
+
+    <url>
+        <loc>https://iva-uk.online/breathing-space.html</loc>
     </url>
 
     <url>
@@ -65,6 +79,14 @@
         <loc>https://iva-uk.online/iva-vs-dro.html</loc>
     </url>
 
+    <!-- DEBT TYPES -->
+
+    <url>
+        <loc>https://iva-uk.online/credit-card-debt.html</loc>
+    </url>
+
+    <!-- COMPANY INFORMATION -->
+
     <url>
         <loc>https://iva-uk.online/about.html</loc>
     </url>
@@ -72,6 +94,8 @@
     <url>
         <loc>https://iva-uk.online/contact.html</loc>
     </url>
+
+    <!-- LEGAL PAGES -->
 
     <url>
         <loc>https://iva-uk.online/privacy-policy.html</loc>
