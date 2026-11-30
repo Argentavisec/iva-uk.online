@@ -7,7 +7,7 @@
         <loc>https://iva-uk.online/</loc>
     </url>
 
-    <!-- START HERE -->
+    <!-- START HERE AND IVA GUIDES -->
 
     <url>
         <loc>https://iva-uk.online/debt-help.html</loc>
@@ -135,19 +135,9 @@
         <loc>https://iva-uk.online/bailiff-help.html</loc>
     </url>
 
-    <!-- BLOG -->
-
     <url>
         <loc>https://iva-uk.online/blog/</loc>
     </url>
-
-    <!-- DEBT COLLECTION COMPANIES -->
-
-    <url>
-        <loc>https://iva-uk.online/advantis-debt.html</loc>
-    </url>
-
-    <!-- COMPANY INFORMATION -->
 
     <url>
         <loc>https://iva-uk.online/about.html</loc>
@@ -157,18 +147,71 @@
         <loc>https://iva-uk.online/contact.html</loc>
     </url>
 
-    <!-- LEGAL PAGES -->
+    <!-- DEBT COLLECTION COMPANIES -->
 
     <url>
-        <loc>https://iva-uk.online/privacy-policy.html</loc>
+        <loc>https://iva-uk.online/advantis-debt.html</loc>
     </url>
 
     <url>
-        <loc>https://iva-uk.online/terms.html</loc>
+        <loc>https://iva-uk.online/lowell-debt.html</loc>
     </url>
 
     <url>
-        <loc>https://iva-uk.online/cookie-policy.html</loc>
+        <loc>https://iva-uk.online/cabot-debt.html</loc>
     </url>
+
+    <url>
+        <loc>https://iva-uk.online/moorcroft-debt.html</loc>
+    </url>
+
+    <url>
+        <loc>https://iva-uk.online/wescot-debt.html</loc>
+    </url>
+
+    <url>
+        <loc>https://iva-uk.online/link-financial-debt.html</loc>
+    </url>
+
+    <url>
+        <loc>https://iva-uk.online/capquest-debt.html</loc>
+    </url>
+
+    <url>
+        <loc>https://iva-uk.online/pra-group-debt.html</loc>
+    </url>
+
+    <url>
+        <loc>https://iva-uk.online/intrum-debt.html</loc>
+    </url>
+
+    <url>
+        <loc>https://iva-uk.online/resolvecall-debt.html</loc>
+    </url>
+
+    <!-- BAILIFF AND ENFORCEMENT COMPANIES -->
+
+    <url>
+        <loc>https://iva-uk.online/marston-bailiffs.html</loc>
+    </url>
+
+    <url>
+        <loc>https://iva-uk.online/jacobs-bailiffs.html</loc>
+    </url>
+
+    <url>
+        <loc>https://iva-uk.online/bristow-and-sutor.html</loc>
+    </url>
+
+    <url>
+        <loc>https://iva-uk.online/equita-bailiffs.html</loc>
+    </url>
+
+    <url>
+        <loc>https://iva-uk.online/cder-group.html</loc>
+    </url>
+
+    <!-- ADD FUTURE SEO BLOG ARTICLE URLS BELOW -->
+
 
 </urlset>
