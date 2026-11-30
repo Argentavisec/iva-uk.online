@@ -1,36 +1,88 @@
 
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
     <url>
         <loc>https://iva-uk.online/</loc>
     </url>
+
     <url>
-        <loc>https://iva-uk.online/iva-eligibility.html</loc>
+        <loc>https://iva-uk.online/debt-help.html</loc>
     </url>
-    <url>
-        <loc>https://iva-uk.online/iva-calculator.html</loc>
-    </url>
-    <url>
-        <loc>https://iva-uk.online/apply-for-an-iva.html</loc>
-    </url>
+
     <url>
         <loc>https://iva-uk.online/what-is-an-iva.html</loc>
     </url>
+
+    <url>
+        <loc>https://iva-uk.online/iva-eligibility.html</loc>
+    </url>
+
+    <url>
+        <loc>https://iva-uk.online/how-long-does-an-iva-last.html</loc>
+    </url>
+
+    <url>
+        <loc>https://iva-uk.online/iva-credit-score.html</loc>
+    </url>
+
+    <url>
+        <loc>https://iva-uk.online/is-an-iva-right-for-me.html</loc>
+    </url>
+
     <url>
         <loc>https://iva-uk.online/iva-pros-and-cons.html</loc>
     </url>
+
+    <url>
+        <loc>https://iva-uk.online/iva-companies.html</loc>
+    </url>
+
+    <url>
+        <loc>https://iva-uk.online/apply-for-an-iva.html</loc>
+    </url>
+
+    <url>
+        <loc>https://iva-uk.online/iva-calculator.html</loc>
+    </url>
+
+    <url>
+        <loc>https://iva-uk.online/debt-management-plan.html</loc>
+    </url>
+
+    <url>
+        <loc>https://iva-uk.online/debt-relief-order.html</loc>
+    </url>
+
+    <url>
+        <loc>https://iva-uk.online/iva-vs-dmp.html</loc>
+    </url>
+
+    <url>
+        <loc>https://iva-uk.online/iva-vs-bankruptcy.html</loc>
+    </url>
+
+    <url>
+        <loc>https://iva-uk.online/iva-vs-dro.html</loc>
+    </url>
+
     <url>
         <loc>https://iva-uk.online/about.html</loc>
     </url>
+
     <url>
         <loc>https://iva-uk.online/contact.html</loc>
     </url>
+
     <url>
         <loc>https://iva-uk.online/privacy-policy.html</loc>
     </url>
+
     <url>
         <loc>https://iva-uk.online/terms.html</loc>
     </url>
+
     <url>
         <loc>https://iva-uk.online/cookie-policy.html</loc>
     </url>
+
 </urlset>
