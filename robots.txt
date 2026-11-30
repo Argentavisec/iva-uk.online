@@ -1,0 +1,18 @@
+
+# ==========================================
+# IVA-UK.ONLINE
+# Search Engine Crawling Instructions
+# ==========================================
+
+# Allow all search engine crawlers
+
+User-agent: *
+Allow: /
+
+# Website sitemap
+
+Sitemap: https://iva-uk.online/sitemap.xml
+
+# ==========================================
+# END OF ROBOTS.TXT
+# ==========================================
