@@ -1,0 +1,2629 @@
+
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#087f80">
+
+    <!-- SEO SETTINGS -->
+
+    <title>IVA Eligibility Checker | Could You Qualify for an IVA? | IVA UK</title>
+
+    <meta name="description"
+          content="Explore IVA eligibility criteria, minimum debt considerations, income requirements and creditor approval. Use our free IVA eligibility information checker.">
+
+    <meta name="robots"
+          content="index, follow, max-snippet:-1, max-image-preview:large">
+
+    <link rel="canonical"
+          href="https://iva-uk.online/iva-eligibility.html">
+
+    <!-- SOCIAL MEDIA -->
+
+    <meta property="og:type" content="website">
+
+    <meta property="og:title"
+          content="IVA Eligibility Checker | IVA UK">
+
+    <meta property="og:description"
+          content="Understand the factors that determine whether an IVA could be an option for you.">
+
+    <meta property="og:url"
+          content="https://iva-uk.online/iva-eligibility.html">
+
+    <meta property="og:site_name" content="IVA UK">
+
+    <meta property="og:locale" content="en_GB">
+
+    <meta name="twitter:card" content="summary">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- PAGE SPECIFIC STYLING -->
+
+    <style>
+
+        .eligibility-checker {
+            background: #ffffff;
+            border: 1px solid #d4e9e6;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 15px 45px rgba(8,127,128,0.10);
+            max-width: 800px;
+            margin: 35px auto;
+        }
+
+        .checker-progress {
+            width: 100%;
+            height: 10px;
+            background: #e3eeed;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 15px 0 30px;
+        }
+
+        .checker-progress-bar {
+            width: 16.67%;
+            height: 100%;
+            background: #087f80;
+            border-radius: 20px;
+            transition: width 0.3s ease;
+        }
+
+        .question-counter {
+            color: #075e60;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .checker-question {
+            display: none;
+        }
+
+        .checker-question.active {
+            display: block;
+        }
+
+        .checker-question h3 {
+            font-size: 26px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .checker-option {
+            display: block;
+            width: 100%;
+            background: #ffffff;
+            color: #111827;
+            border: 2px solid #d4e9e6;
+            border-radius: 9px;
+            padding: 16px 20px;
+            margin: 12px 0;
+            text-align: left;
+            font-family: inherit;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s,
+                        border-color 0.2s;
+        }
+
+        .checker-option:hover,
+        .checker-option.selected {
+            background: #effaf8;
+            border-color: #087f80;
+            color: #075e60;
+        }
+
+        .checker-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+            gap: 12px;
+        }
+
+        .checker-back {
+            border: 0;
+            background: transparent;
+            color: #075e60;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .checker-back:disabled {
+            visibility: hidden;
+        }
+
+        .checker-result {
+            display: none;
+            background: #effaf8;
+            border: 1px solid #d4e9e6;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .checker-result h3 {
+            font-size: 28px;
+            margin-top: 0;
+        }
+
+        .checker-result li {
+            margin-bottom: 10px;
+        }
+
+        .checker-notice {
+            font-size: 13px;
+            color: #475569;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .information-box {
+            background: #effaf8;
+            border-left: 5px solid #087f80;
+            border-radius: 6px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .breadcrumb {
+            font-size: 14px;
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+
+        .breadcrumb a {
+            text-decoration: none;
+        }
+
+        .eligibility-list {
+            padding-left: 25px;
+        }
+
+        .eligibility-list li {
+            margin-bottom: 12px;
+        }
+
+        .section-background {
+            background: #effaf8;
+        }
+
+        @media (max-width: 600px) {
+
+            .eligibility-checker {
+                padding: 20px;
+            }
+
+            .checker-question h3 {
+                font-size: 22px;
+            }
+
+            .checker-option {
+                font-size: 16px;
+                padding: 14px;
+            }
+
+            .checker-result {
+                padding: 18px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .checker-progress-bar,
+            .checker-option {
+                transition: none;
+            }
+
+        }
+
+    </style>
+
+    <!-- STRUCTURED DATA -->
+
+    <script type="application/ld+json">
+
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebPage",
+                "@id": "https://iva-uk.online/iva-eligibility.html#webpage",
+                "url": "https://iva-uk.online/iva-eligibility.html",
+                "name": "IVA Eligibility Checker",
+                "description": "Understand IVA eligibility criteria and the factors considered when assessing an Individual Voluntary Arrangement.",
+                "inLanguage": "en-GB",
+                "isPartOf": {
+                    "@type": "WebSite",
+                    "name": "IVA UK",
+                    "url": "https://iva-uk.online/"
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "IVA UK",
+                    "url": "https://iva-uk.online/"
+                }
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": "https://iva-uk.online/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "IVA Eligibility",
+                        "item": "https://iva-uk.online/iva-eligibility.html"
+                    }
+                ]
+            }
+        ]
+    }
+
+    </script>
+
+</head>
+
+<body>
+
+    <a class="skip" href="#main-content">
+        Skip to main content
+    </a>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="navwrap">
+
+            <a class="logo" href="/">
+                IVA <span>UK</span>
+            </a>
+
+            <button class="menu"
+                    id="menuButton"
+                    type="button"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false"
+                    aria-controls="mainNav">
+
+                &#9776; Menu
+
+            </button>
+
+            <nav id="mainNav" aria-label="Main navigation">
+
+                <details>
+
+                    <summary>Start Here</summary>
+
+                    <div>
+
+                        <a href="/debt-help.html">
+                            Debt Help
+                        </a>
+
+                        <a href="/what-is-an-iva.html">
+                            What Is an IVA?
+                        </a>
+
+                        <a href="/iva-eligibility.html"
+                           aria-current="page">
+                            IVA Eligibility
+                        </a>
+
+                        <a href="/how-long-does-an-iva-last.html">
+                            How Long Does an IVA Last?
+                        </a>
+
+                        <a href="/iva-credit-score.html">
+                            IVA and Credit Score
+                        </a>
+
+                        <a href="/is-an-iva-right-for-me.html">
+                            Is an IVA Right for Me?
+                        </a>
+
+                        <a href="/iva-pros-and-cons.html">
+                            IVA Pros and Cons
+                        </a>
+
+                        <a href="/iva-companies.html">
+                            IVA Companies
+                        </a>
+
+                        <a href="/apply-for-an-iva.html">
+                            Apply for an IVA
+                        </a>
+
+                        <a href="/iva-calculator.html">
+                            IVA Calculator
+                        </a>
+
+                    </div>
+
+                </details>
+
+                <details>
+
+                    <summary>Debt Solutions</summary>
+
+                    <div>
+
+                        <a href="/what-is-an-iva.html">
+                            Individual Voluntary Arrangement
+                        </a>
+
+                        <a href="/debt-management-plan.html">
+                            Debt Management Plan
+                        </a>
+
+                        <a href="/debt-relief-order.html">
+                            Debt Relief Order
+                        </a>
+
+                        <a href="/bankruptcy.html">
+                            Bankruptcy
+                        </a>
+
+                        <a href="/breathing-space.html">
+                            Breathing Space
+                        </a>
+
+                        <a href="/iva-vs-dmp.html">
+                            IVA vs DMP
+                        </a>
+
+                        <a href="/iva-vs-bankruptcy.html">
+                            IVA vs Bankruptcy
+                        </a>
+
+                        <a href="/iva-vs-dro.html">
+                            IVA vs DRO
+                        </a>
+
+                    </div>
+
+                </details>
+
+                <details>
+
+                    <summary>Debt Types</summary>
+
+                    <div>
+
+                        <a href="/credit-card-debt.html">
+                            Credit Card Debt
+                        </a>
+
+                        <a href="/personal-loan-debt.html">
+                            Personal Loan Debt
+                        </a>
+
+                        <a href="/catalogue-debt.html">
+                            Catalogue Debt
+                        </a>
+
+                        <a href="/payday-loan-debt.html">
+                            Payday Loan Debt
+                        </a>
+
+                        <a href="/overdraft-debt.html">
+                            Overdraft Debt
+                        </a>
+
+                        <a href="/klarna-debt.html">
+                            Klarna Debt
+                        </a>
+
+                        <a href="/council-tax-debt.html">
+                            Council Tax Debt
+                        </a>
+
+                        <a href="/utility-debt.html">
+                            Utility Debt
+                        </a>
+
+                        <a href="/hmrc-debt.html">
+                            HMRC Debt
+                        </a>
+
+                        <a href="/gambling-debt.html">
+                            Gambling Debt
+                        </a>
+
+                    </div>
+
+                </details>
+
+                <details>
+
+                    <summary>Resources</summary>
+
+                    <div>
+
+                        <a href="/iva-calculator.html">
+                            IVA Calculator
+                        </a>
+
+                        <a href="/budget-calculator.html">
+                            Budget Calculator
+                        </a>
+
+                        <a href="/debt-collectors.html">
+                            Debt Collection Companies
+                        </a>
+
+                        <a href="/bailiff-help.html">
+                            Bailiff Help
+                        </a>
+
+                        <a href="/#faq">
+                            Frequently Asked Questions
+                        </a>
+
+                        <a href="/blog/">
+                            Latest Articles
+                        </a>
+
+                        <a href="/about.html">
+                            About Us
+                        </a>
+
+                        <a href="/contact.html">
+                            Contact Us
+                        </a>
+
+                    </div>
+
+                </details>
+
+            </nav>
+
+            <a class="btn topcta" href="#checker">
+                Check Your Options
+            </a>
+
+        </div>
+
+    </header>
+
+    <main id="main-content">
+
+        <!-- BREADCRUMB -->
+
+        <nav class="wrap breadcrumb"
+             aria-label="Breadcrumb">
+
+            <a href="/">Home</a>
+
+            <span aria-hidden="true">&rsaquo;</span>
+
+            <span aria-current="page">
+                IVA Eligibility
+            </span>
+
+        </nav>
+
+        <!-- HERO SECTION -->
+
+        <section class="hero">
+
+            <div class="wrap hero-grid">
+
+                <div>
+
+                    <p class="eyebrow">
+                        FREE IVA ELIGIBILITY INFORMATION
+                    </p>
+
+                    <h1>
+                        Could you qualify for an IVA?
+                    </h1>
+
+                    <p class="intro">
+
+                        Struggling with unsecured debt?
+
+                        Explore the factors that determine
+                        whether an Individual Voluntary
+                        Arrangement could be an option
+                        for your circumstances.
+
+                    </p>
+
+                    <div class="actions">
+
+                        <a class="btn" href="#checker">
+                            Start Free Eligibility Check
+                        </a>
+
+                        <a class="btn outline"
+                           href="#criteria">
+
+                            View IVA Criteria
+
+                        </a>
+
+                    </div>
+
+                    <p class="small">
+
+                        Free to use &bull;
+                        No personal details required &bull;
+                        No obligation
+
+                    </p>
+
+                </div>
+
+                <aside class="panel">
+
+                    <p class="eyebrow">
+                        QUICK AND SIMPLE
+                    </p>
+
+                    <h2>
+                        Understand your debt options
+                    </h2>
+
+                    <ul class="ticks">
+
+                        <li>Six simple questions</li>
+
+                        <li>No credit check required</li>
+
+                        <li>No personal contact details</li>
+
+                        <li>Understand relevant considerations</li>
+
+                        <li>Explore alternative debt solutions</li>
+
+                    </ul>
+
+                    <p class="small">
+
+                        This tool provides general information,
+                        not an eligibility decision or
+                        personalised debt advice.
+
+                    </p>
+
+                    <a class="btn" href="#checker">
+                        Start My Check
+                    </a>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+        <!-- TRUST BAR -->
+
+        <div class="wrap trust">
+
+            <span>&#10003; Free Information</span>
+
+            <span>&#10003; No Obligation</span>
+
+            <span>&#10003; No Credit Check</span>
+
+            <span>&#10003; No Contact Details Required</span>
+
+        </div>
+
+        <!-- INTERACTIVE ELIGIBILITY CHECKER -->
+
+        <section class="wrap section" id="checker">
+
+            <p class="eyebrow">
+                INTERACTIVE IVA CHECKER
+            </p>
+
+            <h2>
+                Free IVA eligibility information checker
+            </h2>
+
+            <p>
+
+                Answer six questions about your financial
+                circumstances to understand which factors
+                may be relevant when discussing an IVA
+                with a qualified debt adviser.
+
+            </p>
+
+            <div class="eligibility-checker">
+
+                <div id="checkerProgressArea">
+
+                    <div class="question-counter"
+                         id="questionCounter"
+                         aria-live="polite">
+
+                        Question 1 of 6
+
+                    </div>
+
+                    <div class="checker-progress"
+                         role="progressbar"
+                         aria-label="Question progress"
+                         aria-valuemin="0"
+                         aria-valuemax="6"
+                         aria-valuenow="1"
+                         id="progressTrack">
+
+                        <div class="checker-progress-bar"
+                             id="progressBar">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- QUESTION 1 -->
+
+                <div class="checker-question active"
+                     data-question="0">
+
+                    <h3 tabindex="-1">
+                        Approximately how much unsecured
+                        debt do you have?
+                    </h3>
+
+                    <p class="small">
+
+                        Include credit cards, unsecured loans,
+                        overdrafts and similar borrowing.
+                        Do not include your mortgage.
+
+                    </p>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="under5000">
+
+                        Less than £5,000
+
+                    </button>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="5000-10000">
+
+                        £5,000 – £9,999
+
+                    </button>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="10000-20000">
+
+                        £10,000 – £19,999
+
+                    </button>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="20000-30000">
+
+                        £20,000 – £29,999
+
+                    </button>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="over30000">
+
+                        £30,000 or more
+
+                    </button>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="unsure">
+
+                        I'm not sure
+
+                    </button>
+
+                </div>
+
+                <!-- QUESTION 2 -->
+
+                <div class="checker-question"
+                     data-question="1">
+
+                    <h3 tabindex="-1">
+                        How many creditors do you owe money to?
+                    </h3>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="one">
+
+                        One creditor
+
+                    </button>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="two">
+
+                        Two creditors
+
+                    </button>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="three-five">
+
+                        Three to five creditors
+
+                    </button>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="six-plus">
+
+                        Six or more creditors
+
+                    </button>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="unsure">
+
+                        I'm not sure
+
+                    </button>
+
+                </div>
+
+                <!-- QUESTION 3 -->
+
+                <div class="checker-question"
+                     data-question="2">
+
+                    <h3 tabindex="-1">
+                        What is your employment status?
+                    </h3>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="full-time">
+
+                        Employed full-time
+
+                    </button>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="part-time">
+
+                        Employed part-time
+
+                    </button>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="self-employed">
+
+                        Self-employed
+
+                    </button>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="benefits">
+
+                        Receiving benefits
+
+                    </button>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="unemployed">
+
+                        Unemployed
+
+                    </button>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="retired">
+
+                        Retired
+
+                    </button>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="other">
+
+                        Other
+
+                    </button>
+
+                </div>
+
+                <!-- QUESTION 4 -->
+
+                <div class="checker-question"
+                     data-question="3">
+
+                    <h3 tabindex="-1">
+                        How much money do you have left
+                        each month after essential living costs?
+                    </h3>
+
+                    <p class="small">
+
+                        Consider rent or mortgage, food,
+                        council tax, utilities, transport
+                        and other essential expenses,
+                        before unsecured debt repayments.
+
+                    </p>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="none">
+
+                        Nothing or less than £0
+
+                    </button>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="under75">
+
+                        £1 – £74
+
+                    </button>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="75-150">
+
+                        £75 – £149
+
+                    </button>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="150-300">
+
+                        £150 – £299
+
+                    </button>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="over300">
+
+                        £300 or more
+
+                    </button>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="unsure">
+
+                        I'm not sure
+
+                    </button>
+
+                </div>
+
+                <!-- QUESTION 5 -->
+
+                <div class="checker-question"
+                     data-question="4">
+
+                    <h3 tabindex="-1">
+                        What is your residential status?
+                    </h3>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="homeowner">
+
+                        Homeowner
+
+                    </button>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="private-rent">
+
+                        Private tenant
+
+                    </button>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="social-rent">
+
+                        Council or housing association tenant
+
+                    </button>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="family">
+
+                        Living with family or friends
+
+                    </button>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="other">
+
+                        Other
+
+                    </button>
+
+                </div>
+
+                <!-- QUESTION 6 -->
+
+                <div class="checker-question"
+                     data-question="5">
+
+                    <h3 tabindex="-1">
+                        Where do you currently live?
+                    </h3>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="england">
+
+                        England
+
+                    </button>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="wales">
+
+                        Wales
+
+                    </button>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="scotland">
+
+                        Scotland
+
+                    </button>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="northern-ireland">
+
+                        Northern Ireland
+
+                    </button>
+
+                    <button type="button"
+                            class="checker-option"
+                            data-value="other">
+
+                        Outside the UK
+
+                    </button>
+
+                </div>
+
+                <!-- CHECKER NAVIGATION -->
+
+                <div class="checker-navigation"
+                     id="checkerNavigation">
+
+                    <button type="button"
+                            class="checker-back"
+                            id="backButton"
+                            disabled>
+
+                        &larr; Previous Question
+
+                    </button>
+
+                </div>
+
+                <!-- CHECKER RESULTS -->
+
+                <div class="checker-result"
+                     id="checkerResult"
+                     aria-live="polite">
+
+                    <h3 id="resultTitle"
+                        tabindex="-1">
+                    </h3>
+
+                    <p id="resultDescription"></p>
+
+                    <h4>
+                        Points to discuss with a debt adviser
+                    </h4>
+
+                    <ul id="resultPoints"></ul>
+
+                    <p>
+
+                        Only a full assessment of your financial
+                        circumstances can establish whether
+                        an IVA or another debt solution
+                        is appropriate.
+
+                    </p>
+
+                    <div class="actions">
+
+                        <a class="btn"
+                           href="https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt/debt-advice-locator"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Find Free Debt Advice
+
+                        </a>
+
+                        <button type="button"
+                                class="btn outline"
+                                id="restartButton">
+
+                            Start Again
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <p class="checker-notice">
+
+                    Your answers are processed within
+                    your browser. This checker does not
+                    submit or store your answers.
+
+                </p>
+
+                <noscript>
+
+                    <p>
+
+                        JavaScript is required to use the
+                        interactive checker. You can still
+                        read the eligibility information
+                        below.
+
+                    </p>
+
+                </noscript>
+
+            </div>
+
+        </section>
+
+        <!-- IVA ELIGIBILITY CRITERIA -->
+
+        <section class="section-background">
+
+            <div class="wrap section" id="criteria">
+
+                <p class="eyebrow">
+                    UNDERSTANDING THE REQUIREMENTS
+                </p>
+
+                <h2>
+                    What are the IVA eligibility criteria?
+                </h2>
+
+                <p>
+
+                    An Individual Voluntary Arrangement
+                    is a formal insolvency solution.
+
+                    Eligibility and suitability depend on
+                    your financial circumstances, the
+                    proposed arrangement and whether
+                    creditors accept the proposal.
+
+                </p>
+
+                <div class="cards">
+
+                    <article>
+
+                        <h3>Unsecured Debt</h3>
+
+                        <p>
+
+                            The type and amount of debt you
+                            owe will be considered when
+                            assessing your available options.
+
+                        </p>
+
+                    </article>
+
+                    <article>
+
+                        <h3>Affordable Contributions</h3>
+
+                        <p>
+
+                            Any proposed contributions must
+                            be realistic and affordable after
+                            essential living costs.
+
+                        </p>
+
+                    </article>
+
+                    <article>
+
+                        <h3>Financial Circumstances</h3>
+
+                        <p>
+
+                            Your income, employment, assets,
+                            household expenses and financial
+                            commitments will be reviewed.
+
+                        </p>
+
+                    </article>
+
+                    <article>
+
+                        <h3>Creditor Approval</h3>
+
+                        <p>
+
+                            An IVA proposal must receive
+                            the required creditor approval
+                            before becoming legally binding.
+
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="actions">
+
+                    <a class="btn" href="#checker">
+                        Check My IVA Options
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MINIMUM DEBT -->
+
+        <section class="wrap section"
+                 id="minimum-debt">
+
+            <h2>
+                What is the minimum debt amount for an IVA?
+            </h2>
+
+            <p>
+
+                There is no universal statutory minimum
+                debt amount for an IVA.
+
+                However, insolvency practitioners may
+                apply their own commercial or suitability
+                criteria when considering whether an
+                arrangement is practical.
+
+            </p>
+
+            <p>
+
+                The amount you owe is only one consideration.
+                The cost of administering an IVA, your
+                repayment ability and the availability
+                of alternative debt solutions are also
+                important.
+
+            </p>
+
+            <div class="information-box">
+
+                <strong>Important:</strong>
+
+                Having a particular amount of debt does
+                not automatically mean that you qualify
+                for an IVA.
+
+                A Debt Relief Order, Debt Management Plan
+                or another solution may be more appropriate.
+
+            </div>
+
+            <a class="btn" href="#checker">
+                Explore My Debt Options
+            </a>
+
+        </section>
+
+        <!-- MINIMUM MONTHLY PAYMENT -->
+
+        <section class="wrap section"
+                 id="minimum-payment">
+
+            <h2>
+                What is the minimum monthly IVA payment?
+            </h2>
+
+            <p>
+
+                There is no universal statutory minimum
+                monthly payment for an IVA.
+
+                Proposed payments depend on your
+                financial circumstances and the terms
+                agreed with your creditors.
+
+            </p>
+
+            <p>
+
+                Essential living expenses should be
+                considered before determining what
+                contributions could reasonably be made.
+
+            </p>
+
+            <ul class="eligibility-list">
+
+                <li>Rent or mortgage payments.</li>
+
+                <li>Food and household essentials.</li>
+
+                <li>Gas, electricity and water bills.</li>
+
+                <li>Council tax.</li>
+
+                <li>Essential transport costs.</li>
+
+                <li>Childcare and family expenses.</li>
+
+                <li>Other reasonable living costs.</li>
+
+            </ul>
+
+            <p>
+
+                Some IVAs may involve a lump sum rather
+                than regular monthly contributions.
+
+                An insolvency practitioner can explain
+                whether a proposed arrangement is viable.
+
+            </p>
+
+            <a class="btn" href="#checker">
+                Start Free Eligibility Check
+            </a>
+
+        </section>
+
+        <!-- TYPES OF DEBT -->
+
+        <section class="section-background">
+
+            <div class="wrap section">
+
+                <h2>
+                    What types of debt can qualify for an IVA?
+                </h2>
+
+                <p>
+
+                    Many types of unsecured debt may be
+                    included within an IVA, subject to
+                    the individual arrangement.
+
+                </p>
+
+                <div class="cards">
+
+                    <article>
+
+                        <h3>Credit Cards</h3>
+
+                        <p>
+                            Outstanding unsecured credit
+                            card balances.
+                        </p>
+
+                        <a href="/credit-card-debt.html">
+                            Credit card debt help &rarr;
+                        </a>
+
+                    </article>
+
+                    <article>
+
+                        <h3>Personal Loans</h3>
+
+                        <p>
+                            Unsecured loans from banks
+                            and other lenders.
+                        </p>
+
+                        <a href="/personal-loan-debt.html">
+                            Personal loan debt help &rarr;
+                        </a>
+
+                    </article>
+
+                    <article>
+
+                        <h3>Overdrafts</h3>
+
+                        <p>
+                            Outstanding personal bank
+                            account overdrafts.
+                        </p>
+
+                        <a href="/overdraft-debt.html">
+                            Overdraft debt help &rarr;
+                        </a>
+
+                    </article>
+
+                    <article>
+
+                        <h3>Catalogue Debt</h3>
+
+                        <p>
+                            Outstanding catalogue and
+                            shopping credit balances.
+                        </p>
+
+                        <a href="/catalogue-debt.html">
+                            Catalogue debt help &rarr;
+                        </a>
+
+                    </article>
+
+                    <article>
+
+                        <h3>Payday Loans</h3>
+
+                        <p>
+                            Qualifying unsecured
+                            short-term borrowing.
+                        </p>
+
+                        <a href="/payday-loan-debt.html">
+                            Payday loan debt help &rarr;
+                        </a>
+
+                    </article>
+
+                    <article>
+
+                        <h3>Buy Now, Pay Later</h3>
+
+                        <p>
+                            Qualifying unsecured balances
+                            from shopping finance providers.
+                        </p>
+
+                        <a href="/klarna-debt.html">
+                            Klarna debt help &rarr;
+                        </a>
+
+                    </article>
+
+                </div>
+
+                <p class="small">
+
+                    Certain debts, including criminal fines,
+                    student loans and secured borrowing,
+                    are generally excluded or require
+                    different treatment.
+
+                </p>
+
+                <a class="btn" href="#checker">
+                    Check My Debt Options
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- EMPLOYMENT -->
+
+        <section class="wrap section">
+
+            <h2>
+                Can you qualify for an IVA if you are unemployed?
+            </h2>
+
+            <p>
+
+                Employment is not an automatic requirement
+                for every IVA.
+
+                However, there must normally be a viable
+                way to fund the proposed arrangement,
+                whether through affordable contributions
+                or another source of funds.
+
+            </p>
+
+            <p>
+
+                If you have little or no disposable income,
+                other debt solutions may be more suitable.
+
+                Receiving benefits does not automatically
+                establish or prevent IVA eligibility.
+
+            </p>
+
+            <a class="btn" href="#checker">
+                Explore Eligibility Factors
+            </a>
+
+        </section>
+
+        <!-- HOMEOWNERS -->
+
+        <section class="wrap section">
+
+            <h2>
+                Can homeowners qualify for an IVA?
+            </h2>
+
+            <p>
+
+                Owning a property does not automatically
+                prevent you from entering an IVA.
+
+                However, your property value, mortgage
+                balance, available equity and the terms
+                of the proposed arrangement may be relevant.
+
+            </p>
+
+            <p>
+
+                Homeowners should obtain professional advice
+                about how their property could be affected
+                before agreeing to any formal insolvency
+                solution.
+
+            </p>
+
+            <a class="btn" href="#checker">
+                Check My IVA Options
+            </a>
+
+        </section>
+
+        <!-- BENEFITS AND RISKS -->
+
+        <section class="section-background">
+
+            <div class="wrap section">
+
+                <h2>
+                    IVA benefits and risks
+                </h2>
+
+                <div class="cards">
+
+                    <article>
+
+                        <h3>Potential Benefits</h3>
+
+                        <ul class="ticks">
+
+                            <li>
+                                Agreed contributions towards
+                                qualifying debts.
+                            </li>
+
+                            <li>
+                                Protection from most separate
+                                enforcement by included creditors
+                                following approval.
+                            </li>
+
+                            <li>
+                                Interest and charges on included
+                                debts generally stop.
+                            </li>
+
+                            <li>
+                                Remaining qualifying debts
+                                may be released after
+                                successful completion.
+                            </li>
+
+                        </ul>
+
+                    </article>
+
+                    <article>
+
+                        <h3>Potential Risks</h3>
+
+                        <ul>
+
+                            <li>
+                                Your credit rating will be affected.
+                            </li>
+
+                            <li>
+                                Insolvency practitioner fees apply.
+                            </li>
+
+                            <li>
+                                Your finances may be reviewed.
+                            </li>
+
+                            <li>
+                                Assets and property may be affected.
+                            </li>
+
+                            <li>
+                                Your details may appear on
+                                a public insolvency register.
+                            </li>
+
+                            <li>
+                                Failure of the arrangement
+                                can have serious consequences.
+                            </li>
+
+                        </ul>
+
+                    </article>
+
+                </div>
+
+                <div class="actions">
+
+                    <a class="btn"
+                       href="/#iva-benefits">
+
+                        Understand IVA Benefits and Risks
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ALTERNATIVE DEBT SOLUTIONS -->
+
+        <section class="wrap section">
+
+            <h2>
+                What if an IVA is not suitable?
+            </h2>
+
+            <p>
+
+                An IVA is not the only way to deal
+                with problem debt.
+
+                Other solutions may be more appropriate
+                depending on your circumstances.
+
+            </p>
+
+            <div class="cards">
+
+                <article>
+
+                    <h3>Debt Management Plan</h3>
+
+                    <p>
+
+                        An informal arrangement to repay
+                        unsecured debts through agreed
+                        contributions.
+
+                    </p>
+
+                    <a href="/debt-management-plan.html">
+                        Learn about DMPs &rarr;
+                    </a>
+
+                </article>
+
+                <article>
+
+                    <h3>Debt Relief Order</h3>
+
+                    <p>
+
+                        A formal solution for eligible
+                        individuals with limited income,
+                        assets and qualifying debts.
+
+                    </p>
+
+                    <a href="/debt-relief-order.html">
+                        Learn about DROs &rarr;
+                    </a>
+
+                </article>
+
+                <article>
+
+                    <h3>Bankruptcy</h3>
+
+                    <p>
+
+                        A formal insolvency procedure
+                        that may release qualifying debts,
+                        but has significant consequences.
+
+                    </p>
+
+                    <a href="/bankruptcy.html">
+                        Learn about bankruptcy &rarr;
+                    </a>
+
+                </article>
+
+                <article>
+
+                    <h3>Breathing Space</h3>
+
+                    <p>
+
+                        Temporary protection from certain
+                        creditor actions for eligible
+                        individuals in England and Wales.
+
+                    </p>
+
+                    <a href="/breathing-space.html">
+                        Learn about Breathing Space &rarr;
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- FREQUENTLY ASKED QUESTIONS -->
+
+        <section class="wrap section" id="faq">
+
+            <p class="eyebrow">
+                IVA ELIGIBILITY QUESTIONS
+            </p>
+
+            <h2>
+                Frequently asked questions
+            </h2>
+
+            <details>
+
+                <summary>
+                    Is there a minimum debt amount for an IVA?
+                </summary>
+
+                <p>
+
+                    There is no universal statutory minimum.
+                    Providers may have their own criteria,
+                    and suitability depends on your
+                    overall financial circumstances.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Can I get an IVA with £5,000 of debt?
+                </summary>
+
+                <p>
+
+                    It may be possible in some circumstances,
+                    but the costs and practicality of an IVA
+                    must be compared with other solutions.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Do I need to be employed to get an IVA?
+                </summary>
+
+                <p>
+
+                    Not necessarily. However, there must
+                    be a viable way to fund the proposed
+                    arrangement.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Can I get an IVA if I receive benefits?
+                </summary>
+
+                <p>
+
+                    Receiving benefits does not automatically
+                    prevent IVA eligibility. Affordability,
+                    essential expenses and alternative
+                    solutions must be considered.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Can I get an IVA with bad credit?
+                </summary>
+
+                <p>
+
+                    A poor credit history does not
+                    automatically prevent someone from
+                    entering an IVA.
+
+                    An IVA will itself have a significant
+                    impact on your credit rating.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    How many creditors do I need for an IVA?
+                </summary>
+
+                <p>
+
+                    There is no universal statutory minimum
+                    number of creditors.
+
+                    The number of creditors and likelihood
+                    of approval will be considered when
+                    assessing the proposal.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Can creditors reject my IVA?
+                </summary>
+
+                <p>
+
+                    Yes. Creditors can reject a proposal
+                    or request modifications.
+
+                    An IVA cannot proceed without the
+                    required creditor approval.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Does this eligibility checker affect
+                    my credit score?
+                </summary>
+
+                <p>
+
+                    No. This informational checker does
+                    not perform a credit search or request
+                    your personal identifying information.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Can I get an IVA in Scotland?
+                </summary>
+
+                <p>
+
+                    Scotland has different formal debt
+                    solutions, including Protected Trust
+                    Deeds, the Debt Arrangement Scheme
+                    and sequestration.
+
+                    Specialist Scottish debt advice
+                    can explain the available options.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Does completing this checker mean
+                    I qualify for an IVA?
+                </summary>
+
+                <p>
+
+                    No. This checker provides general
+                    information only.
+
+                    A full financial assessment and
+                    professional advice are necessary
+                    to determine suitability.
+
+                </p>
+
+            </details>
+
+        </section>
+
+        <!-- FREE DEBT ADVICE -->
+
+        <section class="wrap section">
+
+            <div class="information-box">
+
+                <h2>
+                    Where can I get free debt advice?
+                </h2>
+
+                <p>
+
+                    Free independent debt advice is
+                    available through organisations
+                    including MoneyHelper, StepChange
+                    and National Debtline.
+
+                </p>
+
+                <a class="btn"
+                   href="https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt/debt-advice-locator"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Find Free Debt Advice
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- FINAL CALL TO ACTION -->
+
+        <section class="hero">
+
+            <div class="wrap">
+
+                <p class="eyebrow">
+                    TAKE THE NEXT STEP
+                </p>
+
+                <h2>
+                    Understand your IVA options today
+                </h2>
+
+                <p class="intro">
+
+                    Explore the factors that could affect
+                    your eligibility and learn more about
+                    the debt solutions available to you.
+
+                </p>
+
+                <div class="actions">
+
+                    <a class="btn" href="#checker">
+                        Start Free Eligibility Check
+                    </a>
+
+                    <a class="btn outline"
+                       href="/#debt-solutions">
+
+                        Compare Debt Solutions
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="wrap">
+
+            <h2>IVA UK</h2>
+
+            <p>
+
+                Helping individuals understand
+                Individual Voluntary Arrangements
+                and alternative debt solutions.
+
+            </p>
+
+            <div class="cards">
+
+                <div>
+
+                    <h3>IVA Information</h3>
+
+                    <p>
+                        <a style="color:white;"
+                           href="/#what-is-an-iva">
+                            What Is an IVA?
+                        </a>
+                    </p>
+
+                    <p>
+                        <a style="color:white;"
+                           href="/iva-eligibility.html">
+                            IVA Eligibility
+                        </a>
+                    </p>
+
+                    <p>
+                        <a style="color:white;"
+                           href="/iva-calculator.html">
+                            IVA Calculator
+                        </a>
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <h3>Useful Resources</h3>
+
+                    <p>
+                        <a style="color:white;"
+                           href="/#debt-solutions">
+                            Debt Solutions
+                        </a>
+                    </p>
+
+                    <p>
+                        <a style="color:white;"
+                           href="/#faq">
+                            Frequently Asked Questions
+                        </a>
+                    </p>
+
+                    <p>
+                        <a style="color:white;"
+                           href="/contact.html">
+                            Contact Us
+                        </a>
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <h3>Legal Information</h3>
+
+                    <p>
+                        <a style="color:white;"
+                           href="/about.html">
+                            About Us
+                        </a>
+                    </p>
+
+                    <p>
+                        <a style="color:white;"
+                           href="/privacy-policy.html">
+                            Privacy Policy
+                        </a>
+                    </p>
+
+                    <p>
+                        <a style="color:white;"
+                           href="/terms.html">
+                            Terms and Conditions
+                        </a>
+                    </p>
+
+                    <p>
+                        <a style="color:white;"
+                           href="/cookie-policy.html">
+                            Cookie Policy
+                        </a>
+                    </p>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <h3>Important Information</h3>
+
+            <p>
+
+                IVA-UK.online provides general information
+                about debt solutions and does not provide
+                personalised financial or debt advice.
+
+                An IVA is a formal insolvency solution
+                and is not suitable for everyone.
+
+                Fees, restrictions and consequences apply.
+
+                IVAs must be arranged and supervised by
+                licensed insolvency practitioners.
+
+            </p>
+
+            <p>
+
+                Free independent debt advice is available
+                through
+
+                <a style="color:white;"
+                   href="https://www.moneyhelper.org.uk/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    MoneyHelper
+
+                </a>.
+
+            </p>
+
+            <hr>
+
+            <p>
+
+                &copy; <span id="year">2026</span>
+                IVA-UK.online. All rights reserved.
+
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- MAIN WEBSITE JAVASCRIPT -->
+
+    <script src="script.js" defer></script>
+
+    <!-- ELIGIBILITY CHECKER JAVASCRIPT -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            "use strict";
+
+            const questions = document.querySelectorAll(
+                ".checker-question"
+            );
+
+            const totalQuestions = questions.length;
+
+            const answers = new Array(totalQuestions).fill(null);
+
+            const progressBar = document.getElementById(
+                "progressBar"
+            );
+
+            const progressTrack = document.getElementById(
+                "progressTrack"
+            );
+
+            const questionCounter = document.getElementById(
+                "questionCounter"
+            );
+
+            const backButton = document.getElementById(
+                "backButton"
+            );
+
+            const restartButton = document.getElementById(
+                "restartButton"
+            );
+
+            const resultBox = document.getElementById(
+                "checkerResult"
+            );
+
+            const resultTitle = document.getElementById(
+                "resultTitle"
+            );
+
+            const resultDescription = document.getElementById(
+                "resultDescription"
+            );
+
+            const resultPoints = document.getElementById(
+                "resultPoints"
+            );
+
+            const navigation = document.getElementById(
+                "checkerNavigation"
+            );
+
+            const progressArea = document.getElementById(
+                "checkerProgressArea"
+            );
+
+            let currentQuestion = 0;
+
+
+            /* DISPLAY QUESTION */
+
+            function showQuestion(index, moveFocus = true) {
+
+                currentQuestion = index;
+
+                questions.forEach(function (question, i) {
+
+                    question.classList.toggle(
+                        "active",
+                        i === index
+                    );
+
+                    question.querySelectorAll(
+                        ".checker-option"
+                    ).forEach(function (option) {
+
+                        const selected =
+                            answers[i] === option.dataset.value;
+
+                        option.classList.toggle(
+                            "selected",
+                            selected
+                        );
+
+                        option.setAttribute(
+                            "aria-pressed",
+                            String(selected)
+                        );
+
+                    });
+
+                });
+
+                const progress =
+                    ((index + 1) / totalQuestions) * 100;
+
+                progressBar.style.width = progress + "%";
+
+                progressTrack.setAttribute(
+                    "aria-valuenow",
+                    index + 1
+                );
+
+                questionCounter.textContent =
+                    "Question " + (index + 1) +
+                    " of " + totalQuestions;
+
+                backButton.disabled = index === 0;
+
+                if (moveFocus) {
+
+                    questions[index].querySelector("h3")
+                        .focus({ preventScroll: true });
+
+                }
+
+            }
+
+
+            /* HANDLE ANSWERS */
+
+            questions.forEach(function (question, index) {
+
+                const options = question.querySelectorAll(
+                    ".checker-option"
+                );
+
+                options.forEach(function (option) {
+
+                    option.addEventListener("click", function () {
+
+                        answers[index] = option.dataset.value;
+
+                        if (index < totalQuestions - 1) {
+
+                            showQuestion(index + 1);
+
+                        } else {
+
+                            showResults();
+
+                        }
+
+                    });
+
+                });
+
+            });
+
+
+            /* PREVIOUS QUESTION */
+
+            backButton.addEventListener("click", function () {
+
+                if (currentQuestion > 0) {
+
+                    showQuestion(currentQuestion - 1);
+
+                }
+
+            });
+
+
+            /* ADD RESULT POINT */
+
+            function addPoint(message) {
+
+                const item = document.createElement("li");
+
+                item.textContent = message;
+
+                resultPoints.appendChild(item);
+
+            }
+
+
+            /* DISPLAY RESULTS */
+
+            function showResults() {
+
+                questions.forEach(function (question) {
+
+                    question.classList.remove("active");
+
+                });
+
+                navigation.style.display = "none";
+
+                progressArea.style.display = "none";
+
+                resultBox.style.display = "block";
+
+                resultPoints.replaceChildren();
+
+                const debt = answers[0];
+
+                const creditors = answers[1];
+
+                const employment = answers[2];
+
+                const income = answers[3];
+
+                const residential = answers[4];
+
+                const location = answers[5];
+
+
+                /* LOCATION INFORMATION */
+
+                if (location === "scotland") {
+
+                    resultTitle.textContent =
+                        "Explore Scottish debt solutions";
+
+                    resultDescription.textContent =
+                        "Scotland has a different insolvency " +
+                        "framework. A Scottish debt adviser " +
+                        "can explain the available solutions.";
+
+                    addPoint(
+                        "Ask about Protected Trust Deeds, " +
+                        "the Debt Arrangement Scheme and " +
+                        "sequestration."
+                    );
+
+                } else if (location === "other") {
+
+                    resultTitle.textContent =
+                        "Your location needs further assessment";
+
+                    resultDescription.textContent =
+                        "Living outside the UK can affect " +
+                        "which insolvency procedures are " +
+                        "available to you.";
+
+                    addPoint(
+                        "Discuss your residence and connection " +
+                        "to the relevant jurisdiction with " +
+                        "a qualified adviser."
+                    );
+
+                } else {
+
+                    resultTitle.textContent =
+                        "Your IVA considerations";
+
+                    resultDescription.textContent =
+                        "Based on your answers, here are " +
+                        "some factors to discuss with an " +
+                        "independent debt adviser. This is " +
+                        "not an eligibility decision.";
+
+                    if (location === "northern-ireland") {
+
+                        addPoint(
+                            "Northern Ireland has its own " +
+                            "insolvency rules and procedures."
+                        );
+
+                    } else {
+
+                        addPoint(
+                            "IVAs are available in England " +
+                            "and Wales, subject to individual " +
+                            "circumstances and approval."
+                        );
+
+                    }
+
+                }
+
+
+                /* DEBT INFORMATION */
+
+                if (debt === "under5000") {
+
+                    addPoint(
+                        "For smaller debt balances, compare " +
+                        "the administration costs of an IVA " +
+                        "with alternative solutions."
+                    );
+
+                } else if (debt === "unsure") {
+
+                    addPoint(
+                        "Establish your total debt balance " +
+                        "before comparing formal debt solutions."
+                    );
+
+                } else {
+
+                    addPoint(
+                        "The amount and type of unsecured " +
+                        "debt you owe should be reviewed " +
+                        "alongside your ability to repay it."
+                    );
+
+                }
+
+
+                /* CREDITOR INFORMATION */
+
+                if (creditors === "one") {
+
+                    addPoint(
+                        "With one creditor, discuss whether " +
+                        "a direct repayment arrangement or " +
+                        "another solution could be appropriate."
+                    );
+
+                } else if (creditors === "unsure") {
+
+                    addPoint(
+                        "Prepare a list of your creditors " +
+                        "and outstanding balances."
+                    );
+
+                } else {
+
+                    addPoint(
+                        "Creditor approval is an important " +
+                        "part of establishing an IVA."
+                    );
+
+                }
+
+
+                /* INCOME INFORMATION */
+
+                if (income === "none") {
+
+                    addPoint(
+                        "With no available monthly surplus, " +
+                        "a contribution-based IVA may be " +
+                        "difficult to maintain. Discuss " +
+                        "alternatives with a debt adviser."
+                    );
+
+                } else if (income === "under75") {
+
+                    addPoint(
+                        "A limited monthly surplus means " +
+                        "affordability and administration " +
+                        "costs require careful assessment."
+                    );
+
+                } else if (income === "unsure") {
+
+                    addPoint(
+                        "Complete a household budget to " +
+                        "establish what you can realistically " +
+                        "afford after essential expenses."
+                    );
+
+                } else {
+
+                    addPoint(
+                        "Your estimated surplus should be " +
+                        "verified against a full household " +
+                        "budget and future financial commitments."
+                    );
+
+                }
+
+
+                /* EMPLOYMENT INFORMATION */
+
+                if (employment === "self-employed") {
+
+                    addPoint(
+                        "Self-employed income and business " +
+                        "liabilities may require additional " +
+                        "assessment."
+                    );
+
+                }
+
+                if (
+                    employment === "unemployed" ||
+                    employment === "benefits"
+                ) {
+
+                    addPoint(
+                        "Your income stability and essential " +
+                        "living costs should be considered " +
+                        "before agreeing to any repayments."
+                    );
+
+                }
+
+                if (employment === "retired") {
+
+                    addPoint(
+                        "Discuss pension income, retirement " +
+                        "expenses and any relevant assets."
+                    );
+
+                }
+
+
+                /* HOMEOWNER INFORMATION */
+
+                if (residential === "homeowner") {
+
+                    addPoint(
+                        "Property equity and the potential " +
+                        "effect of an IVA on your home must " +
+                        "be carefully considered."
+                    );
+
+                }
+
+
+                /* GENERAL INFORMATION */
+
+                addPoint(
+                    "Compare the benefits, fees, restrictions " +
+                    "and risks of all relevant debt solutions " +
+                    "before making a decision."
+                );
+
+                resultTitle.focus({
+                    preventScroll: true
+                });
+
+                resultBox.scrollIntoView({
+
+                    behavior: window.matchMedia(
+                        "(prefers-reduced-motion: reduce)"
+                    ).matches ? "instant" : "smooth",
+
+                    block: "start"
+
+                });
+
+            }
+
+
+            /* RESTART CHECKER */
+
+            restartButton.addEventListener("click", function () {
+
+                answers.fill(null);
+
+                resultBox.style.display = "none";
+
+                resultPoints.replaceChildren();
+
+                navigation.style.display = "flex";
+
+                progressArea.style.display = "block";
+
+                showQuestion(0);
+
+            });
+
+
+            /* INITIALISE CHECKER */
+
+            showQuestion(0, false);
+
+        });
+
+    </script>
+
+</body>
+
+</html>

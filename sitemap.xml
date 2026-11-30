@@ -9,4 +9,10 @@
         <loc>https://iva-uk.online/</loc>
     </url>
 
+    <!-- IVA Eligibility -->
+
+    <url>
+        <loc>https://iva-uk.online/iva-eligibility.html</loc>
+    </url>
+
 </urlset>
