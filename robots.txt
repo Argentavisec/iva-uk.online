@@ -1,18 +1,20 @@
 
-# ==========================================
+# ==================================================
 # IVA-UK.ONLINE
-# Search Engine Crawling Instructions
-# ==========================================
+# Official Robots.txt Configuration
+# ==================================================
 
-# Allow all search engine crawlers
+# Allow search engines to crawl public website content
 
 User-agent: *
 Allow: /
 
-# Website sitemap
+# ==================================================
+# XML Sitemap
+# ==================================================
 
 Sitemap: https://iva-uk.online/sitemap.xml
 
-# ==========================================
+# ==================================================
 # END OF ROBOTS.TXT
-# ==========================================
+# ==================================================
